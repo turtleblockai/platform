@@ -20,7 +20,12 @@
   /* ---------- tiny Logo ---------- */
   function tokenize(src) {
     var out = [], re = /\s*(\[|\]|\(|\)|\+|-|\*|\/|[0-9]*\.?[0-9]+|"?[A-Za-z_][A-Za-z0-9_.?]*|\S)/g, m;
-    while ((m = re.exec(src)) && m[0].length) { if (m[1]) out.push(m[1]); }
+    while ((m = re.exec(src)) && m[0].length) {
+      if (!m[1]) continue;
+      var nx = src.charAt(re.lastIndex), lead = m[0].length > 1 || m.index === 0;
+      if (m[1] === "-" && lead && /[0-9.]/.test(nx)) { var mm = /^[0-9]*\.?[0-9]+/.exec(src.slice(re.lastIndex)); re.lastIndex += mm[0].length; out.push("-" + mm[0]); continue; }
+      out.push(m[1]);
+    }
     return out;
   }
   function parseBlock(toks, i) { // returns [list, nextIndex]; toks[i] === "["
@@ -51,7 +56,7 @@
       if (t === undefined) throw new Error("That command needs a number after it.");
       if (t === "-") { i++; return -factor(); }
       if (t === "(") { i++; var v = expr(); if (toks[i] !== ")") throw new Error("I see a ( without its )."); i++; return v; }
-      if (/^[0-9.]+$/.test(t)) { i++; return parseFloat(t); }
+      if (/^-?[0-9.]+$/.test(t)) { i++; return parseFloat(t); }
       var u = t.toUpperCase();
       if (u === "REPCOUNT") { i++; return ctx.rep[ctx.rep.length - 1] || 0; }
       if (u === "RANDOM") { i++; var n = factor(); return Math.floor(Math.random() * Math.max(1, n)); }
@@ -65,11 +70,18 @@
         if (toks[i] !== "[") throw new Error("REPEAT needs a [list] to repeat.");
         var b = parseBlock(toks, i); i = b[1];
         for (var k = 1; k <= Math.min(n, 2000); k++) { ctx.rep.push(k); run(b[0], ctx, ops); ctx.rep.pop(); }
+      } else if (u === "SETXY" || u === "SETPOS") {
+        i++; var X = expr(), Y = expr(); ops.push({ k: "xy", x: X, y: Y });
       } else if (CMD1[u]) {
         i++;
         if (u === "SETPC" || u === "SETPENCOLOR" || u === "SETCOLOR") {
           var c = toks[i] || "", cu = c.replace(/^"/, "").toLowerCase();
           if (COLORS[cu]) { i++; ops.push({ k: "pc", v: COLORS[cu] }); }
+          else if (c === "[") {
+            var rgb = [toks[i + 1], toks[i + 2], toks[i + 3]].map(Number);
+            if (toks[i + 4] !== "]" || rgb.some(function (n) { return !isFinite(n); })) throw new Error("SETPC [r g b] needs three numbers from 0 to 255.");
+            i += 5; ops.push({ k: "pc", v: "rgb(" + rgb.map(function (n) { return Math.max(0, Math.min(255, Math.round(n))); }).join(",") + ")" });
+          }
           else { var num = Math.floor(expr()); ops.push({ k: "pc", v: PALETTE[((num % 10) + 10) % 10] }); }
         } else {
           var v = expr();
@@ -125,7 +137,7 @@
       '<div class="tr-line"><input id="tr-in" class="tr-in" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-label="Logo command" value="' + STARTER + '">' +
       '<span class="tr-ghost" aria-hidden="true"><span class="tr-mirror"></span><span class="tr-cursor"></span></span></div>' +
       '<button class="tr-run" type="submit">RUN ↵</button></form>' +
-      '<div class="tr-chips draw" role="group" aria-label="First moves">' +
+      '<div class="tr-chips draw" role="group" aria-label="First moves">' + '<button type="button" class="tr-chip tr-tools-btn" aria-expanded="false">🧰 Tools</button>' +
       chip("repeat 5 [fd 90 rt 144]", "Star") + chip("repeat 90 [fd repcount / 1.5 rt 31]", "Spiral") +
       chip("repeat 12 [repeat 4 [fd 50 rt 90] rt 30]", "Flower") + chip("repeat 36 [fd 8 rt 10] rt 90 fd 30", "Wander") + chip("cs", "Clear") +
       '<a class="tr-chip ghost" href="https://bryansanders.com/make/" target="_blank" rel="noopener">Disks ↗</a></div>' +
@@ -148,7 +160,7 @@
     var S = { x: 0, y: 0, h: 0, pen: true, color: YOU, shown: true };
     var strokes = [], marks = [], busy = false, firstDone = false, retreated = false, movesTried = {};
     var lastCmd = "", hist = [], hIdx = 0, never = {}, pendingOffer = null, knockedOn = "", mode = "draw", drawDraft = STARTER, talkDraft = "", talking = false;
-    var dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1)), W = 0, H = 0, scale = 1;
+    var dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1)), W = 0, H = 0, scale = 1, tools = null;
 
     function size() {
       var r = cv.getBoundingClientRect(); W = Math.max(120, r.width); H = Math.max(100, r.height);
@@ -170,6 +182,7 @@
       });
       g.setLineDash([]);
       marks.forEach(function (m) { var p = P(m[0], m[1]); g.fillStyle = "rgba(181,101,29,.6)"; g.beginPath(); g.arc(p[0], p[1], 4, 0, 7); g.fill(); });
+      if (tools) try { tools.draw(g); } catch (e) {}
       if (S.shown) turtle(g, P(S.x, S.y), S.h, retreated ? 0.45 : 1, retreated ? 0.7 : 1);
     }
     function turtle(ctx, p, h, alpha, k) {
@@ -204,15 +217,17 @@
             S.x = nx; S.y = ny; prog += take; budget -= take;
             if (prog >= Math.abs(o.v) - 1e-9) { idx++; prog = 0; }
           } else if (o.k === "rt") {
+            if (prog === 0) { S.turn = { x: S.x, y: S.y, h0: S.h, deg: o.v }; S.turnTotal = (S.turnTotal || 0) + o.v; }
             var leftA = Math.abs(o.v) - prog, takeA = Math.min(leftA, budget * 4);
             S.h += takeA * (o.v < 0 ? -1 : 1); prog += takeA; budget -= takeA / 4;
             if (prog >= Math.abs(o.v) - 1e-9) { idx++; prog = 0; }
           } else {
             if (o.k === "pu") S.pen = false; else if (o.k === "pd") S.pen = true;
             else if (o.k === "pc") col = o.v;
-            else if (o.k === "seth") S.h = o.v;
+            else if (o.k === "seth") { var dh = ((o.v - S.h) % 360 + 540) % 360 - 180; if (dh) { S.turn = { x: S.x, y: S.y, h0: S.h, deg: dh }; S.turnTotal = (S.turnTotal || 0) + dh; } S.h = o.v; }
             else if (o.k === "home") { S.x = 0; S.y = 0; S.h = 0; }
-            else if (o.k === "cs") { strokes = []; marks = []; S.x = 0; S.y = 0; S.h = 0; }
+            else if (o.k === "xy") { if (S.pen) strokes.push([S.x, S.y, o.x, o.y, col, author]); S.x = o.x; S.y = o.y; }
+            else if (o.k === "cs") { strokes = []; marks = []; S.x = 0; S.y = 0; S.h = 0; S.turn = null; S.turnTotal = 0; }
             else if (o.k === "clean") { strokes = []; marks = []; }
             else if (o.k === "ht") S.shown = false; else if (o.k === "st") S.shown = true;
             idx++;
@@ -510,7 +525,25 @@
     $(".tr-modes").addEventListener("click", function (e) { var b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
     ledgerBtn.addEventListener("click", function () { ledgerBox.hidden = !ledgerBox.hidden; ledgerBtn.setAttribute("aria-expanded", String(!ledgerBox.hidden)); });
     window.addEventListener("resize", function () { if (root.isConnected && mode === "draw") size(); });
+    var api = {
+      root: root, canvas: cv, input: input, S: S, P: P, draw: draw, speak: speak, submit: submitDraw, setMode: setMode,
+      get W() { return W; }, get H() { return H; }, get scale() { return scale; }, get strokes() { return strokes; }, get hist() { return hist; }, get busy() { return busy; }
+    };
+    $(".tr-tools-btn").addEventListener("click", function () {
+      var b = this;
+      if (tools) { tools.toggle(); return; }
+      b.disabled = true;
+      import("/assets/turtle-tools.js?v=20261203-1").then(function (m) { tools = m.attach(api, b); tools.toggle(); })
+        .catch(function () { speak("The toolkit didn't load. Try again in a moment."); })
+        .then(function () { b.disabled = false; });
+    });
     size(); ghostSync();
+    var shared = /^#draw=/.test(location.hash) ? (function () { try { return decodeURIComponent(location.hash.slice(6)); } catch (e) { return ""; } })() : "";
+    if (shared && startMode !== "talk") {
+      var lines = shared.split("\n").map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 60);
+      input.value = ""; ghostSync();
+      (function next() { if (!lines.length) return; if (busy) { setTimeout(next, 120); return; } submitDraw(lines.shift()); setTimeout(next, 120); })();
+    }
     if (startMode === "talk") setMode("talk");
     else if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
       try { input.focus({ preventScroll: true }); input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
