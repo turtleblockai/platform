@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Turtle Toolkit · TurtleBlock AI</title>
+<meta name="description" content="Five small turtle tools that run right in your browser: see angles, plot points, mix colors, make a GIF of your drawing, and make a QR code. No account, nothing uploaded.">
+<link rel="canonical" href="https://turtleblockai.com/toolkit/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--bg:#faf6ee;--panel:#f1e9da;--card:#fffaf0;--line:#c9bda6;--line2:#8f8370;--ink:#121010;--muted:#3d3630;--teal:#00635f;--teal2:#004946;--orange:#b5651d;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--serif:"Fraunces",Georgia,serif;--pix:"VT323",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);-webkit-text-size-adjust:100%}
+body{padding:0 0 env(safe-area-inset-bottom)}
+a{color:var(--teal2)}
+.top{display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;border-bottom:1px solid #e4dac6;background:#f6f0e4}
+.top a.home{display:flex;align-items:center;gap:.45rem;text-decoration:none;color:var(--ink);font-family:var(--pix);font-size:1.25rem}
+.top img{width:34px;height:28px}
+.top .sp{flex:1}
+.top .free{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+main{width:min(980px,100%);margin:0 auto;padding:.9rem .9rem 2rem}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1;margin:.2rem 0 .3rem;letter-spacing:-.03em}
+.lede{margin:0 0 .9rem;color:var(--muted);font-size:1.02rem;line-height:1.45;max-width:46em}
+.tabs{display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;padding:.15rem .1rem .55rem;margin:0 -.1rem}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;display:flex;align-items:center;gap:.4rem;min-height:46px;padding:.45rem .95rem;border:1.5px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font:600 .95rem/1 var(--mono);cursor:pointer}
+.tabs button span{font-size:1.15rem}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.pane{display:none;background:var(--card);border:1.5px solid var(--line2);border-radius:16px;padding:.9rem;box-shadow:3px 4px 0 rgba(18,16,16,.08)}
+.pane.on{display:block}
+.pane h2{margin:0 0 .2rem;font-size:1.45rem}
+.pane .why{margin:.15rem 0 .7rem;color:var(--muted);font-size:.95rem;line-height:1.45}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:.9rem;align-items:start}
+@media (max-width:720px){.row{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;width:100%;aspect-ratio:1/1;max-width:min(560px,calc(100vh - 120px));margin:0 auto;border:1.5px solid var(--line2);border-radius:14px;background:#fffdf7;overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+textarea,input[type=text],input[type=url]{width:100%;font:500 1rem/1.4 var(--mono);color:var(--ink);background:#fff;border:1.5px solid var(--line2);border-radius:10px;padding:.55rem .6rem}
+textarea{min-height:96px;resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0}
+.btn{min-height:44px;padding:.45rem .9rem;border:1.5px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font:600 .9rem/1 var(--mono);cursor:pointer}
+.btn.go{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:disabled{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0}
+.chip{min-height:36px;padding:.3rem .7rem;border:1px dashed var(--orange);border-radius:999px;background:#fffaf0;font:500 .8rem/1 var(--mono);cursor:pointer;color:#7a4a17}
+.read{font:500 .95rem/1.5 var(--mono);background:#f6f0e4;border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;margin:.4rem 0;overflow-wrap:anywhere}
+.read b{color:var(--teal2)}
+.read .o{color:var(--orange);font-weight:700}
+.list{font:500 .88rem/1.55 var(--mono);max-height:220px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;margin:.4rem 0}
+.list:empty::before{content:"Tap the grid to drop your first point.";color:#7b7166}
+label.tog{display:inline-flex;align-items:center;gap:.4rem;font:500 .88rem var(--mono);min-height:40px;cursor:pointer}
+label.tog input{width:22px;height:22px;accent-color:var(--teal)}
+.sl{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3.2em;align-items:center;gap:.5rem;font:600 .95rem var(--mono);margin:.25rem 0}
+.sl input{width:100%;height:30px;accent-color:var(--teal)}
+.sl output{text-align:right}
+.swatch{width:100%;aspect-ratio:2/1;border-radius:14px;border:1.5px solid var(--line2);display:flex;align-items:flex-end;justify-content:flex-start;padding:.6rem;font:600 1rem var(--mono)}
+.swatch span{background:rgba(255,250,240,.9);border-radius:8px;padding:.2rem .5rem}
+.sub{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:.8rem 0 .2rem}
+.gifout{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start}
+.gifout img{width:100%;max-width:300px;border:1.5px solid var(--line2);border-radius:12px;background:#fff}
+.qrbox{display:flex;justify-content:center;background:#fff;border:1.5px solid var(--line2);border-radius:14px;padding:1rem;max-width:340px}
+.qrbox canvas{width:100%;max-width:300px;height:auto;image-rendering:pixelated}
+.note{font:500 .78rem/1.45 var(--mono);color:#6a6058;margin:.6rem 0 0}
+.foot{margin:1.2rem 0 0;font:500 .8rem/1.5 var(--mono);color:var(--muted);border-top:1px dashed var(--line);padding-top:.7rem}
+.top a.home{white-space:nowrap}
+@media (max-width:600px){.top .free{display:none}.lede{font-size:.95rem;margin-bottom:.7rem}h1{font-size:2.1rem}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem;overflow:visible}
+.tabs button{flex-direction:column;justify-content:center;gap:.15rem;min-height:58px;padding:.35rem .1rem;border-radius:14px;font-size:.72rem}
+.tabs button span{font-size:1.25rem}.pane{padding:.7rem}.pane .why{font-size:.9rem}}
+.err{color:#9a2a1f;font:600 .85rem var(--mono);min-height:1.2em}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="home" href="/"><img src="/assets/turtleblock-mark.svg" alt="">TurtleBlock AI</a>
+ <span class="sp"></span><span class="free">free · no account · nothing uploaded</span>
+</header>
+<main>
+ <h1>Turtle Toolkit</h1>
+ <p class="lede">Five little tools for turtle drawers. See your angles, plot points, mix colors, turn a drawing into a GIF, and make a QR code to share it. Everything runs right here on your screen.</p>
+ <nav class="tabs" role="tablist" aria-label="Tools">
+  <button role="tab" aria-selected="true" data-t="ang"><span>📐</span>Angles</button>
+  <button role="tab" aria-selected="false" data-t="grid"><span>📍</span>Grid</button>
+  <button role="tab" aria-selected="false" data-t="col"><span>🎨</span>Colors</button>
+  <button role="tab" aria-selected="false" data-t="gif"><span>🎞️</span>GIF</button>
+  <button role="tab" aria-selected="false" data-t="qr"><span>🔳</span>QR</button>
+ </nav>
+
+ <section class="pane on" id="p-ang" role="tabpanel">
+  <h2>Angle lens</h2>
+  <p class="why">Watch every turn as the turtle draws. The orange wedge is how far it turned. Add up all the turns of a closed shape and you always land on a full spin, or a few of them.</p>
+  <div class="row">
+   <div class="stage"><canvas id="angC"></canvas></div>
+   <div>
+    <textarea id="angCode" spellcheck="false" aria-label="Turtle code">repeat 5 [fd 120 rt 144]</textarea>
+    <div class="chips" id="angChips"></div>
+    <div class="btns"><button class="btn go" id="angRun">▶ Draw</button><button class="btn" id="angStep">Step</button><button class="btn" id="angClear">Clear</button></div>
+    <label class="tog"><input type="checkbox" id="angPro" checked> Protractor on the turtle</label>
+    <div class="read" id="angRead">Press Draw or Step.</div>
+    <div class="err" id="angErr"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="pane" id="p-grid" role="tabpanel">
+  <h2>Point plotter</h2>
+  <p class="why">Tap the grid to drop points. Each hop shows how far the turtle walks and which way it faces, worked out from the x and y change. Then grab the turtle code.</p>
+  <div class="row">
+   <div class="stage"><canvas id="grC"></canvas></div>
+   <div>
+    <div class="read" id="grHover">x: 0, y: 0</div>
+    <div class="list" id="grList"></div>
+    <div class="btns"><button class="btn go" id="grWalk">▶ Turtle walk</button><button class="btn" id="grUndo">Undo</button><button class="btn" id="grClear">Clear</button></div>
+    <label class="tog"><input type="checkbox" id="grSnap" checked> Snap to whole numbers</label>
+    <div class="sub">Turtle code</div>
+    <div class="read" id="grCode">pu home pd</div>
+    <div class="btns"><button class="btn" id="grCopy">Copy code</button></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="pane" id="p-col" role="tabpanel">
+  <h2>Color mixer</h2>
+  <p class="why">Screens mix light, not paint. Red and green light make yellow, and all three at full make white. Slide the numbers and watch both ways of naming the same color.</p>
+  <div class="row">
+   <div>
+    <div class="swatch" id="colSw"><span id="colHex">#B5651D</span></div>
+    <div class="chips" id="colChips"></div>
+   </div>
+   <div>
+    <div class="sub">Light (RGB, 0 to 255)</div>
+    <div class="sl"><span style="color:#c0392b">R</span><input type="range" min="0" max="255" id="cR"><output id="oR"></output></div>
+    <div class="sl"><span style="color:#2e8b3d">G</span><input type="range" min="0" max="255" id="cG"><output id="oG"></output></div>
+    <div class="sl"><span style="color:#2a5bd7">B</span><input type="range" min="0" max="255" id="cB"><output id="oB"></output></div>
+    <div class="sub">Hue wheel (HSL)</div>
+    <div class="sl"><span>H</span><input type="range" min="0" max="359" id="cH"><output id="oH"></output></div>
+    <div class="sl"><span>S</span><input type="range" min="0" max="100" id="cS"><output id="oS"></output></div>
+    <div class="sl"><span>L</span><input type="range" min="0" max="100" id="cL"><output id="oL"></output></div>
+    <div class="read" id="colCode"></div>
+    <div class="btns"><button class="btn" id="colCopy">Copy setpc</button></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="pane" id="p-gif" role="tabpanel">
+  <h2>Drawing to GIF</h2>
+  <p class="why">Type a turtle drawing, then make a little movie of it being drawn. Save the GIF and show it off.</p>
+  <div class="row">
+   <div class="stage"><canvas id="gifC"></canvas></div>
+   <div>
+    <textarea id="gifCode" spellcheck="false" aria-label="Turtle code">repeat 36 [setpc random 360 repeat 4 [fd 90 rt 90] rt 10]</textarea>
+    <div class="chips" id="gifChips"></div>
+    <div class="sl" style="grid-template-columns:3.6em minmax(0,1fr) 2em"><span>Speed</span><input type="range" min="1" max="10" value="5" id="gifSpeed"><output id="gifSpeedO">5</output></div>
+    <div class="btns"><button class="btn" id="gifPlay">▶ Preview</button><button class="btn go" id="gifMake">Make GIF</button></div>
+    <div class="err" id="gifErr"></div>
+    <div class="gifout" id="gifOut"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="pane" id="p-qr" role="tabpanel">
+  <h2>QR maker</h2>
+  <p class="why">Paste the link to your drawing or project. Anyone can point a phone camera at the square and open it.</p>
+  <div class="row">
+   <div>
+    <input type="url" id="qrIn" placeholder="https://..." value="https://turtleblockai.com/" aria-label="Link">
+    <div class="chips"><button class="chip" data-qc="#121010">Ink</button><button class="chip" data-qc="#00635f">Teal</button><button class="chip" data-qc="#b5651d">Orange</button></div>
+    <div class="btns"><button class="btn go" id="qrSave">Save PNG</button></div>
+    <div class="err" id="qrErr"></div>
+    <p class="note">The QR code is made on this screen. The link never leaves your device.</p>
+   </div>
+   <div class="qrbox"><canvas id="qrC" width="300" height="300"></canvas></div>
+  </div>
+ </section>
+
+ <p class="foot">Turtle words: <b>fd</b> forward, <b>bk</b> back, <b>rt</b> right, <b>lt</b> left, <b>repeat</b> 4 [ ... ], <b>pu</b> pen up, <b>pd</b> pen down, <b>setpc</b> red or [255 0 0] or a hue like 200, <b>setxy</b> x y, <b>seth</b> heading, <b>home</b>. Runs in your browser: no account, nothing uploaded, nothing saved.</p>
+</main>
+<script type="module" src="/toolkit/toolkit.js?v=20261203-1"></script>
+</body>
+</html>
