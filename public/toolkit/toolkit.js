@@ -338,9 +338,9 @@ function chips(el, list, onPick) {
         gif.writeFrame(applyPalette(data, palette), W, W, { palette, delay: j === frames.length - 1 ? 1800 : 70 });
       });
       gif.finish();
-      const url = URL.createObjectURL(new Blob([gif.bytes()], { type: "image/gif" }));
+      const blob = new Blob([gif.bytes()], { type: "image/gif" }), url = URL.createObjectURL(blob);
       $("gifOut").innerHTML = ""; const img = new Image(); img.src = url; img.alt = "Your turtle drawing as a GIF";
-      const a = document.createElement("a"); a.href = url; a.download = "turtle-drawing.gif"; a.className = "btn teal"; a.textContent = "Save GIF"; a.style.textDecoration = "none"; a.style.display = "inline-flex"; a.style.alignItems = "center";
+      const a = document.createElement("button"); a.type = "button"; a.className = "btn teal"; a.textContent = "Save GIF"; a.onclick = () => saveFile(blob, "turtle-drawing.gif");
       const tip = document.createElement("p"); tip.className = "note"; tip.textContent = "On a phone, you can also press and hold the picture to save it.";
       $("gifOut").append(img, a, tip); preview();
     } catch (e) { $("gifErr").textContent = "The GIF didn't work: " + e.message; }
@@ -367,7 +367,7 @@ function chips(el, list, onPick) {
   }
   $("qrIn").oninput = make;
   document.querySelectorAll("[data-qc]").forEach((b) => (b.onclick = () => { color = b.dataset.qc; make(); }));
-  $("qrSave").onclick = () => $("qrC").toBlob((bl) => { const a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "turtle-qr.png"; document.body.appendChild(a); a.click(); a.remove(); });
+  $("qrSave").onclick = () => saveFile(canvasBlob($("qrC")), "turtle-qr.png");
   make();
 }
 
@@ -379,3 +379,12 @@ async function copy(text, btn) {
   setTimeout(() => (btn.textContent = old), 1400);
 }
 show((location.hash || "#ang").slice(1));
+
+function saveFile(blob, name) {
+  try {
+    const file = new File([blob], name, { type: blob.type });
+    if (window.matchMedia && matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => {}); return; }
+  } catch (e) {}
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+function canvasBlob(cv) { const d = atob(cv.toDataURL("image/png").split(",")[1]), u = new Uint8Array(d.length); for (let i = 0; i < d.length; i++) u[i] = d.charCodeAt(i); return new Blob([u], { type: "image/png" }); }

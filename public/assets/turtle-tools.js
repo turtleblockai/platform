@@ -168,7 +168,13 @@ export function attach(api, btn) {
       const [h, s, l] = hsl(r, g, b), hex = "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
       card.querySelector(".tt-info").innerHTML = `${hex} · hsl(${h}°, ${s}%, ${l}%)<br>Turtle: <span style="color:#b5651d;font-weight:700">setpc [${r} ${g} ${b}]</span>`;
     }
-    card.querySelector("[data-use]").onclick = () => { insert(`setpc [${r} ${g} ${b}]`); closePanel(); api.speak(`Your next line starts with that color. Add a move and press RUN.`); };
+    card.querySelector("[data-use]").onclick = () => {
+      const code = `setpc [${r} ${g} ${b}]`;
+      closePanel();
+      if (api.busy) { insert(code); api.speak("Press RUN to switch to that color."); return; }
+      api.submit(code);
+      api.speak(`New pen color! The turtle ran ${code}. Every line you draw now uses it.`);
+    };
     paint();
   }
 
@@ -180,10 +186,10 @@ export function attach(api, btn) {
     card.querySelector("[data-make]").onclick = async (e) => {
       const b = e.currentTarget; b.disabled = true; b.textContent = "Making…"; await new Promise((r) => setTimeout(r, 30));
       try {
-        const url = makeGif(strokes);
+        const blob = makeGif(strokes), url = URL.createObjectURL(blob);
         const out = card.querySelector(".tt-out"); out.innerHTML = "";
         const img = new Image(); img.src = url; img.alt = "Your turtle drawing as a GIF";
-        const a = el("a"); a.href = url; a.download = "turtle-drawing.gif"; a.textContent = "Save GIF"; a.className = "teal";
+        const a = el("button"); a.type = "button"; a.textContent = "Save GIF"; a.className = "teal"; a.onclick = () => saveFile(blob, "turtle-drawing.gif");
         const row = el("div", "tt-btns"); row.appendChild(a);
         const tip = el("p", "tt-note"); tip.textContent = "On a phone, you can also press and hold the picture to save it.";
         out.append(img, row, tip);
@@ -209,7 +215,7 @@ export function attach(api, btn) {
     const gif = GIFEncoder();
     frames.forEach((k, j) => { paint(k); gif.writeFrame(applyPalette(g.getImageData(0, 0, Wd, Wd).data, palette), Wd, Wd, { palette, delay: j === frames.length - 1 ? 2000 : 60 }); });
     gif.finish();
-    return URL.createObjectURL(new Blob([gif.bytes()], { type: "image/gif" }));
+    return new Blob([gif.bytes()], { type: "image/gif" });
   }
 
   function qrPanel() {
@@ -230,7 +236,7 @@ export function attach(api, btn) {
       for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
     } catch (e) { cv.replaceWith(Object.assign(el("p"), { textContent: "That drawing has too much code for one QR. Copy the link instead." })); }
     card.querySelector("[data-copy]").onclick = async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(link); b.textContent = "Copied!"; } catch { b.textContent = "Couldn't copy"; } setTimeout(() => (b.textContent = "Copy link"), 1500); };
-    const sv = card.querySelector("[data-save]"); if (sv) sv.onclick = () => cv.toBlob && cv.toBlob((bl) => { const a = el("a"); a.href = URL.createObjectURL(bl); a.download = "turtle-qr.png"; document.body.appendChild(a); a.click(); a.remove(); });
+    const sv = card.querySelector("[data-save]"); if (sv) sv.onclick = () => saveFile(canvasBlob(cv), "turtle-qr.png");
   }
 
   /* ----- tray ----- */
@@ -254,3 +260,12 @@ export function attach(api, btn) {
 
 function el(tag, cls) { const e = document.createElement(tag); if (cls) e.className = cls; return e; }
 function hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0; if (mx !== mn) { const d = mx - mn; s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [Math.round(h) % 360, Math.round(s * 100), Math.round(l * 100)]; }
+
+function saveFile(blob, name) {
+  try {
+    const file = new File([blob], name, { type: blob.type });
+    if (window.matchMedia && matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => {}); return; }
+  } catch (e) {}
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+function canvasBlob(cv) { const d = atob(cv.toDataURL("image/png").split(",")[1]), u = new Uint8Array(d.length); for (let i = 0; i < d.length; i++) u[i] = d.charCodeAt(i); return new Blob([u], { type: "image/png" }); }

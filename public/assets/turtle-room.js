@@ -223,7 +223,7 @@
             if (prog >= Math.abs(o.v) - 1e-9) { idx++; prog = 0; }
           } else {
             if (o.k === "pu") S.pen = false; else if (o.k === "pd") S.pen = true;
-            else if (o.k === "pc") col = o.v;
+            else if (o.k === "pc") { col = o.v; if (author === "you") S.color = o.v; }
             else if (o.k === "seth") { var dh = ((o.v - S.h) % 360 + 540) % 360 - 180; if (dh) { S.turn = { x: S.x, y: S.y, h0: S.h, deg: dh }; S.turnTotal = (S.turnTotal || 0) + dh; } S.h = o.v; }
             else if (o.k === "home") { S.x = 0; S.y = 0; S.h = 0; }
             else if (o.k === "xy") { if (S.pen) strokes.push([S.x, S.y, o.x, o.y, col, author]); S.x = o.x; S.y = o.y; }
@@ -533,7 +533,7 @@
       var b = this;
       if (tools) { tools.toggle(); return; }
       b.disabled = true;
-      import("/assets/turtle-tools.js?v=20261203-1").then(function (m) { tools = m.attach(api, b); tools.toggle(); })
+      import("/assets/turtle-tools.js?v=20261203-2").then(function (m) { tools = m.attach(api, b); tools.toggle(); })
         .catch(function () { speak("The toolkit didn't load. Try again in a moment."); })
         .then(function () { b.disabled = false; });
     });
