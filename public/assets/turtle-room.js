@@ -533,7 +533,7 @@
       var b = this;
       if (tools) { tools.toggle(); return; }
       b.disabled = true;
-      import("/assets/turtle-tools.js?v=20261203-3").then(function (m) { tools = m.attach(api, b); tools.toggle(); })
+      import("/assets/turtle-tools.js?v=20261203-4").then(function (m) { tools = m.attach(api, b); tools.toggle(); })
         .catch(function () { speak("The toolkit didn't load. Try again in a moment."); })
         .then(function () { b.disabled = false; });
     });

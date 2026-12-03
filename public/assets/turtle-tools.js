@@ -218,7 +218,7 @@ export function attach(api, btn) {
     frames.forEach((k, j) => { paint(k); gif.writeFrame(applyPalette(g.getImageData(0, 0, Wd, Wd).data, palette), Wd, Wd, { palette, delay: j === frames.length - 1 ? 2000 : 60 }); });
     if (withEnd) addEndFrame(gif, Wd);
     gif.finish();
-    return new Blob([gif.bytes()], { type: "image/gif" });
+    return new Blob([brandGif(gif.bytes())], { type: "image/gif" });
   }
 
   function qrPanel() {
@@ -285,3 +285,14 @@ function endFrame(W) {
   return g.getImageData(0, 0, W, W).data;
 }
 function addEndFrame(gif, W) { const d = endFrame(W), pal = quantize(d, 16); gif.writeFrame(applyPalette(d, pal), W, W, { palette: pal, delay: 500 }); }
+
+// Invisible branding, always on: GIF Comment + XMP (creator tool, source URL). Art untouched.
+function brandGif(bytes) {
+  const URLS = "https://turtleblockai.com/toolkit/", enc = new TextEncoder(), out = [];
+  const comment = enc.encode("Made with Turtle Toolkit " + URLS);
+  out.push(0x21, 0xfe); for (let i = 0; i < comment.length; i += 255) { const c = comment.subarray(i, i + 255); out.push(c.length, ...c); } out.push(0);
+  const xmp = enc.encode('<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmp:CreatorTool="Turtle Toolkit (' + URLS + ')"><dc:source>' + URLS + '</dc:source><dc:description><rdf:Alt><rdf:li xml:lang="x-default">Made with Turtle Toolkit ' + URLS + '</rdf:li></rdf:Alt></dc:description></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="r"?>');
+  out.push(0x21, 0xff, 11, ...enc.encode("XMP DataXMP"), ...xmp, 1); for (let v = 255; v >= 0; v--) out.push(v); out.push(0);
+  const n = bytes.length - 1, r = new Uint8Array(bytes.length + out.length); // insert before trailer 0x3B
+  r.set(bytes.subarray(0, n)); r.set(out, n); r[r.length - 1] = 0x3b; return r;
+}
