@@ -56,6 +56,8 @@ label.tog input{width:22px;height:22px;accent-color:var(--teal)}
 .swatch{width:100%;aspect-ratio:2/1;border-radius:14px;border:1.5px solid var(--line2);display:flex;align-items:flex-end;justify-content:flex-start;padding:.6rem;font:600 1rem var(--mono)}
 .swatch span{background:rgba(255,250,240,.9);border-radius:8px;padding:.2rem .5rem}
 .sub{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:.8rem 0 .2rem}
+.endsw{display:flex;align-items:center;gap:.5rem;font:500 .85rem/1.35 var(--mono);color:var(--muted);margin:.35rem 0;cursor:pointer}
+.endsw input{width:22px;height:22px;accent-color:var(--teal);flex:none}
 .gifout{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start}
 .gifout img{width:100%;max-width:300px;border:1.5px solid var(--line2);border-radius:12px;background:#fff}
 .qrbox{display:flex;justify-content:center;background:#fff;border:1.5px solid var(--line2);border-radius:14px;padding:1rem;max-width:340px}
@@ -151,6 +153,7 @@ label.tog input{width:22px;height:22px;accent-color:var(--teal)}
     <textarea id="gifCode" spellcheck="false" aria-label="Turtle code">repeat 36 [setpc random 360 repeat 4 [fd 90 rt 90] rt 10]</textarea>
     <div class="chips" id="gifChips"></div>
     <div class="sl" style="grid-template-columns:3.6em minmax(0,1fr) 2em"><span>Speed</span><input type="range" min="1" max="10" value="5" id="gifSpeed"><output id="gifSpeedO">5</output></div>
+    <label class="endsw"><input type="checkbox" id="gifEnd" checked> Add a little end card: "made with Turtle Toolkit"</label>
     <div class="btns"><button class="btn" id="gifPlay">▶ Preview</button><button class="btn go" id="gifMake">Make GIF</button></div>
     <div class="err" id="gifErr"></div>
     <div class="gifout" id="gifOut"></div>
@@ -175,6 +178,6 @@ label.tog input{width:22px;height:22px;accent-color:var(--teal)}
 
  <p class="foot">Turtle words: <b>fd</b> forward, <b>bk</b> back, <b>rt</b> right, <b>lt</b> left, <b>repeat</b> 4 [ ... ], <b>pu</b> pen up, <b>pd</b> pen down, <b>setpc</b> red or [255 0 0] or a hue like 200, <b>setxy</b> x y, <b>seth</b> heading, <b>home</b>. Runs in your browser: no account, nothing uploaded, nothing saved.</p>
 </main>
-<script type="module" src="/toolkit/toolkit.js?v=20261203-2"></script>
+<script type="module" src="/toolkit/toolkit.js?v=20261203-3"></script>
 </body>
 </html>

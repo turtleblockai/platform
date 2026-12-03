@@ -28,6 +28,8 @@ const CSS = `
 .tt-btns .go{background:#b5651d;border-color:#b5651d;color:#fff}
 .tt-btns .teal{background:#00635f;border-color:#00635f;color:#fff}
 .tt-card img,.tt-card canvas.tt-qr{display:block;width:100%;max-width:220px;border:1px solid #c9bda6;border-radius:10px;background:#fff;margin:.3rem 0;image-rendering:pixelated}
+.tt-sw2{display:flex;align-items:center;gap:.45rem;font-size:.74rem;color:#3d3630;margin:.3rem 0;cursor:pointer}
+.tt-sw2 input{width:20px;height:20px;accent-color:#00635f;flex:none}
 .tt-note{color:#6a6058;font-size:.7rem;margin:.3rem 0 0}
 .tt-chip{display:inline-block;border:1px dashed #b5651d;border-radius:999px;padding:.15rem .5rem;margin:.1rem .15rem .1rem 0;cursor:pointer;color:#7a4a17;background:#fffaf0;font:500 .7rem "IBM Plex Mono",monospace}
 .tr-tools-btn[aria-expanded=true]{background:#00635f!important;color:#fff!important;border-color:#00635f!important}
@@ -182,11 +184,11 @@ export function attach(api, btn) {
     const strokes = api.strokes.slice();
     card.insertAdjacentHTML("beforeend", `<h3>Turn your drawing into a GIF</h3>`);
     if (!strokes.length) { card.insertAdjacentHTML("beforeend", `<p>Draw something first, then come back here.</p>`); return; }
-    card.insertAdjacentHTML("beforeend", `<p>It replays every line, in order, as a little movie.</p><div class="tt-btns"><button type="button" class="go" data-make>Make GIF</button></div><div class="tt-out"></div>`);
+    card.insertAdjacentHTML("beforeend", `<p>It replays every line, in order, as a little movie.</p><label class="tt-sw2"><input type="checkbox" data-end checked> Add a little end card: "made with Turtle Toolkit"</label><div class="tt-btns"><button type="button" class="go" data-make>Make GIF</button></div><div class="tt-out"></div>`);
     card.querySelector("[data-make]").onclick = async (e) => {
       const b = e.currentTarget; b.disabled = true; b.textContent = "Making…"; await new Promise((r) => setTimeout(r, 30));
       try {
-        const blob = makeGif(strokes), url = URL.createObjectURL(blob);
+        const blob = makeGif(strokes, card.querySelector("[data-end]").checked), url = URL.createObjectURL(blob);
         const out = card.querySelector(".tt-out"); out.innerHTML = "";
         const img = new Image(); img.src = url; img.alt = "Your turtle drawing as a GIF";
         const a = el("button"); a.type = "button"; a.textContent = "Save GIF"; a.className = "teal"; a.onclick = () => saveFile(blob, "turtle-drawing.gif");
@@ -198,7 +200,7 @@ export function attach(api, btn) {
       b.disabled = false;
     };
   }
-  function makeGif(strokes) {
+  function makeGif(strokes, withEnd) {
     const Wd = 320, cv = document.createElement("canvas"); cv.width = cv.height = Wd; const g = cv.getContext("2d", { willReadFrequently: true });
     let a = -40, b2 = 40, c = -40, d = 40;
     strokes.forEach((s) => { a = Math.min(a, s[0], s[2]); b2 = Math.max(b2, s[0], s[2]); c = Math.min(c, s[1], s[3]); d = Math.max(d, s[1], s[3]); });
@@ -214,6 +216,7 @@ export function attach(api, btn) {
     paint(n); const palette = quantize(g.getImageData(0, 0, Wd, Wd).data, 128);
     const gif = GIFEncoder();
     frames.forEach((k, j) => { paint(k); gif.writeFrame(applyPalette(g.getImageData(0, 0, Wd, Wd).data, palette), Wd, Wd, { palette, delay: j === frames.length - 1 ? 2000 : 60 }); });
+    if (withEnd) addEndFrame(gif, Wd);
     gif.finish();
     return new Blob([gif.bytes()], { type: "image/gif" });
   }
@@ -269,3 +272,16 @@ function saveFile(blob, name) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
 }
 function canvasBlob(cv) { const d = atob(cv.toDataURL("image/png").split(",")[1]), u = new Uint8Array(d.length); for (let i = 0; i < d.length; i++) u[i] = d.charCodeAt(i); return new Blob([u], { type: "image/png" }); }
+
+// Quiet end frame: never drawn on the art itself, only as its own last frame.
+function endFrame(W) {
+  const c = document.createElement("canvas"); c.width = c.height = W; const g = c.getContext("2d", { willReadFrequently: true });
+  g.fillStyle = "#faf6ee"; g.fillRect(0, 0, W, W);
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillStyle = "#3d3630"; g.font = "500 " + Math.round(W * 0.042) + "px 'IBM Plex Mono', ui-monospace, Menlo, monospace";
+  g.fillText("made with Turtle Toolkit", W / 2, W * 0.47);
+  g.fillStyle = "#00635f"; g.font = "700 " + Math.round(W * 0.05) + "px 'IBM Plex Mono', ui-monospace, Menlo, monospace";
+  g.fillText("turtleblockai.com/toolkit", W / 2, W * 0.56);
+  return g.getImageData(0, 0, W, W).data;
+}
+function addEndFrame(gif, W) { const d = endFrame(W), pal = quantize(d, 16); gif.writeFrame(applyPalette(d, pal), W, W, { palette: pal, delay: 500 }); }

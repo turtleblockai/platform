@@ -337,6 +337,7 @@ function chips(el, list, onPick) {
         paintTo(gx, v, p.ops, k, W); const data = gx.getImageData(0, 0, W, W).data;
         gif.writeFrame(applyPalette(data, palette), W, W, { palette, delay: j === frames.length - 1 ? 1800 : 70 });
       });
+      if ($("gifEnd").checked) addEndFrame(gif, W);
       gif.finish();
       const blob = new Blob([gif.bytes()], { type: "image/gif" }), url = URL.createObjectURL(blob);
       $("gifOut").innerHTML = ""; const img = new Image(); img.src = url; img.alt = "Your turtle drawing as a GIF";
@@ -388,3 +389,16 @@ function saveFile(blob, name) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
 }
 function canvasBlob(cv) { const d = atob(cv.toDataURL("image/png").split(",")[1]), u = new Uint8Array(d.length); for (let i = 0; i < d.length; i++) u[i] = d.charCodeAt(i); return new Blob([u], { type: "image/png" }); }
+
+// Quiet end frame: never drawn on the art itself, only as its own last frame.
+function endFrame(W) {
+  const c = document.createElement("canvas"); c.width = c.height = W; const g = c.getContext("2d", { willReadFrequently: true });
+  g.fillStyle = "#faf6ee"; g.fillRect(0, 0, W, W);
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillStyle = "#3d3630"; g.font = "500 " + Math.round(W * 0.042) + "px 'IBM Plex Mono', ui-monospace, Menlo, monospace";
+  g.fillText("made with Turtle Toolkit", W / 2, W * 0.47);
+  g.fillStyle = "#00635f"; g.font = "700 " + Math.round(W * 0.05) + "px 'IBM Plex Mono', ui-monospace, Menlo, monospace";
+  g.fillText("turtleblockai.com/toolkit", W / 2, W * 0.56);
+  return g.getImageData(0, 0, W, W).data;
+}
+function addEndFrame(gif, W) { const d = endFrame(W), pal = quantize(d, 16); gif.writeFrame(applyPalette(d, pal), W, W, { palette: pal, delay: 500 }); }
