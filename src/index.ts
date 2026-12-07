@@ -9,6 +9,8 @@ export interface Env {
   DISCORD_APPLICATION_ID?: string;
   OPENAI_API_KEY?: string;
   OPENAI_MODEL?: string;
+  AI?: { run: (model: string, input: unknown) => Promise<any> };
+  WORKERS_AI_MODEL?: string;
 }
 
 const worldSpecSummary = {
@@ -316,7 +318,7 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === "/api/health") return Response.json({ ok: true, service: "turtleblockai-platform", message: "TurtleBlock AI is awake.", discord_interactions: "/api/discord/interactions", web_conversation: "/api/turtle/converse", turtle_conversation_engine: env.OPENAI_API_KEY ? "llm-enabled" : "deterministic-fallback", turtle_model: env.OPENAI_MODEL || null, minecraft_adapter: "staging-only" });
+    if (url.pathname === "/api/health") return Response.json({ ok: true, service: "turtleblockai-platform", message: "TurtleBlock AI is awake.", discord_interactions: "/api/discord/interactions", web_conversation: "/api/turtle/converse", turtle_conversation_engine: env.OPENAI_API_KEY ? "llm-enabled" : env.AI ? "workers-ai" : "deterministic-fallback", turtle_model: env.OPENAI_API_KEY ? (env.OPENAI_MODEL || null) : env.AI ? (env.WORKERS_AI_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast") : null, minecraft_adapter: "staging-only" });
     if (url.pathname === "/api/discord/interactions") return handleDiscordInteraction(request, env, makeInterpretation, ctx);
     if (url.pathname === "/api/minecraft/build" && request.method === "POST") { let body: unknown = null; try { body = await request.json(); } catch { body = null; } return minecraftStagingResponse(body); }
     if (url.pathname === "/api/worldspec" && request.method === "GET") return Response.json(worldSpecSummary);
