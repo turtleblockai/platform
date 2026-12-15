@@ -1,5 +1,5 @@
 (()=>{
-  const VERSION='2026-12-15.1';
+  const VERSION='2026-12-15.2';
   const summaries={
     home:'We built a place to build places: learner ideas become persistent, revisable worlds through dialogue, construction, experience, and reflection.',
     try:'Talk with Turtle inside the Human + Turtle Terrarium: wander, build, or throw in something weird while provenance stays visible.',
@@ -7,7 +7,7 @@
     worldspec:'WorldSpec preserves learner meaning as a persistent, inspectable representation that can move between dialogue, construction, experience, and revision.',
     charter:'The Turtle Charter keeps the learner in control: Turtle may collaborate, question, suggest, and build, but meaning and judgment remain human.',
     research:'The research lineage connects Logo, Critical Techno Constructivism, STEAMHAMLET, Minecraft, AI engagement, co-active emergence, and the developing Sanders research ontology.',
-    build:'The Build Log starts with one living Next Edge question, followed by completed and committed work in reverse chronological order.',
+    build:'The Build Log leads with the newest milestone, then one living Next Edge question, followed by completed and committed work in reverse chronological order.',
     terraria:'Turtle Terraria contains multiple bounded research habitats where human, Turtle, synthetic, world, and scholarly traces can cohabitate without losing provenance.',
     steamhamlet:'STEAMHAMLET is the earlier room of possibilities: ideas become manipulable objects, environments generate inquiry, and experience changes the representation.',
     reeducation:'RE/EDUCATION is where TurtleBlock AI is field-tested in live teaching, research, school design, and technical experimentation.',
@@ -121,10 +121,12 @@
     if(!stages.length)return source;
     const dated=[];
     for(const stage of stages){const label=(stage.querySelector('.date')?.textContent||'').trim();stage.remove();if(label!=='Current edge'&&label!=='Next')dated.push(stage)}
-    const lede=tpl.content.querySelector('.lede');if(lede)lede.textContent='One living Next Edge question stays open at the top. Completed and committed milestones follow newest first; older work remains visible below.';
+    const lede=tpl.content.querySelector('.lede');if(lede)lede.textContent='The newest milestone leads, then the one living Next Edge question. Completed and committed work follows newest first, and older work stays visible below.';
     const frag=document.createDocumentFragment();
+    const orderedEntries=[...dailyEntries].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+    const lead=document.createElement('template');lead.innerHTML=orderedEntries.slice(0,1).map(entryHtml).join('');frag.append(...lead.content.childNodes);
     const edge=document.createElement('template');edge.innerHTML=edgeHtml();frag.append(...edge.content.childNodes);
-    const daily=document.createElement('template');const orderedEntries=[...dailyEntries].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));daily.innerHTML=orderedEntries.map(entryHtml).join('');frag.append(...daily.content.childNodes);
+    const daily=document.createElement('template');daily.innerHTML=orderedEntries.slice(1).map(entryHtml).join('');frag.append(...daily.content.childNodes);
     for(const stage of dated.reverse())frag.append(stage);
     const anchor=tpl.content.querySelector('.pills');if(anchor)anchor.before(frag);else tpl.content.append(frag);
     tpl.content.querySelectorAll('a[href="/lab/"]').forEach(a=>{a.href='/terraria/';a.textContent='Turtle Terraria'});
