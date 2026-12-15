@@ -23,3 +23,5 @@ main{padding-top:28px!important}
 
 /* Same scrollbar on every page so short pages do not shift sideways */
 html{overflow-y:scroll!important;scrollbar-gutter:stable!important}
+
+.breakthrough{display:inline-block;margin:0 0 .35rem .5rem;padding:.12rem .5rem;border-radius:999px;background:var(--accent);color:var(--bg,#111);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}.buildimg{display:block;width:100%;height:auto;margin:.7rem 0;border-radius:10px}
