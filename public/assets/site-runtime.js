@@ -1,5 +1,5 @@
 (()=>{
-  const VERSION='2026-12-15.2';
+  const VERSION='2026-12-15.3';
   const summaries={
     home:'We built a place to build places: learner ideas become persistent, revisable worlds through dialogue, construction, experience, and reflection.',
     try:'Talk with Turtle inside the Human + Turtle Terrarium: wander, build, or throw in something weird while provenance stays visible.',
