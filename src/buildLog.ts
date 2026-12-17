@@ -24,6 +24,19 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-16-turtle-first-night",
+    date: "Dec 16, 2026",
+    title: "The Turtle moves into the server and builds the Globe live",
+    body: "The Turtle behavior pack went live on TURTLEBLOCKAI the evening of Dec 16, 2026. One slash command, /function turtle/hello, summons a baby turtle named Turtle beside the player. A wolf, a skeleton, a creeper, and a zombie went straight for it. The Turtle carries full resistance by design, so it rested in place and outlasted every attack. A second command, /function turtle/build_globe, set the Turtle building the Globe Theatre live, one fill every other game tick, with its progress in chat. By the time the walls closed, the night's mobs had wandered into the yard. Chat words such as !build come next; slash commands work today. One player so far; not learner-outcome evidence. Product remains v0.1.0.",
+    done: true,
+    breakthrough: true,
+    waitAMinute: {
+      summary: "Papert's turtle was a body a child could identify with: you play turtle to figure out what the turtle should do. Put that turtle inside a world with weather, night, and hostile mobs, and it becomes a character the learner looks after, which is a strong reason to come back and keep building.",
+      evidence: ["research/d1-reconciliation/2026-09-24-mindstorms-physical-copies.json", "research/daily-build/2026-10-22-sunshine-pce.md"]
+    },
+    images: [{"src": "/assets/builds/turtle-wolf.webp", "alt": "A wolf noses at a small turtle labeled Turtle beside a dirt block in Minecraft Education"}, {"src": "/assets/builds/turtle-skeleton.webp", "alt": "A skeleton with a bow stands over the Turtle, arrows stuck in the grass around it"}, {"src": "/assets/builds/globe-rising.webp", "alt": "The Globe Theatre's twenty-sided walls rising in the rain at night"}, {"src": "/assets/builds/globe-mobs.webp", "alt": "The finished Globe Theatre seen from above, galleries ringing a yard where night mobs have wandered in"}]
+  },
+  {
     id: "2026-12-16-turtle-server-stays-on",
     date: "Dec 16, 2026",
     title: "The Turtle gets a Minecraft Education server that stays on",
