@@ -91,8 +91,8 @@ This keeps the open question separate from the historical Build Log. Daily build
 
 ## Current theoretical question
 
-**Can “not that” remain uncertain?**
+**How should the Turtle build with players inside?**
 
-When a learner rejects something with deictic or partial language — “not that,” “keep this part,” “no, the other one” — how can Turtle bind the refusal to the smallest defensible object using local context while leaving unresolved ambiguity unresolved instead of inventing a broader intent?
+The Turtle now builds the Globe Theatre live, one fill at a time, while players stand in the space. How should it share that space: where people stand, what it announces, when it pauses, and how a learner steers it mid-build?
 
-This horizon follows the October 31 Refusal Scope Envelope regression (commit `d6c8a78239a645d7a417e010f3cb7a75a261ffd4`). The completed work now preserves an exact refused object and scope; the open question is how Turtle knows which object the learner meant when natural language is incomplete. Interaction Capture already treats deixis as context-dependent, so the next research move should preserve candidate pointers and uncertainty rather than manufacture precision. No deployed deictic-resolution behavior is claimed. The public machine-readable source of truth is `public/data/next-edge.json`.
+This horizon follows the Dec 16, 2026 Build Log entry in which the Turtle moved into its own Minecraft Education server and built the Globe Theatre live while night mobs wandered into the yard. The completed work generates an inhabitable build; the open question is how the Turtle builds alongside the people who will inhabit it. The prior question, "Can “not that” remain uncertain?", is retired as a historical research signal. No deployed shared-space building behavior is claimed. The public machine-readable source of truth is `public/data/next-edge.json`.

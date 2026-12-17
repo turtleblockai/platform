@@ -446,11 +446,19 @@ export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
 ];
 
 export const NEXT_EDGE_FALLBACK = {
-  date: "Oct 31, 2026",
-  title: "Can “not that” remain uncertain?",
-  question: "When a learner rejects something with deictic or partial language — “not that,” “keep this part,” “no, the other one” — how can Turtle bind the refusal to the smallest defensible object using local context while leaving unresolved ambiguity unresolved instead of inventing a broader intent?",
-  xFactor: "whoooo knooooowwwssssssssssss — maybe the honest representation of “not that” is temporarily a little cloud with two arrows, not a falsely precise memory."
+  date: "Dec 16, 2026",
+  title: "How should the Turtle build with players inside?",
+  question: "The Turtle now builds the Globe Theatre live, one fill at a time, while players stand in the space. How should it share that space: where people stand, what it announces, when it pauses, and how a learner steers it mid-build?",
+  xFactor: "whoooo knooooowwwssssssssssss: maybe the zombies already bought front-row seats."
 };
+
+function usDate(value: string) {
+  const iso = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (iso) return `${iso[2]}-${iso[3]}-${iso[1]}`;
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}-${d.getFullYear()}`;
+}
 
 function escapeHtml(value: string) {
   return value
@@ -473,11 +481,11 @@ function entryHtml(entry: BuildLogEntry) {
   const badge = entry.breakthrough ? '<span class="breakthrough">Breakthrough</span>' : "";
   const body = entry.body.split("\n\n").map((para) => `<p>${escapeHtml(para)}</p>`).join("");
   const images = (entry.images || []).map((img) => `<img class="buildimg" src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy">`).join("");
-  return `<div class="stage${entry.breakthrough ? " breakthrough-entry" : ""}" id="${escapeHtml(entry.id)}" data-build-entry-id="${escapeHtml(entry.id)}"><span class="date">${escapeHtml(entry.date)}</span>${badge}<strong${doneClass}>${marker}${escapeHtml(entry.title)}</strong>${images}${body}${waitAMinuteHtml(entry)}</div>`;
+  return `<div class="stage${entry.breakthrough ? " breakthrough-entry" : ""}" id="${escapeHtml(entry.id)}" data-build-entry-id="${escapeHtml(entry.id)}"><span class="date">${escapeHtml(usDate(entry.date))}</span>${badge}<strong${doneClass}>${marker}${escapeHtml(entry.title)}</strong>${images}${body}${waitAMinuteHtml(entry)}</div>`;
 }
 
 function nextEdgeHtml() {
-  return `<div class="stage nextedge" id="next-edge-worker-fallback"><span class="date">Next Edge · ${escapeHtml(NEXT_EDGE_FALLBACK.date)}</span><strong>✦ ${escapeHtml(NEXT_EDGE_FALLBACK.title)}</strong><p>${escapeHtml(NEXT_EDGE_FALLBACK.question)}</p><div class="edgex">X factor · ${escapeHtml(NEXT_EDGE_FALLBACK.xFactor)}</div></div>`;
+  return `<div class="stage nextedge" id="next-edge-worker-fallback"><span class="date">Next Edge · ${escapeHtml(usDate(NEXT_EDGE_FALLBACK.date))}</span><strong>✦ ${escapeHtml(NEXT_EDGE_FALLBACK.title)}</strong><p>${escapeHtml(NEXT_EDGE_FALLBACK.question)}</p><div class="edgex">X factor · ${escapeHtml(NEXT_EDGE_FALLBACK.xFactor)}</div></div>`;
 }
 
 export function injectBuildLogRuntime(html: string) {
