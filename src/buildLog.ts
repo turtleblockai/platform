@@ -24,6 +24,17 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-16-turtle-server-stays-on",
+    date: "Dec 16, 2026",
+    title: "The Turtle gets a Minecraft Education server that stays on",
+    body: "Turtle now has its own persistent Minecraft Education dedicated server. TURTLEBLOCKAI launched Dec 16, 2026 on the RE/EDUCATION tenant, running on an Ubuntu Linux server in Los Angeles and registered through Microsoft's dedicated server tooling with an admin device-code sign-in. Broadcast and cross-tenant sharing are on, so the server appears in the Minecraft Education Servers list with no address to type. Turtle Builds, starting with the Globe Theatre, now have a home that stays on, beyond a single laptop world. Next: auto-start on reboot and nightly world backups. Server launched and listed; first player sessions are still ahead. Product remains v0.1.0.",
+    done: true,
+    waitAMinute: {
+      summary: "Turtle's research calls for a Persistent Computing Environment, where a world keeps its history between sessions. A server that stays on brings that persistence into Minecraft Education: a build a learner walks into today is still standing tomorrow, ready for the next revision.",
+      evidence: ["worldspec/SESSION_STORAGE.md", "research/daily-build/2026-10-21-sunshine-pce.md"]
+    }
+  },
+  {
     id: "2026-12-15-turtle-built-the-globe",
     date: "Dec 15, 2026",
     title: "A Logo turtle drawing becomes a Globe Theatre you can walk into",
