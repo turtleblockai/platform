@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's Turtle Quest · TurtleBlock AI</title>
+<meta name="description" content="Today's Turtle quest and code of the day for the TURTLEBLOCKAI Minecraft Education world.">
+<link rel="canonical" href="https://turtleblockai.com/today/">
+<link rel="icon" href="/favicon.svg">
+<style>
+  :root{--bg:#faf6ee;--card:#fffaf0;--border:#c9bda6;--text:#121010;--muted:#3d3630;--accent:#00635f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 "Fraunces",Georgia,serif}
+  main{max-width:640px;margin:0 auto;padding:40px 20px 60px}
+  .kicker{font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:34px;line-height:1.15;margin:10px 0 6px}
+  .date{color:var(--muted);margin:0 0 24px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}
+  .code{display:inline-block;margin-top:6px;font:700 40px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--accent);background:#fff;border:2px dashed var(--accent);border-radius:10px;padding:12px 18px}
+  .repeat{font:600 17px/1.4 ui-monospace,Menlo,monospace;background:#f1e9da;border-radius:8px;padding:8px 12px;display:inline-block}
+  h2{font-size:20px;margin:26px 0 8px}
+  ol{padding-left:22px}
+  .links a{color:var(--accent)}
+  footer{margin-top:36px;font-size:15px;color:var(--muted)}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Today's Turtle quest</div>
+  <h1 id="title">Loading today's quest</h1>
+  <p class="date" id="date"></p>
+  <div class="card">
+    <p id="quest"></p>
+    <p class="repeat" id="repeat"></p>
+    <h2>Code of the day</h2>
+    <div class="code" id="code">····</div>
+    <div class="links" id="links"></div>
+  </div>
+  <h2>How to knock</h2>
+  <ol>
+    <li>Join the TURTLEBLOCKAI world.</li>
+    <li>Use a turtle scute, and the Turtle asks for today's code.</li>
+    <li>Type the code. The right one opens a turtle chest beside you.</li>
+  </ol>
+  <footer>A new quest arrives every day at midnight Pacific. Teachers: save this page once as the world's resource link. <a href="/build/">Build Log</a></footer>
+</main>
+<script>
+(async () => {
+  const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" });
+  const key = fmt.format(new Date());
+  const [y, m, d] = key.split("-");
+  document.getElementById("date").textContent = `${m}-${d}-${y}`;
+  try {
+    const data = await (await fetch("/data/turtle-days.json", { cache: "no-store" })).json();
+    const q = data.days[key] || data.default;
+    document.getElementById("title").textContent = q.title;
+    document.getElementById("quest").textContent = q.quest;
+    document.getElementById("repeat").textContent = q.repeat || "";
+    document.getElementById("code").textContent = q.code;
+    const links = document.getElementById("links");
+    for (const l of q.links || []) { const a = document.createElement("a"); a.href = l.url; a.textContent = l.label; a.rel = "noopener"; const p = document.createElement("p"); p.append(a); links.append(p); }
+  } catch {
+    document.getElementById("title").textContent = "Walk any polygon";
+    document.getElementById("code").textContent = "FD72";
+  }
+})();
+</script>
+</body>
+</html>

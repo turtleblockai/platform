@@ -1,0 +1,33 @@
+{
+  "timezone": "America/Los_Angeles",
+  "default": {
+    "title": "Walk any polygon",
+    "quest": "Pick a number of sides. Turn 360 divided by that number each time, and the Turtle comes home. Walk it in the world, then knock on the Turtle.",
+    "code": "FD72",
+    "chest": "builder_kit",
+    "repeat": "REPEAT 5 [FD 6 RT 72]"
+  },
+  "days": {
+    "2026-12-17": {
+      "title": "Knock on the Pentagon",
+      "quest": "Five sides, five turns of 72. Walk REPEAT 5 [FD 6 RT 72] on the grass, then knock on the Turtle and give it today's code.",
+      "code": "RT72",
+      "chest": "builder_kit",
+      "repeat": "REPEAT 5 [FD 6 RT 72]"
+    },
+    "2026-12-18": {
+      "title": "Six turns of sixty",
+      "quest": "A hexagon turns 60 each time. Lay one out in blocks, stand in the middle, and knock on the Turtle with today's code.",
+      "code": "RT60",
+      "chest": "builder_kit",
+      "repeat": "REPEAT 6 [FD 5 RT 60]"
+    },
+    "2026-12-19": {
+      "title": "Twenty sides make a theatre",
+      "quest": "The Globe Theatre is REPEAT 20 [FD 5 RT 18]. Find it on the server, walk the yard, and knock on the Turtle with today's code.",
+      "code": "RT18",
+      "chest": "builder_kit",
+      "repeat": "REPEAT 20 [FD 5 RT 18]"
+    }
+  }
+}
