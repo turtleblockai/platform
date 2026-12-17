@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turtle Builds: The Globe Theatre</title>
+<style>
+body{margin:0;font:15px/1.45 system-ui,sans-serif;background:#fffaf0;color:#1d2b2a}
+header{padding:14px 20px;border-bottom:1px solid #e3d8c3}h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:#5b6b69}
+main{display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1.3fr);gap:16px;padding:16px 20px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e3d8c3;border-radius:12px;padding:12px}
+h2{margin:0 0 6px;font-size:15px;color:#00635f}
+code,pre,.logo{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.logo{font-size:17px;background:#f4efe3;border-radius:8px;padding:8px 10px;margin:6px 0}
+canvas{width:100%;display:block;border-radius:8px}
+.math{font-size:13.5px;background:#f8f5ec;border-radius:8px;padding:8px 10px;margin-top:8px}
+.math b{color:#b5651d}
+label{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin:6px 0}
+input[type=range]{flex:1}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;border:1px solid #00635f;background:#00635f;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+button.ghost{background:#fff;color:#00635f}
+.stat{font-size:13px;color:#5b6b69;margin-top:6px}
+pre{max-height:240px;overflow:auto;background:#1d2b2a;color:#f4efe3;padding:10px;border-radius:8px;font-size:12px}
+</style></head><body>
+<header><h1>🐢 Turtle Builds: The Globe Theatre</h1><p>Draw the footprint with Logo. Stack it into a theatre you can walk into. Same code, here and in Minecraft Education.</p></header>
+<main>
+<section class="card">
+<h2>1 · The turtle draws the footprint</h2>
+<div class="logo" id="logo"></div>
+<canvas id="flat" width="560" height="560"></canvas>
+<div class="math" id="math"></div>
+<label>Sides <input id="n" type="range" min="5" max="24" value="20"><span id="nv"></span></label>
+<label>Side length (blocks) <input id="s" type="range" min="3" max="8" value="5"><span id="sv"></span></label>
+<label>Galleries <input id="f" type="range" min="1" max="4" value="3"><span id="fv"></span></label>
+<label>Gallery depth <input id="d" type="range" min="3" max="6" value="4"><span id="dv"></span></label>
+<div class="row"><button id="globe" class="ghost">The Globe (20)</button><button id="rose" class="ghost">The Rose (14)</button><button id="draw" class="ghost">Replay the turtle</button></div>
+</section>
+<section class="card">
+<h2>2 · Stack it into a hollow build</h2>
+<canvas id="iso" width="900" height="680"></canvas>
+<div class="row"><button id="cut">Cut it open</button><button id="copy" class="ghost">Copy MakeCode</button></div>
+<div class="stat" id="stat"></div>
+<details><summary>The MakeCode (JavaScript view)</summary><pre id="code"></pre></details>
+</section>
+</main>
+<script>
+const SRC = "// TurtleBlock AI \u00b7 Turtle Builds: The Globe Theatre (1599)\n// MakeCode for Minecraft Education, JavaScript view.\n// HOW TO USE: stand where you want the middle of the yard, with open space\n// about 40 blocks wide around you. Type \"globe\" in chat.\n// Change the numbers below and type \"globe\" again to build your own theatre.\n\nlet SIDES = 20     // the Globe had about 20 sides. Try 14 for the Rose Theatre.\nlet SIDE = 5       // length of each outside side, in blocks\nlet FLOORS = 3     // three galleries of seats\nlet STORY = 4      // blocks from one gallery floor to the next\nlet DEPTH = 4      // how deep each gallery is, from yard to outside wall\n\n// ---------- 1. The turtle draws the footprint (Logo) ----------\n// REPEAT SIDES [FD SIDE RT 360/SIDES]\n// Each turn is 360 / SIDES degrees. All the turns add up to 360: one full trip around.\nlet xs: number[] = []\nlet zs: number[] = []\nfunction logoPolygon(n: number, side: number) {\n    xs = []; zs = []\n    let x = 0, z = 0, heading = 0\n    for (let k = 0; k < n; k++) {\n        xs.push(x); zs.push(z)\n        // FD: trig turns the turtle's heading into steps east (x) and north (z)\n        x += side * Math.sin(heading * Math.PI / 180)\n        z -= side * Math.cos(heading * Math.PI / 180)\n        heading += 360 / n          // RT 360/n\n    }\n    // Move the shape so its middle sits where you stand\n    let cx = 0, cz = 0\n    for (let k = 0; k < n; k++) { cx += xs[k] / n; cz += zs[k] / n }\n    for (let k = 0; k < n; k++) { xs[k] -= cx; zs[k] -= cz }\n}\n\n// apothem = distance from the middle to the middle of a side = SIDE / (2 tan(180/n))\nfunction apothem(): number { return SIDE / (2 * Math.tan(Math.PI / SIDES)) }\n\n// For one row of blocks (a z value), find where a smaller copy of the shape starts and stops.\n// k shrinks the shape: k = 1 is the full footprint, k = 0.5 is half size.\nlet lo = 0, hi = 0\nfunction row(z: number, k: number): boolean {\n    let a = 9999, b = -9999\n    for (let i = 0; i < SIDES; i++) {\n        let j = (i + 1) % SIDES\n        let z1 = zs[i] * k, z2 = zs[j] * k\n        if ((z >= Math.min(z1, z2)) && (z <= Math.max(z1, z2)) && z1 != z2) {\n            let x = xs[i] * k + (z - z1) * (xs[j] - xs[i]) * k / (z2 - z1)\n            a = Math.min(a, x); b = Math.max(b, x)\n        }\n    }\n    lo = Math.ceil(a); hi = Math.floor(b)\n    return lo <= hi\n}\n\n// ---------- 2. Build: one fill per row, so the code stays short ----------\nlet ox = 0, oy = 0, oz = 0\nfunction box(block: Block, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) {\n    blocks.fill(block, world(ox + x0, oy + y0, oz + z0), world(ox + x1, oy + y1, oz + z1), FillOperation.Replace)\n}\n// Fill the shape (shrunk by k) from height y0 to y1\nfunction shape(block: Block, k: number, y0: number, y1: number) {\n    let R = Math.ceil(apothem() / Math.cos(Math.PI / SIDES)) + 1\n    for (let z = -R; z <= R; z++) {\n        if (row(z, k)) box(block, lo, y0, z, hi, y1, z)\n    }\n}\n// k for a shape that is d blocks inside the outside wall\nfunction inset(d: number): number { return (apothem() - d) / apothem() }\n\nfunction buildTheatre() {\n    let p = player.position()\n    ox = p.getValue(Axis.X); oy = p.getValue(Axis.Y); oz = p.getValue(Axis.Z)\n    logoPolygon(SIDES, SIDE)\n    let TOP = FLOORS * STORY\n    let yard = inset(DEPTH)            // the open yard inside the galleries\n    let a = apothem()\n\n    shape(WHITE_CONCRETE, 1, -1, TOP)                 // a solid drum, white like plaster\n    for (let f = 0; f < FLOORS; f++) {                // hollow out each gallery\n        shape(AIR, inset(1), f * STORY, f * STORY + STORY - 1)\n        shape(PLANKS_OAK, inset(1), f * STORY - 1, f * STORY - 1)   // wooden floor\n    }\n    shape(HAY_BLOCK, 1, TOP, TOP)                     // thatched roof\n    shape(HAY_BLOCK, inset(1), TOP + 1, TOP + 1)\n    shape(AIR, yard, 0, TOP + 1)                      // open the yard to the sky\n    shape(DIRT, yard, -1, -1)                         // groundlings stand on dirt\n    for (let f = 1; f < FLOORS; f++) {                // railings on the upper galleries\n        shape(OAK_FENCE, inset(DEPTH - 1), f * STORY, f * STORY)\n        shape(AIR, yard, f * STORY, f * STORY)\n    }\n    // Timber posts at every corner, inside and out\n    for (let i = 0; i < SIDES; i++) {\n        let k = inset(DEPTH - 0.5)\n        box(LOG_OAK, Math.round(xs[i] * k), 0, Math.round(zs[i] * k), Math.round(xs[i] * k), TOP - 1, Math.round(zs[i] * k))\n        k = inset(0.5)\n        box(LOG_OAK, Math.round(xs[i] * k), 0, Math.round(zs[i] * k), Math.round(xs[i] * k), TOP - 1, Math.round(zs[i] * k))\n    }\n    // The stage: pushes into the yard from the south side. One block high, so you can hop up\n    let back = Math.floor(a * yard) + 1\n    let front = back - Math.min(8, Math.floor(a * yard))      // reaches about halfway into the yard\n    let w = Math.min(5, Math.floor(a * yard / 2))            // half the stage's width\n    box(PLANKS_SPRUCE, -w, 0, front, w, 0, back)\n    box(LOG_OAK, -w, 1, front, -w, 2 * STORY - 1, front)     // two pillars\n    box(LOG_OAK, w, 1, front, w, 2 * STORY - 1, front)\n    box(PLANKS_SPRUCE, -w, 2 * STORY, front, w, 2 * STORY, back)   // \"the heavens\": the painted roof over the stage\n    // Stairs: east side goes up to gallery 2, west side up to gallery 3\n    for (let f = 1; f < FLOORS; f++) {\n        let side = f % 2 == 1 ? 1 : -1\n        let base = (f - 1) * STORY\n        row(-3, yard)\n        let x = side > 0 ? hi + 1 : lo - 2\n        for (let s = 0; s < STORY; s++) {\n            let z = -3 + s\n            box(PLANKS_OAK, x, base - 1, z, x + 1, base + s, z)            // the step\n            box(AIR, x, base + s + 1, z, x + 1, base + s + 3, z)           // head room\n        }\n    }\n    // Front door for the groundlings, on the north side\n    box(AIR, -1, 0, -Math.ceil(a) - 1, 1, 2, -Math.floor(a * yard))\n    player.say(\"Your theatre: \" + SIDES + \" sides, each turn \" + Math.round(360 / SIDES * 10) / 10 + \" degrees. All the turns add up to 360.\")\n}\n\nplayer.onChat(\"globe\", buildTheatre)\n";
+const $ = id => document.getElementById(id);
+let cut = false;
+function params(){ return {n:+$('n').value, s:+$('s').value, f:+$('f').value, d:+$('d').value}; }
+function codeFor(p){ return SRC.replace(/let SIDES = \d+/, 'let SIDES = '+p.n).replace(/let SIDE = \d+/, 'let SIDE = '+p.s).replace(/let FLOORS = \d+/, 'let FLOORS = '+p.f).replace(/let DEPTH = \d+/, 'let DEPTH = '+p.d); }
+function runCode(code){
+  const vox = new Map(); let fills = 0, said = '', handler = null;
+  const B = {}; ['AIR','WHITE_CONCRETE','PLANKS_OAK','HAY_BLOCK','DIRT','OAK_FENCE','LOG_OAK','PLANKS_SPRUCE'].forEach(k=>B[k]=k);
+  const api = { FillOperation:{Replace:0}, Axis:{X:0,Y:1,Z:2}, world:(x,y,z)=>[x,y,z],
+    blocks:{fill(b,p,q){fills++; for(let x=Math.min(p[0],q[0]);x<=Math.max(p[0],q[0]);x++)for(let y=Math.min(p[1],q[1]);y<=Math.max(p[1],q[1]);y++)for(let z=Math.min(p[2],q[2]);z<=Math.max(p[2],q[2]);z++)vox.set(x+','+y+','+z,b);}},
+    player:{position:()=>({getValue:()=>0}), say:s=>said=s, onChat:(c,f)=>handler=f} };
+  const js = code.replace(/: (number|Block|boolean)(\[\])?/g,'');
+  const names = Object.keys(api).concat(Object.keys(B));
+  new Function(...names, js)(...names.map(k=>k in api?api[k]:B[k]));
+  handler();
+  return {vox, fills, said};
+}
+const COL={WHITE_CONCRETE:[236,232,222],PLANKS_OAK:[176,138,84],HAY_BLOCK:[214,176,58],DIRT:[134,96,67],OAK_FENCE:[150,115,70],LOG_OAK:[102,78,48],PLANKS_SPRUCE:[115,85,52]};
+const rgb=(c,f)=>`rgb(${c.map(v=>Math.round(v*f)).join(',')})`;
+function drawIso(vox){
+  const cv=$('iso'), g=cv.getContext('2d'); g.fillStyle='#b2d0e8'; g.fillRect(0,0,cv.width,cv.height);
+  let cells=[]; let R=0;
+  for(const [k,b] of vox){ if(b==='AIR')continue; let [x,y,z]=k.split(',').map(Number); x=-x; z=-z; if(cut&&x+z>1&&y>=0)continue; cells.push([x,y,z,b]); R=Math.max(R,Math.abs(x),Math.abs(z)); }
+  const S=Math.min(15, 300/(R+2)), ox=cv.width/2, oy=cv.height/2+40;
+  const P=(x,y,z)=>[ox+(x-z)*S*0.866, oy+(x+z)*S*0.5-y*S];
+  cells.sort((a,b)=>(a[0]+a[2])-(b[0]+b[2])||a[1]-b[1]);
+  const poly=(pts,fill)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=fill;g.fill();g.strokeStyle='rgba(0,0,0,.12)';g.stroke();};
+  for(const [x,y,z,b] of cells){ const c=COL[b]||[200,0,200];
+    poly([P(x,y+1,z),P(x+1,y+1,z),P(x+1,y+1,z+1),P(x,y+1,z+1)],rgb(c,1));
+    poly([P(x,y,z+1),P(x+1,y,z+1),P(x+1,y+1,z+1),P(x,y+1,z+1)],rgb(c,.72));
+    poly([P(x+1,y,z),P(x+1,y,z+1),P(x+1,y+1,z+1),P(x+1,y+1,z)],rgb(c,.86)); }
+}
+let anim=0;
+function drawFlat(p, animate){
+  const cv=$('flat'), g=cv.getContext('2d'), W=cv.width;
+  const n=p.n, s=p.s, R=s/(2*Math.sin(Math.PI/n)), a=s/(2*Math.tan(Math.PI/n)), k=(a-p.d)/a;
+  // turtle walk, exactly as in the MakeCode
+  let pts=[], x=0,z=0,h=0; for(let i=0;i<n;i++){pts.push([x,z,h]); x+=s*Math.sin(h*Math.PI/180); z-=s*Math.cos(h*Math.PI/180); h+=360/n;}
+  let cx=pts.reduce((t,q)=>t+q[0],0)/n, cz=pts.reduce((t,q)=>t+q[1],0)/n; pts=pts.map(q=>[q[0]-cx,q[1]-cz,q[2]]);
+  const sc=(W/2-40)/R, X=v=>W/2+v*sc, Z=v=>W/2+v*sc;
+  const id=++anim; let t=animate?0:n;
+  function frame(){
+    if(id!==anim)return;
+    g.clearRect(0,0,W,W); g.fillStyle='#fffdf7'; g.fillRect(0,0,W,W);
+    g.strokeStyle='#eee5d3'; g.lineWidth=1; for(let v=-Math.ceil(R);v<=Math.ceil(R);v++){g.beginPath();g.moveTo(X(v),0);g.lineTo(X(v),W);g.stroke();g.beginPath();g.moveTo(0,Z(v));g.lineTo(W,Z(v));g.stroke();}
+    g.setLineDash([4,4]); g.strokeStyle='#9bb'; g.beginPath(); g.arc(X(0),Z(0),R*sc,0,7); g.stroke(); g.setLineDash([]);
+    const done=Math.min(n,Math.floor(t)), frac=t-done;
+    g.strokeStyle='#00635f'; g.lineWidth=3; g.beginPath(); g.moveTo(X(pts[0][0]),Z(pts[0][1]));
+    for(let i=1;i<=done;i++){const q=pts[i%n]; g.lineTo(X(q[0]),Z(q[1]));}
+    let tx=pts[done%n][0], tz=pts[done%n][1], th=pts[done%n][2];
+    if(done<n){const q=pts[(done+1)%n]; tx+= (q[0]-tx)*frac; tz+=(q[1]-tz)*frac; g.lineTo(X(tx),Z(tz));}
+    g.stroke();
+    if(done>=n){ g.setLineDash([6,4]); g.strokeStyle='#b5651d'; g.lineWidth=2; g.beginPath(); pts.forEach((q,i)=>i?g.lineTo(X(q[0]*k),Z(q[1]*k)):g.moveTo(X(q[0]*k),Z(q[1]*k))); g.closePath(); g.stroke(); g.setLineDash([]);
+      g.fillStyle='#b5651d'; g.font='13px ui-monospace,monospace'; g.textAlign='center'; g.fillText('open yard',X(0),Z(0)-4); g.fillText('stage ↓',X(0),Z(a*k)-10);
+      g.strokeStyle='#1d2b2a'; g.beginPath(); g.moveTo(X(0),Z(0)); g.lineTo(X(pts[0][0]),Z(pts[0][1])); g.stroke(); g.fillStyle='#1d2b2a'; g.fillText('R',(X(0)+X(pts[0][0]))/2+10,(Z(0)+Z(pts[0][1]))/2); }
+    // the turtle
+    g.save(); g.translate(X(tx),Z(tz)); g.rotate(th*Math.PI/180); g.fillStyle='#2e7d32'; g.beginPath(); g.moveTo(0,-11); g.lineTo(8,8); g.lineTo(-8,8); g.closePath(); g.fill(); g.restore();
+    if(t<n){t+=0.08; requestAnimationFrame(frame);}
+  }
+  frame();
+  $('logo').textContent=`REPEAT ${n} [FD ${s} RT ${+(360/n).toFixed(2)}]`;
+  $('math').innerHTML=`Each turn: <b>360 ÷ ${n} = ${+(360/n).toFixed(2)}°</b>. ${n} turns × ${+(360/n).toFixed(2)}° = <b>360°</b>, one full trip.<br>
+  Middle to a corner: <b>R = side ÷ (2·sin(180°/${n})) = ${R.toFixed(1)}</b> blocks. Middle to a wall: <b>a = side ÷ (2·tan(180°/${n})) = ${a.toFixed(1)}</b>.<br>
+  Each FD turns the heading into blocks: <b>x += side·sin(heading)</b>, <b>z −= side·cos(heading)</b>.<br>
+  The yard is the same shape, shrunk to <b>(a − ${p.d}) ÷ a = ${k.toFixed(2)}</b> of the size.`;
+}
+function update(animate){
+  const p=params(); ['n','s','f','d'].forEach(k=>$(k+'v').textContent=p[k]);
+  drawFlat(p, animate);
+  const code=codeFor(p); $('code').textContent=code;
+  const r=runCode(code); drawIso(r.vox);
+  let solid=0; for(const b of r.vox.values()) if(b!=='AIR') solid++;
+  $('stat').textContent=`${r.fills} fill commands build ${solid.toLocaleString()} blocks from about 120 lines of code, so one run does it all. In game: "${r.said}"`;
+}
+['n','s','f','d'].forEach(k=>$(k).addEventListener('input',()=>update(false)));
+$('globe').onclick=()=>{$('n').value=20;$('s').value=5;$('f').value=3;$('d').value=4;update(true);};
+$('rose').onclick=()=>{$('n').value=14;$('s').value=5;$('f').value=3;$('d').value=4;update(true);};
+$('draw').onclick=()=>update(true);
+$('cut').onclick=()=>{cut=!cut;$('cut').textContent=cut?'Close it up':'Cut it open';drawIso(runCode(codeFor(params())).vox);};
+$('copy').onclick=()=>{navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy MakeCode',1500);};
+update(true);
+</script></body></html>
