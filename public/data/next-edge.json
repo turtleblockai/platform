@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "updated_at": "2026-10-31",
+  "updated_at": "2026-12-16",
   "status": "open_question",
-  "title": "Can “not that” remain uncertain?",
-  "question": "When a learner rejects something with deictic or partial language — “not that,” “keep this part,” “no, the other one” — how can Turtle bind the refusal to the smallest defensible object using local context while leaving unresolved ambiguity unresolved instead of inventing a broader intent?",
-  "why_now": "The Refusal Scope Envelope can now preserve an exact refused object and scope across later turns, but it assumes the target object is already known. Interaction Capture explicitly notes that deictic language is uninterpretable without local conversational and world context. The next edge therefore moves from persistence to target resolution: how to identify the smallest defensible object without converting uncertainty into machine-authored meaning.",
-  "follows_commit": "808fc2d95bdd532f426dce37a009ef613fbb0352",
-  "follows_commit_role": "turtle_builds_globe_breakthrough_post",
-  "follows_build_log_entry_id": "2026-12-15-turtle-built-the-globe",
+  "title": "How should the Turtle build with players inside?",
+  "question": "The Turtle now builds the Globe Theatre live, one fill at a time, while players stand in the space. How should it share that space: where people stand, what it announces, when it pauses, and how a learner steers it mid-build?",
+  "why_now": "On its first night on the server, the Turtle raised the Globe while a wolf, a skeleton, a creeper, and a zombie wandered into the yard. A build that happens around people turns construction into a shared event. The next edge moves from generating an inhabitable build to building it alongside its inhabitants.",
+  "follows_commit": "626bd18ddd8716f89de33e9dd6d10bfaaadc0303",
+  "follows_commit_role": "turtle_dedicated_server_post",
+  "follows_build_log_entry_id": "2026-12-16-turtle-first-night",
   "inputs": [
     "worldspec/tests/refusal-scope-envelope-cases.json",
     "scripts/validate-refusal-scope-envelope.mjs",
@@ -25,11 +25,11 @@
     "wait_a_minute_cross_connection"
   ],
   "possible_possibles": [
-    "Represent multiple candidate refused-object pointers with explicit uncertainty until later context resolves them.",
-    "Use local WorldSpec and recent world-state references to narrow the target without copying raw dialogue into generalized memory.",
-    "Require learner clarification only when the remaining ambiguity would materially change what Turtle suppresses or resurfaces."
+    "Mark the footprint before the first fill and tell players where to stand.",
+    "Pause when a player steps into the next wall, then resume once the space clears.",
+    "Narrate each phase in chat (footprint, walls, galleries, roof) so watchers learn the turtle math as it rises."
   ],
-  "x_factor": "whoooo knooooowwwssssssssssss — maybe the honest representation of “not that” is temporarily a little cloud with two arrows, not a falsely precise memory.",
+  "x_factor": "whoooo knooooowwwssssssssssss: maybe the zombies already bought front-row seats.",
   "constraints": [
     "Do not infer a broader task, purpose, identity, or enduring preference from a local refusal.",
     "No private raw dialogue duplication merely to resolve deixis.",

@@ -24,6 +24,30 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-16-turtle-first-night",
+    date: "Dec 16, 2026",
+    title: "The Turtle moves into the server and builds the Globe live",
+    body: "“Curious about my new TURTLEBLOCKAI server? Well, me too! It’s already got me thinking beyond what I expect is possible and wondering about what I haven’t yet thought is possible.” Bryan Sanders, on the STEAMHAMLET Discord, Dec 16, 2026\n\nThe Turtle behavior pack went live on TURTLEBLOCKAI the evening of Dec 16, 2026. One slash command, /function turtle/hello, summons a baby turtle named Turtle beside the player. A wolf, a skeleton, a creeper, and a zombie went straight for it. The Turtle carries full resistance by design, so it rested in place and outlasted every attack. A second command, /function turtle/build_globe, set the Turtle building the Globe Theatre live, one fill every other game tick, with its progress in chat. By the time the walls closed, the night's mobs had wandered into the yard. Chat words such as !build come next; slash commands work today. One player so far; not learner-outcome evidence. Product remains v0.1.0.",
+    done: true,
+    breakthrough: true,
+    waitAMinute: {
+      summary: "Papert's turtle was a body a child could identify with: you play turtle to figure out what the turtle should do. Put that turtle inside a world with weather, night, and hostile mobs, and it becomes a character the learner looks after, which is a strong reason to come back and keep building.",
+      evidence: ["research/d1-reconciliation/2026-09-24-mindstorms-physical-copies.json", "research/daily-build/2026-10-22-sunshine-pce.md"]
+    },
+    images: [{"src": "/assets/builds/turtle-wolf.webp", "alt": "A wolf noses at a small turtle labeled Turtle beside a dirt block in Minecraft Education"}, {"src": "/assets/builds/turtle-skeleton.webp", "alt": "A skeleton with a bow stands over the Turtle, arrows stuck in the grass around it"}, {"src": "/assets/builds/globe-rising.webp", "alt": "The Globe Theatre's twenty-sided walls rising in the rain at night"}, {"src": "/assets/builds/globe-mobs.webp", "alt": "The finished Globe Theatre seen from above, galleries ringing a yard where night mobs have wandered in"}]
+  },
+  {
+    id: "2026-12-16-turtle-server-stays-on",
+    date: "Dec 16, 2026",
+    title: "The Turtle gets a Minecraft Education server that stays on",
+    body: "Turtle now has its own persistent Minecraft Education dedicated server. TURTLEBLOCKAI launched Dec 16, 2026 on the RE/EDUCATION tenant, running on an Ubuntu Linux server in Los Angeles and registered through Microsoft's dedicated server tooling with an admin device-code sign-in. Broadcast and cross-tenant sharing are on, so the server appears in the Minecraft Education Servers list with no address to type. Turtle Builds, starting with the Globe Theatre, now have a home that stays on, beyond a single laptop world. Next: auto-start on reboot and nightly world backups. Bryan was the first player in that evening, once the server switched to its classic connection mode for the Mac client. One player so far; not learner-outcome evidence. Product remains v0.1.0.",
+    done: true,
+    waitAMinute: {
+      summary: "Turtle's research calls for a Persistent Computing Environment, where a world keeps its history between sessions. A server that stays on brings that persistence into Minecraft Education: a build a learner walks into today is still standing tomorrow, ready for the next revision.",
+      evidence: ["worldspec/SESSION_STORAGE.md", "research/daily-build/2026-10-21-sunshine-pce.md"]
+    }
+  },
+  {
     id: "2026-12-15-turtle-built-the-globe",
     date: "Dec 15, 2026",
     title: "A Logo turtle drawing becomes a Globe Theatre you can walk into",
@@ -422,11 +446,19 @@ export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
 ];
 
 export const NEXT_EDGE_FALLBACK = {
-  date: "Oct 31, 2026",
-  title: "Can “not that” remain uncertain?",
-  question: "When a learner rejects something with deictic or partial language — “not that,” “keep this part,” “no, the other one” — how can Turtle bind the refusal to the smallest defensible object using local context while leaving unresolved ambiguity unresolved instead of inventing a broader intent?",
-  xFactor: "whoooo knooooowwwssssssssssss — maybe the honest representation of “not that” is temporarily a little cloud with two arrows, not a falsely precise memory."
+  date: "Dec 16, 2026",
+  title: "How should the Turtle build with players inside?",
+  question: "The Turtle now builds the Globe Theatre live, one fill at a time, while players stand in the space. How should it share that space: where people stand, what it announces, when it pauses, and how a learner steers it mid-build?",
+  xFactor: "whoooo knooooowwwssssssssssss: maybe the zombies already bought front-row seats."
 };
+
+function usDate(value: string) {
+  const iso = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (iso) return `${iso[2]}-${iso[3]}-${iso[1]}`;
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}-${d.getFullYear()}`;
+}
 
 function escapeHtml(value: string) {
   return value
@@ -449,11 +481,11 @@ function entryHtml(entry: BuildLogEntry) {
   const badge = entry.breakthrough ? '<span class="breakthrough">Breakthrough</span>' : "";
   const body = entry.body.split("\n\n").map((para) => `<p>${escapeHtml(para)}</p>`).join("");
   const images = (entry.images || []).map((img) => `<img class="buildimg" src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy">`).join("");
-  return `<div class="stage${entry.breakthrough ? " breakthrough-entry" : ""}" id="${escapeHtml(entry.id)}" data-build-entry-id="${escapeHtml(entry.id)}"><span class="date">${escapeHtml(entry.date)}</span>${badge}<strong${doneClass}>${marker}${escapeHtml(entry.title)}</strong>${images}${body}${waitAMinuteHtml(entry)}</div>`;
+  return `<div class="stage${entry.breakthrough ? " breakthrough-entry" : ""}" id="${escapeHtml(entry.id)}" data-build-entry-id="${escapeHtml(entry.id)}"><span class="date">${escapeHtml(usDate(entry.date))}</span>${badge}<strong${doneClass}>${marker}${escapeHtml(entry.title)}</strong>${images}${body}${waitAMinuteHtml(entry)}</div>`;
 }
 
 function nextEdgeHtml() {
-  return `<div class="stage nextedge" id="next-edge-worker-fallback"><span class="date">Next Edge · ${escapeHtml(NEXT_EDGE_FALLBACK.date)}</span><strong>✦ ${escapeHtml(NEXT_EDGE_FALLBACK.title)}</strong><p>${escapeHtml(NEXT_EDGE_FALLBACK.question)}</p><div class="edgex">X factor · ${escapeHtml(NEXT_EDGE_FALLBACK.xFactor)}</div></div>`;
+  return `<div class="stage nextedge" id="next-edge-worker-fallback"><span class="date">Next Edge · ${escapeHtml(usDate(NEXT_EDGE_FALLBACK.date))}</span><strong>✦ ${escapeHtml(NEXT_EDGE_FALLBACK.title)}</strong><p>${escapeHtml(NEXT_EDGE_FALLBACK.question)}</p><div class="edgex">X factor · ${escapeHtml(NEXT_EDGE_FALLBACK.xFactor)}</div></div>`;
 }
 
 export function injectBuildLogRuntime(html: string) {
