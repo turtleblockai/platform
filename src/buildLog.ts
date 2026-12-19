@@ -24,6 +24,17 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-19-turtle-talk-studio",
+    date: "Dec 19, 2026",
+    title: "Talking to the Turtle becomes a workshop for turtle math",
+    body: "“What if in the TBAI server you could type function turtle talk and then have a convo with the turtle, and it could bring you into a room where we get our math tools visually that show a preview of the Minecraft structure, then make edits in talking to turtle and also adjusting the math, and then approving a build that then goes out to the world to use?” Bryan Sanders, Dec 19, 2026\n\nThat is the Turtle Talk Studio loop. A learner starts a talk with the Turtle. The Turtle asks first, then leads the way into a workshop room. The turtle math sits on the wall in plain view: REPEAT, side lengths, turning angles, floors, and scale, with the program written out and a walk-around preview of the structure in the middle. The learner edits by talking or by rewriting the numbers, and the preview updates either way. Wrong numbers stay until the learner fixes them, because the debugging is the learning. When it looks right, the learner says go, and the build goes out to a shared spot in the world for anyone to use and remix.\n\nTwo code jobs started the same morning. Turtle Ears turns plain English, or Logo a kid writes, into a labeled Turtle draft that shows its math, such as REPEAT 20 [FD 5 RT 18] with 360 / 20 = 18. Turtle Hears lets the Turtle read a name tag that a player renames and uses on it, then wait for go or no thanks. Both follow the rule set on Dec 18, 2026: no buttons, menus, or sliders, so the talk and the math stay the learner's own. Design and code in progress; nothing new runs in the world yet. Product remains v0.1.0.",
+    done: true,
+    waitAMinute: {
+      summary: "Bryan's frame is Harold and the Purple Crayon: the Turtle is the crayon, not the room. In the studio the learner draws the space into being with turtle math, and the Turtle draws alongside, so the room stays the learner's construction.",
+      evidence: ["worldspec/TURTLE_CHARTER.md"]
+    }
+  },
+  {
     id: "2026-12-16-turtle-first-night",
     date: "Dec 16, 2026",
     title: "The Turtle moves into the server and builds the Globe live",
