@@ -24,6 +24,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-20-discovery-quests",
+    date: "Dec 20, 2026",
+    title: "Quests become a list of things we found",
+    body: "“Approved. Push ahead.” Bryan Sanders, 12-20-2026, on Discovery Quests v2\n\nThe daily quest page turned into Discovery Quests: a growing list of what Bryan and his robots discovered, or the robots found on their own, opened up for anyone to explore. Each quest says what we found, invites your turn, and asks you to add to the list. The first three are Find your home square, Twenty sides make a round room, and Building with the zombies in the yard. The turtle chest and the code of the day stay as fun, never as the point, so the finding stays the learner's own. Product remains v0.1.0.",
+    done: true
+  },
+  {
     id: "2026-12-19-lobby-and-shellphone",
     date: "Dec 19, 2026",
     title: "A Lobby for strangers and a Shellphone to call the Turtle",
