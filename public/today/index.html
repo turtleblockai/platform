@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Today's Turtle Quest · TurtleBlock AI</title>
-<meta name="description" content="Today's Turtle quest and code of the day for the TURTLEBLOCKAI Minecraft Education world.">
+<title>Discovery Quests · TurtleBlock AI</title>
+<meta name="description" content="Discovery Quests: things Bryan and his robots found in the TURTLEBLOCKAI Minecraft Education world, opened up for anyone to explore.">
 <link rel="canonical" href="https://turtleblockai.com/today/">
 <link rel="icon" href="/favicon.svg">
 <style>
@@ -21,49 +21,61 @@
   h2{font-size:20px;margin:26px 0 8px}
   ol{padding-left:22px}
   .links a{color:var(--accent)}
+  .quest{margin:0 0 18px}
+  .quest h2{margin:0 0 10px}
+  .label{font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin:14px 0 4px}
+  .quest p{margin:0}
+  .fun{margin-top:30px}
   footer{margin-top:36px;font-size:15px;color:var(--muted)}
   footer a{color:var(--accent)}
 </style>
 </head>
 <body>
 <main>
-  <div class="kicker">Today's Turtle quest</div>
-  <h1 id="title">Loading today's quest</h1>
-  <p class="date" id="date"></p>
-  <div class="card">
-    <p id="quest"></p>
-    <p class="repeat" id="repeat"></p>
-    <h2>Code of the day</h2>
+  <div class="kicker">Discovery Quests</div>
+  <h1>Things we found, open for you to explore</h1>
+  <p class="date">A growing list of what Bryan and his robots discovered, or the robots found on their own, in the TURTLEBLOCKAI world.</p>
+  <section class="card quest">
+    <h2>Quest 1: Find your home square</h2>
+    <span class="label">What we found (Dec 19)</span>
+    <p>before the Turtle wanders, it needs to know where 0,0,0 sits. Every move measures from that start. An armor stand became its studio marker.</p>
+    <span class="label">Your turn</span>
+    <p>plant your own marker and call it 0,0,0. Play turtle: walk FD 5, RT 90, four times on your own feet, and check whether you land back home. Move the marker, change the walk, or find what breaks the square.</p>
+    <span class="label">Add to the list</span>
+    <p>what marked your home, and what happened when you walked it.</p>
+  </section>
+  <section class="card quest">
+    <h2>Quest 2: Twenty sides make a round room</h2>
+    <span class="label">What we found (Dec 15)</span>
+    <p>REPEAT 20 [FD 5 RT 18] lays out the Globe Theatre's footprint. 360 / 20 = 18.</p>
+    <span class="label">Your turn</span>
+    <p>swap out the 20 and find the turn that closes the loop. Try 6, 8, and 12. Stand inside each one and notice when a polygon starts to feel like a circle.</p>
+    <span class="label">Add to the list</span>
+    <p>the strangest theatre you built, and its numbers.</p>
+  </section>
+  <section class="card quest">
+    <h2>Quest 3: Building with the zombies in the yard</h2>
+    <span class="label">What we found (Dec 16)</span>
+    <p>the Turtle raised the Globe at night while a wolf, a skeleton, a creeper, and a zombie wandered in. Building with company turns a build into a live event.</p>
+    <span class="label">Your turn</span>
+    <p>step inside while the Turtle builds. Decide where it should pause, what it should say in chat, and where you want to stand.</p>
+    <span class="label">Add to the list</span>
+    <p>one shared agreement for building with others inside. (The Turtle's open Next Edge question.)</p>
+  </section>
+  <section class="fun">
+    <h2>Just for fun: knock on the Turtle</h2>
+    <p>Use a turtle scute, and the Turtle asks for today's code. The right one opens a turtle chest beside you.</p>
     <div class="code" id="code">····</div>
-    <div class="links" id="links"></div>
-  </div>
-  <h2>How to knock</h2>
-  <ol>
-    <li>Join the TURTLEBLOCKAI world.</li>
-    <li>Use a turtle scute, and the Turtle asks for today's code.</li>
-    <li>Type the code. The right one opens a turtle chest beside you.</li>
-  </ol>
-  <footer>A new quest arrives every day at midnight Pacific. Teachers: save this page once as the world's resource link. <a href="/build/">Build Log</a></footer>
+  </section>
+  <footer>The list grows as we find more. Teachers: save this page once as the world's resource link. <a href="/build/">Build Log</a></footer>
 </main>
 <script>
 (async () => {
-  const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" });
-  const key = fmt.format(new Date());
-  const [y, m, d] = key.split("-");
-  document.getElementById("date").textContent = `${m}-${d}-${y}`;
+  const key = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   try {
     const data = await (await fetch("/data/turtle-days.json", { cache: "no-store" })).json();
-    const q = data.days[key] || data.default;
-    document.getElementById("title").textContent = q.title;
-    document.getElementById("quest").textContent = q.quest;
-    document.getElementById("repeat").textContent = q.repeat || "";
-    document.getElementById("code").textContent = q.code;
-    const links = document.getElementById("links");
-    for (const l of q.links || []) { const a = document.createElement("a"); a.href = l.url; a.textContent = l.label; a.rel = "noopener"; const p = document.createElement("p"); p.append(a); links.append(p); }
-  } catch {
-    document.getElementById("title").textContent = "Walk any polygon";
-    document.getElementById("code").textContent = "FD72";
-  }
+    document.getElementById("code").textContent = (data.days[key] || data.default).code;
+  } catch { document.getElementById("code").textContent = "FD72"; }
 })();
 </script>
 </body>
