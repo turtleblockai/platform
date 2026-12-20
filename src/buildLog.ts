@@ -24,6 +24,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-19-lobby-and-shellphone",
+    date: "Dec 19, 2026",
+    title: "A Lobby for strangers and a Shellphone to call the Turtle",
+    body: "“Very Bryan very turtle very Minecraft.” Bryan Sanders, 12-19-2026, on the room that greets a stranger when he is not online\n\nTURTLEBLOCKAI is getting a Lobby, the spawn room where a visitor from anywhere lands first. The Turtle knocks once on a first visit, then simply notices you after that. Doors stay in view from the landing. A wall beside the path holds the Possible Possibles, a growing list of things to do and things to think about, and one sign reads: Or do nothing in particular. A mailbox barrel takes notes that only Bryan and teachers open. The first sign carries his launch line: “Curious about my new TURTLEBLOCKAI server? Well, me too!” The crew builds the empty room first on a copy of the world, then Bryan walks through it and fills it.\n\nThat evening the Turtle got a phone. SHELLPHONE is Bryan's name for talking with the Turtle in a Discord thread, with the Logo trail and the structure it makes side by side, then saying go so a builder can send it to the server. In the world, the Shellphone is a turtle scute on a stand by the Lobby door: “Maybe the turtle scute is the shell phone as a special object.” A small status light comes first, one channel name that says whether the server is online and how many are playing, or resting. The Workshop Bay, with its math wall and ghost preview, is queued behind the talk work. All of this is design and building on copies; nothing new runs in the live world yet. Product remains v0.1.0.",
+    done: true
+  },
+  {
     id: "2026-12-19-turtle-talk-studio",
     date: "Dec 19, 2026",
     title: "Talking to the Turtle becomes a workshop for turtle math",
