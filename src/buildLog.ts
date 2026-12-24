@@ -24,6 +24,14 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-23-the-turtle-talks-and-pays-out",
+    date: "Dec 23, 2026",
+    title: "The Turtle starts talking on its own, and the turtle chest pays out",
+    body: "On 12-23-2026, during the Festivus Turtle Sprint, Bryan logged into TURTLEBLOCKAI and asked for the Turtle to speak up on a timer. Twelve minutes later it does. Every 10 minutes, while anyone is in the world, the Turtle shares one thought from the Possible Possibles and the Discovery Quests: “Build something no one asked for.” “Why do the turns always add up to 360?” “Or do nothing in particular. That counts too.” Fifteen lines rotate in order, nobody online means silence, and an operator can mute it.\n\nThe same night Bryan ran the daily quest end to end. He held the turtle scute, the Turtle knocked back with one question, and the right code opened the turtle chest: a Turtle's Egg “From the Turtle, for today's quest,” a book called Today's REPEAT with REPEAT 5 [FD 6 RT 72] and “Change one number. What happens?”, plus blocks to build with. He set the egg down in the grass. When he knocked again, the Turtle said what a good host says: “You already solved today's quest. See you tomorrow.”\n\nThe first try at the talk timer stalled the Turtle's script for about five minutes; a second change fixed it without restarting the world. Product remains v0.1.0.",
+    done: true,
+    images: [{"src": "/assets/builds/turtle-talk-chat.webp", "alt": "Chat in Minecraft Education reads: The Turtle now shares a thought every 10 minutes, over a grassy savanna"}, {"src": "/assets/builds/todays-repeat.webp", "alt": "Inventory tooltip for a book named Today's REPEAT: REPEAT 5 [FD 6 RT 72]. Change one number. What happens?"}, {"src": "/assets/builds/turtle-egg.webp", "alt": "Inventory tooltip for a Turtle's Egg: From the Turtle, for today's quest"}, {"src": "/assets/builds/turtle-egg-placed.webp", "alt": "A turtle egg set down in the grass while the Turtle says in chat: You already solved today's quest. See you tomorrow."}]
+  },
+  {
     id: "2026-12-23-phase2-turtle-in-the-world",
     date: "Dec 23, 2026",
     title: "Three ways to drive the Turtle, and the Globe built from inside the world",
