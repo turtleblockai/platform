@@ -24,6 +24,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-24-festivus-night-straighter-trails",
+    date: "Dec 24, 2026",
+    title: "Festivus night: the Globe builds itself, the trails straighten out, and FD 100 waits its turn",
+    body: "The Festivus Turtle Sprint ran until midnight on 12-23-2026, and the Turtle kept going after that.\n\nThe Globe came first. On a practice copy of the world, set apart from the one players use, the Turtle traced REPEAT 20 [FD 5 RT 18] into a twenty-sided theatre and raised it in 33 seconds: walls, three seating galleries, a stage, a roof, and an open yard. A block-by-block check found 3,753 of 3,753 blocks in place. Before it joins the shared world, the Globe and the Turtle need to stop answering the same command, so one build gives one Globe.\n\nThen Bryan field-tested Logo at the keyboard and sent back what he saw. FD 5 RT 72 wandered on a diagonal and piled blocks beside the Turtle, tall grass counted as someone else's work, a burst of Turtle thoughts arrived all at once, and “You already solved today's quest” said itself twice. Version 0.5.1 fixed all four. Each FD now steps one block per unit along the ground, REPEAT 5 [FD 6 RT 72] closes its pentagon on the square where it started, grass gives way to the trail, and the Turtle shares one thought every 10 minutes. It went live just after midnight on 12-24-2026.\n\nBryan wanted more room: “Yeah let's keep pushing FD100!” Version 0.5.2 stretches the Turtle's reach from 64 blocks to 128, so FD 100 runs the whole way. Then he set a new house rule: “Poke holes and strengthen before red team.” So 0.5.2 went to the practice world first, where FD 100 laid 100 blocks and stepped around a plank someone else had placed. Looking for holes turned up a real one, a rebuilt block that the Turtle could have covered, and that's fixed now. It waits for Bryan's yes before it goes live.\n\nBehind all of it, the robot crew wrote a Logo command library, the turtle math for the Globe, the dome, and the tower, tests for every shape, and a set of short Logo programs written the way kids write them. An overnight crew is still testing it all. Product remains v0.1.0.",
+    done: true
+  },
+  {
     id: "2026-12-23-logo-at-the-keyboard",
     date: "Dec 23, 2026",
     title: "Logo at the keyboard: tell your own Turtle where to walk",
