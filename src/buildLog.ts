@@ -24,6 +24,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-23-logo-at-the-keyboard",
+    date: "Dec 23, 2026",
+    title: "Logo at the keyboard: tell your own Turtle where to walk",
+    body: "“I want to be able to talk to turtle about logo here in Minecraft chat.” Bryan Sanders, 12-23-2026, standing in TURTLEBLOCKAI. Then: “for now we have it as command line like old school logo in game where the turtle or agent moves where you tell it in chat and you can build a stack of commands.”\n\nForty minutes later the Turtle takes Logo in the world. Hold the turtle scute, use it, and one plain box opens: Talk to the Turtle. Type FD 5 and your own Turtle appears in front of you and walks five blocks, laying a trail you can stand on. RT, LT, BK, PU, PD, SETPEN, UP, DOWN, REPEAT, and TO name ... END all work, with or without spaces. STACK starts an old-school program: every line comes back numbered, LIST shows it, DEL drops a line, and RUN plays the whole thing. Ask “turtle what does rt do?” and it answers like a coach: “RT turns me right. RT 90 is a corner. Four corners make a square.” Star and polygon questions get questions back.\n\nThe Turtle never lays a block over someone else's work, and each line stays small enough to watch. Typing straight into Minecraft chat still waits on a world setting, so for now the box is the keyboard. It ran on a copy of the world first, then went live. Next on the list: a Logo editor on this site that saves your program so the Turtle can build it in the world. Product remains v0.1.0.",
+    done: true
+  },
+  {
     id: "2026-12-23-the-turtle-talks-and-pays-out",
     date: "Dec 23, 2026",
     title: "The Turtle starts talking on its own, and the turtle chest pays out",
