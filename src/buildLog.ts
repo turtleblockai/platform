@@ -24,6 +24,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-23-phase2-turtle-in-the-world",
+    date: "Dec 23, 2026",
+    title: "Three ways to drive the Turtle, and the Globe built from inside the world",
+    body: "“i envision the tool we built as a web interface to generate the code to actually live inside of a minecraft world itself.” Bryan Sanders, 12-16-2026, then: “possible possibles?! HAHAHAA”\n\nPhase 2 puts the Logo turtle inside TURTLEBLOCKAI as a real character that builds while players watch. Bryan named three ways to drive it: “the original idea of Papertian conception and then the minecraft version way that i have been writing about,” and then “the newest NLP AI way where we generate iterative designs based on iterative dialogue in our native human tongue but will primarily be English.” In practice that means typing Logo moves like REPEAT 20 [FD 5 RT 18], giving turtle math a footprint and a few numbers so it raises a hollow build you can walk into, or saying what you want in plain words and refining it. All three end in a turtle program a learner can read and change by hand. The Turtle Toolkit on the web designs the program, git delivers it, and the world builds it.\n\nThe first milestone is his question from 12-16-2026: “that new breakthrough from yesterday should be able to be inside a 3d world with us -- possible?” On 12-23-2026 the crew started a Festivus sprint to answer it: the Turtle walks the twenty-sided footprint and raises the Globe's yard, galleries, stage, and door, block by block, with players inside. That build runs on a copy of the world first; nothing new runs in the live world yet. Product remains v0.1.0.",
+    done: true
+  },
+  {
     id: "2026-12-20-discovery-quests",
     date: "Dec 20, 2026",
     title: "Quests become a list of things we found",
