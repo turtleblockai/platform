@@ -1,4 +1,4 @@
-// Turtle Logo (draft) core: copied word for word from the TurtleBlock AI world pack 0.5.2
+// Turtle Logo (draft) core: copied word for word from the TurtleBlock AI world pack 0.6.0
 // (turtleblockai-world, packs/turtle_bp/scripts/main.js, between "--- logo start ---" and startLogo).
 // Same tokenizer, parser, caps, and block walk the in-game Turtle uses, so the page shows what the Turtle lays.
 // Do not edit by hand: copy it again from the pack when the pack changes.
@@ -11,11 +11,13 @@ const PEN_OK = new Set(["stone", "cobblestone", "dirt", "grass_block", "sand", "
 const PEN_FAMILY = /^[a-z_]*(wool|concrete|terracotta|stained_glass|planks)$/;
 const COLORS = new Set(["white", "red", "blue", "green", "lime", "yellow", "orange", "pink", "purple", "black", "gray", "cyan", "brown", "magenta"]);
 const BASE_WORDS = new Set(["fd", "forward", "bk", "back", "backward", "rt", "right", "lt", "left", "pu", "penup", "pd", "pendown",
-  "setpen", "setpc", "up", "down", "repeat", "to", "end", "home", "cs", "clearscreen", "undo", "help", "stack", "list", "del", "run", "clear", "turtle", "here", "cancel"]);
+  "setpen", "setpc", "up", "down", "repeat", "to", "end", "home", "cs", "clearscreen", "undo", "help", "stack", "list", "del", "run", "clear", "turtle", "here", "cancel", "read"]);
 // Words that walk or turn: on their own, with no number, they read like chat ("up", "back"), so they get a hint instead of acting.
 const MOVE_WORDS = { fd: "FD 5", forward: "FD 5", bk: "BK 5", back: "BK 5", backward: "BK 5", rt: "RT 90", right: "RT 90", lt: "LT 90", left: "LT 90", up: "UP 2", down: "DOWN 2" };
 
 class LogoError extends Error {}
+// An entity that's gone. isValid is a method on script API 1.x and a property on 2.x; this reads both.
+const gone = e => !e || (typeof e.isValid === "function" ? e.isValid() === false : e.isValid === false);
 const logoErr = m => { throw new LogoError(m); };
 
 function penBlock(word) {
@@ -190,6 +192,7 @@ function runLogo(prog, s0, procs = {}, center = null) {
 
 // Papert-style hints: a question back, a nudge, never the whole answer for a challenge.
 const HINTS = [
+  [/\b(books?|quill)\b/, "Write Logo in a Book and Quill: TO SQUARE, your lines, then END, over as many pages as you like. Crouch and use the book, or say READ, and I read it all."],
   [/\bstar\b/, "How many turns make a star? Try RT 144. Five of them. Why 144?"],
   [/\b(polygon|hexagon|pentagon|octagon|sides?)\b/, "Pick a number of sides. Turn 360 divided by that each time. What do you turn for 6 sides?"],
   [/\bcircle\b/, "Try REPEAT 36 [FD 2 RT 10]. 36 x 10 = 360."],
@@ -211,7 +214,7 @@ const HINTS = [
   [/\blogo\b/, "Logo is how you talk to me: hold a scute, use it, and type FD 5 RT 90. What shape do you see in your head?"],
 ];
 const HINT_UNKNOWN = "Try it and watch my trail. Change one number.";
-const LOGO_HELP = "Hold a scute, use it, and type Logo in the box. I walk it: FD 5 forward, BK 5 back, RT 90 and LT 90 turn, PU pen up, PD pen down, SETPEN stone, UP 2 and DOWN 2, REPEAT 4 [FD 5 RT 90]. STACK records lines (LIST, DEL 2, CLEAR, END, then RUN). TO SQUARE ... END teaches me a word. UNDO, HOME, CS, TURTLE HERE. Ask me with TURTLE ... or end with a ?";
+const LOGO_HELP = "Hold a scute, use it, and type Logo in the box. I walk it: FD 5 forward, BK 5 back, RT 90 and LT 90 turn, PU pen up, PD pen down, SETPEN stone, UP 2 and DOWN 2, REPEAT 4 [FD 5 RT 90]. STACK records lines (LIST, DEL 2, CLEAR, END, then RUN). TO SQUARE ... END teaches me a word. Write a whole program in a Book and Quill, then crouch and use it (or say READ) and I read every page. UNDO, HOME, CS, TURTLE HERE. Ask me with TURTLE ... or end with a ?";
 
 function hint(text) {
   const t = String(text).toLowerCase().replace(/^turtle[\s,:!]*/, "");
@@ -225,6 +228,7 @@ const normCode = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 function control(raw) {
   const l = String(raw || "").trim().toLowerCase().replace(/\s+/g, " ");
   if (/^turtle here[.!]?$/.test(l)) return { cmd: "here" };
+  if (/^read( (my|the|your|this))?( book)?[.!]?$/.test(l)) return { cmd: "read" };
   const m = l.match(/^(stack|list|run|clear|end|home|cs|clearscreen|undo|cancel)$/) || l.match(/^(del|delete) (\d+)$/);
   if (!m) return null;
   return { cmd: m[1] === "clearscreen" ? "cs" : m[1] === "delete" ? "del" : m[1], n: m[2] ? Number(m[2]) : undefined };
@@ -299,4 +303,120 @@ function readWords(raw) {
   return out;
 }
 
+// --- Book of Words (0.6.0) ---
+// A learner writes Logo over many lines and pages in a Book and Quill. I read the whole book: every TO ... END
+// becomes a word I know, then the lines outside the words walk as one program. A problem names its page and line.
+// Pages join as lines; a REPEAT whose [ ] runs over lines (or onto the next page) reads as one line.
+const BOOK_CAPS = { pages: 50, page: 256 };
+const WORDS_TITLE = "Words I know";
+const BOOK_IDS = new Set(["minecraft:writable_book", "minecraft:written_book"]);
+const isWordsPage = s => String(s || "").split(/\r?\n/)[0].trim().toLowerCase() === WORDS_TITLE.toLowerCase();
+const andList = names => { const a = names.map(n => n.toUpperCase()); return a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")}, and ${a.at(-1)}`; };
+const openBrackets = s => (s.match(/\[/g) || []).length - (s.match(/\]/g) || []).length;
+
+// pages: the book's page texts. known: words this learner already knows. Returns
+// { order, src, procs, top, topText } or { error: { page, line, msg } }, with page and line counted from 1.
+function bookProgram(pages, known = {}) {
+  const raw = [];
+  (pages || []).forEach((pg, pi) => { if (isWordsPage(pg)) return; String(pg ?? "").split(/\r?\n/).forEach((t, li) => raw.push({ text: t.trim(), page: pi + 1, line: li + 1 })); });
+  const lines = [];
+  for (let i = 0; i < raw.length; i++) {
+    if (!raw[i].text) continue;
+    const at = raw[i]; let text = at.text;
+    while ((openBrackets(text) > 0 || /\brepeat\s+\d+$/i.test(text)) && i + 1 < raw.length) { i++; if (raw[i].text) text += " " + raw[i].text; }
+    lines.push({ page: at.page, line: at.line, text });
+  }
+  const fail = (at, msg) => ({ error: { page: at.page, line: at.line, msg } });
+  const words = [], top = [];
+  for (let i = 0; i < lines.length; i++) {
+    const ln = lines[i], l = ln.text.toLowerCase();
+    if (/^to\b/.test(l)) {
+      const to = parseTo(ln.text);
+      if (!to) return fail(ln, "TO needs a one-word name, like TO SQUARE.");
+      const bad = nameProblem(to.name); if (bad) return fail(ln, bad);
+      const NAME = to.name.toUpperCase(), body = [];
+      if (to.body) body.push({ ...ln, text: to.body });
+      if (!to.done) {
+        let closed = false;
+        while (++i < lines.length) {
+          const b = lines[i], bl = b.text.toLowerCase();
+          if (bl === "end") { closed = true; break; }
+          if (/^to\b/.test(bl)) return fail(b, `TO ${NAME} needs its END before the next TO.`);
+          if (/\send$/.test(bl)) { body.push({ ...b, text: b.text.replace(/\s+end$/i, "") }); closed = true; break; }
+          body.push(b);
+        }
+        if (!closed) return fail(ln, `TO ${NAME} never reached its END. Write END after its last line.`);
+      }
+      words.push({ name: to.name, body });
+    } else if (l === "end") return fail(ln, "This END has no TO before it.");
+    else if (control(ln.text)) return fail(ln, `${ln.text.toUpperCase()} works in the Talk box. In a book, write Logo, like FD 5 RT 90.`);
+    else top.push(ln);
+  }
+  // Every word in the book is known before any is read, so a word can use one written later.
+  const names = { ...known }; for (const w of words) names[w.name] = [];
+  const procs = { ...known }, src = {}, order = [];
+  const check = (b, text, inner) => { try { parse(text, names); return null; } catch (e) { if (e instanceof LogoError) return fail(b, inner ? `Inside ${inner}: ${e.message}` : e.message); throw e; } };
+  for (const w of words) {
+    for (const b of w.body) { const bad = check(b, b.text, w.name.toUpperCase()); if (bad) return bad; }
+    const text = w.body.map(b => b.text).join(" ");
+    procs[w.name] = parse(text, names); src[w.name] = text;
+    if (!order.includes(w.name)) order.push(w.name);
+  }
+  for (const t of top) { const bad = check(t, t.text); if (bad) return bad; }
+  for (const w of order) names[w] = procs[w];
+  return { order, src, procs, top, topText: top.map(t => t.text).join(" ") };
+}
+
+// The word list I write back: one word a line, or a run of words, never past one page.
+function wordsPage(names) {
+  const up = names.map(n => n.toUpperCase());
+  const one = `${WORDS_TITLE}\n${up.join("\n")}`;
+  if (one.length <= BOOK_CAPS.page) return one;
+  let s = `${WORDS_TITLE}\n`, k = 0;
+  for (; k < up.length; k++) { const next = `${s}${k ? ", " : ""}${up[k]}`; if (`${next}, and ${up.length - k - 1} more`.length > BOOK_CAPS.page) break; s = next; }
+  return k < up.length ? `${s}${k ? ", " : ""}and ${up.length - k} more` : s;
+}
+
+const isBook = it => !!it && BOOK_IDS.has(it.typeId);
+function bookOf(item) { try { return item?.getComponent?.("minecraft:book") || null; } catch { return null; } }
+// The page texts, or null when this script API can't read books.
+function bookPages(item) {
+  const b = bookOf(item); if (!b) return null;
+  const n = Number(b.pageCount ?? 0), out = [];
+  for (let i = 0; i < n; i++) { let t = ""; try { t = b.getPageContent(i) ?? ""; } catch {} out.push(String(t)); }
+  return out;
+}
+const bookSigned = item => item?.typeId === "minecraft:written_book" || bookOf(item)?.isSigned === true;
+// Writes my word list into the book: it replaces only my own page, or adds one at the end. A learner's page is never touched.
+function putWordsPage(item, text) {
+  const b = bookOf(item), pages = bookPages(item);
+  if (!b || !pages) return "nobook";
+  const mine = pages.findIndex(isWordsPage);
+  if (mine >= 0) { if (pages[mine] === text) return "same"; b.setPageContent(mine, text); return "replaced"; }
+  if (pages.length >= BOOK_CAPS.pages) return "full";
+  b.setContents([...pages, text]); return "added";
+}
+// A player's book: the offhand, the main hand, then the hotbar (only: one hand). Returns { item, put, where } or null.
+function findBook(p, only) {
+  let eq = null; try { eq = p?.getComponent?.("minecraft:equippable") || null; } catch {}
+  for (const slot of only ? [only] : ["Offhand", "Mainhand"]) {
+    let it; try { it = eq?.getEquipment?.(slot); } catch {}
+    if (isBook(it)) return { item: it, where: slot, put: x => eq.setEquipment(slot, x) };
+  }
+  if (only === "Offhand") return null;
+  let inv = null; try { inv = p?.getComponent?.("minecraft:inventory")?.container || null; } catch {}
+  const sel = Number.isInteger(p?.selectedSlotIndex) ? p.selectedSlotIndex : 0;
+  for (const i of only ? [sel] : [sel, 0, 1, 2, 3, 4, 5, 6, 7, 8]) {
+    let it; try { it = inv?.getItem?.(i); } catch {}
+    if (isBook(it)) return { item: it, where: `slot ${i + 1}`, put: x => inv.setItem(i, x) };
+  }
+  return null;
+}
+// The first book in a chest or other container (operators and the console).
+function containerBook(dim, at) {
+  let inv = null; try { inv = dim?.getBlock?.(at)?.getComponent?.("minecraft:inventory")?.container || null; } catch {}
+  for (let i = 0; i < (inv?.size ?? 0); i++) { let it; try { it = inv.getItem(i); } catch {} if (isBook(it)) return { item: it, where: `chest slot ${i + 1}`, put: x => inv.setItem(i, x) }; }
+  return null;
+}
+// --- Book of Words end ---
 export { LOGO_CAPS, PEN_DEFAULT, BASE_WORDS, LogoError, penBlock, tokenize, parse, parseTo, nameProblem, TO_HELP, snapHeading, runLogo, hint, HINT_UNKNOWN, LOGO_HELP, control, route, bareMove };
