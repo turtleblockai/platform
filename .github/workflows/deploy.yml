@@ -90,6 +90,9 @@ jobs:
       - name: Validate Terraria TRY IT contract
         run: npm run validate:terraria-try
 
+      - name: Validate Turtle Builds page (every polygon, MakeCode, Cut it open, Copy for Turtle)
+        run: npm run validate:builds-page
+
       - name: Audit repository-to-D1 reconciliation candidates
         run: npm run audit:d1-coverage
 
