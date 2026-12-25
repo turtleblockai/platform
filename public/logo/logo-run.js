@@ -105,3 +105,14 @@ export function runProgram(text) {
   const cells = [...blocks.values()];
   return { log, errors, cells, count: cells.length, path: order, segs, state, procs, procSrc, talk: talk.map(t => t.text), clipped };
 }
+
+// Open a program in /logo/: the program rides in the link after #program= (the page never sends it anywhere), and the page
+// reads it into the editor. /builds/ uses this for "Open it in Turtle Logo".
+export const PROGRAM_MAX = 20000;
+export const logoLink = text => `/logo/#program=${encodeURIComponent(String(text || ""))}`;
+export function programFromHash(hash) {
+  const m = /^#program=([\s\S]*)$/.exec(String(hash || ""));
+  if (!m) return null;
+  let t; try { t = decodeURIComponent(m[1]); } catch { return null; }
+  return t.trim() && t.length <= PROGRAM_MAX ? t.replace(/\r\n?/g, "\n") : null;
+}

@@ -11,7 +11,7 @@ import jsdom from "jsdom";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const B = await import(pathToFileURL(path.join(ROOT, "public/builds/builds-core.js")).href);
 const core = await import(pathToFileURL(path.join(ROOT, "public/logo/logo-core.js")).href);
-const { START, PLAYER } = await import(pathToFileURL(path.join(ROOT, "public/logo/logo-run.js")).href);
+const { START, PLAYER, runProgram, programFromHash } = await import(pathToFileURL(path.join(ROOT, "public/logo/logo-run.js")).href);
 const errs = []; let n = 0;
 const ok = (c, what) => { n++; if (!c) { errs.push(what); if (errs.length > 60) { report(); } } };
 function report() { if (errs.length) { console.error(`Builds page: ${errs.length} of ${n} checks failed:\n  ${errs.slice(0, 60).join("\n  ")}`); process.exit(1); } }
@@ -136,6 +136,46 @@ for (let nn = B.N_MIN; nn <= B.N_MAX; nn++) {
   ok(t2.split && t2.talk.length >= 5 && t2.count === t.count && t2.errors === 0, `split lines rebuild the same ${t.count} blocks (${t2.talk.length} lines, ${t2.count} blocks)`);
 }
 
+// 1b. Every layer rounds the same in the game too. The game's JavaScript engine is not V8: its sin and cos can differ in the
+// last bit, and at an exact half block that bit picks the block. Walk every Turtle line of the sweep and the 434 scan polygons
+// through the same logo-core under three stand-ins for the game's math (12-decimal sin and cos, a bit high, a bit low): the
+// cells must match V8's exactly. (CI also runs this whole file under the 12-decimal model: npm run validate:builds-page:game-math.)
+{
+  const coreSrc = readFileSync(path.join(ROOT, "public/logo/logo-core.js"), "utf8").replace(/^export \{[^}]*\};?\s*$/m, "");
+  const sin = Math.sin, cos = Math.cos;
+  const MODELS = { snap12: [x => Math.round(sin(x) * 1e12) / 1e12, x => Math.round(cos(x) * 1e12) / 1e12], up: [x => sin(x) * (1 + 4e-16), x => cos(x) * (1 + 4e-16)], down: [x => sin(x) * (1 - 4e-16), x => cos(x) * (1 - 4e-16)] };
+  const mk = ([sn, cs]) => { const M = Object.create(Math); M.sin = sn; M.cos = cs; return new Function("Math", `${coreSrc}; return { runLogo, parse };`)(M); };
+  const cores = [["node", core], ...Object.entries(MODELS).map(([k, v]) => [k, mk(v)])];
+  // The Talk box lines, one at a time, the way turtleFor walks them.
+  const walkTalk = (C, talk) => { const procs = {}; let state = { ...START }; const cells = [];
+    for (const line of talk) { if (line === "turtle here") continue; const m = line.match(/^to (\w+) (.*) end$/); if (m) { procs[m[1]] = C.parse(m[2], { ...procs, [m[1]]: [] }); continue; }
+      const r = C.runLogo(C.parse(line, procs), state, procs, PLAYER); state = r.state; cells.push(...r.cells); }
+    return cells.map(c => `${c.x},${c.y},${c.z}`).join(" "); };
+  let sweepSame = 0, sweepN = 0, layersTrue = 0; const off = [];
+  for (let nn = B.N_MIN; nn <= B.N_MAX; nn++) {
+    const { lo, hi } = B.sideRange(nn);
+    for (let s = lo; s <= hi; s++) {
+      const t = B.turtleFor(B.settle({ n: nn, s, f: B.F_MAX, d: 3 }).p); sweepN++;
+      const keys = cores.map(([, C]) => walkTalk(C, t.talk));
+      if (keys.every(k => k === keys[0])) sweepSame++; else off.push(`${nn}x${s}`);
+      // In each model, every layer is the ground layer's footprint.
+      layersTrue += cores.every(([, C]) => { const byY = new Map(); for (const k of walkTalk(C, t.talk).split(" ")) { const [x, y, z] = k.split(","); if (!byY.has(y)) byY.set(y, new Set()); byY.get(y).add(`${x},${z}`); }
+        const ls = [...byY.values()], k0 = [...ls[0]].sort().join(" "); return ls.length === t.layers && ls.every(l => [...l].sort().join(" ") === k0); }) ? 1 : 0;
+    }
+  }
+  ok(sweepSame === sweepN, `game math: all ${sweepN} sweep builds lay the same blocks under Node and every game-math model (${sweepSame}; differ: ${off.slice(0, 12).join(" ")})`);
+  ok(layersTrue === sweepN, `game math: every layer rounds the same, in every model, for all ${sweepN} sweep builds (${layersTrue})`);
+  let scanSame = 0, scanN = 0;
+  for (let nn = 3; nn <= 64; nn++) for (const s of [3, 5, 8, 10, 12, 20, 36]) {
+    const prog = `repeat ${nn} [fd ${s} rt ${B.fmt(360 / nn, 8)}]`; scanN++;
+    const keys = cores.map(([, C]) => C.runLogo(C.parse(prog), { ...START }).cells.map(c => `${c.x},${c.z}`).join(" "));
+    scanSame += keys.every(k => k === keys[0]) ? 1 : 0;
+  }
+  ok(scanN === 434 && scanSame === 434, `game math: all 434 scan polygons lay the same blocks in every model (${scanSame}/${scanN})`);
+  const tri = B.turtleFor(B.settle({ ...B.DEFAULT, n: 3, s: 36 }).p);
+  ok(tri.count === 1224 && tri.count === tri.layers * tri.count / tri.layers && tri.byLayer.size === 12 && [...tri.byLayer.values()].every(v => v === 102), `the Triangle preset is 1,224 blocks, 102 a layer, the count the world lays (${tri.count})`);
+}
+
 // 2. The presets, and the Turtle lines saved for the preview-server walk.
 for (const pr of B.PRESETS) {
   const st = B.settle({ ...B.DEFAULT, n: pr.n, s: pr.s });
@@ -176,6 +216,7 @@ ok(w.document.title.includes("Every Shape") && $("presets").querySelectorAll(".c
 ok(api.last().p.n === 20 && $("n").min === "3" && $("n").max === "64", "Globe is the default; Sides runs 3 to 64");
 ok(html.includes("In the world, the Turtle lays every layer and climbs as it goes."), "the climbing line is on the page");
 ok($("cut") && $("cut").textContent === "Cut it open", "Cut it open is on the page");
+ok($("toLogo") && /^Want to change the ring yourself\? Open it in Turtle Logo\.$/.test($("toLogo").textContent.trim()) && $("toLogo").previousElementSibling.querySelector("#copyTurtle"), "the Turtle Logo line sits right under Copy for Turtle");
 const chips = [...$("presets").querySelectorAll(".chip")];
 const walkOne = async (label) => {
   const L = api.last();
@@ -196,6 +237,11 @@ const walkOne = async (label) => {
   ok(rows.length === L.turtle.talk.length, `${label}: each Talk box line has its own row`);
   rows[1].querySelector("button").click(); await tick();
   ok(clip === L.turtle.talk[1], `${label}: a line's own Copy copies that line`);
+  // Open it in Turtle Logo: the link carries these same Talk box lines, and /logo/ walks them to the same blocks.
+  const a = $("openLogo"), u = new URL(a.href);
+  const prog = programFromHash(u.hash), opened = prog && runProgram(prog);
+  ok(u.pathname === "/logo/" && a.textContent === "Open it in Turtle Logo." && prog === L.turtle.talk.join("\n"), `${label}: Open it in Turtle Logo carries every Talk box line`);
+  ok(opened && opened.count === L.turtle.count && opened.errors === 0, `${label}: /logo/ walks the linked lines to the same ${L.turtle.count} blocks (${opened && opened.count})`);
   ok($("tstat").textContent.includes(`${L.turtle.count.toLocaleString()} blocks`) && $("tstat").textContent.includes(`${L.solid.toLocaleString()} blocks`), `${label}: the page shows the Turtle's count next to the MakeCode's`);
 };
 for (const c of chips) {

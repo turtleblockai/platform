@@ -1,5 +1,5 @@
 // Turtle Logo (draft) page: editor, run log, words, 2D drawing, block view, and Talk box lines.
-import { runProgram, START } from "./logo-run.js?v=20261225-1";
+import { runProgram, START, programFromHash } from "./logo-run.js?v=20261225-2";
 
 const $ = id => document.getElementById(id);
 const KEY = "tb-logo-draft-program";
@@ -33,7 +33,11 @@ const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); return `rgb(${
 
 const code = $("code"), gutter = $("gutter");
 let saved = null; try { saved = localStorage.getItem(KEY); } catch {}
-code.value = saved && saved.trim() ? saved : SAMPLE;
+// A link from /builds/ (or anywhere) can carry a program after #program=: it opens in the editor, and the link goes back
+// to plain /logo/ so a reload keeps your own edits.
+const linked = programFromHash(location.hash);
+code.value = linked || (saved && saved.trim() ? saved : SAMPLE);
+if (linked) { try { localStorage.setItem(KEY, linked); } catch {} try { history.replaceState(null, "", location.pathname + location.search); } catch {} }
 const syncGutter = () => { const n = code.value.split("\n").length; gutter.textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n"); gutter.scrollTop = code.scrollTop; };
 code.addEventListener("input", () => { syncGutter(); try { localStorage.setItem(KEY, code.value); } catch {} });
 code.addEventListener("scroll", () => { gutter.scrollTop = code.scrollTop; });
@@ -148,5 +152,6 @@ $("reset").onclick = () => { code.value = SAMPLE; syncGutter(); try { localStora
 $("turn").onclick = () => { view = (view + 1) % 4; if (last) drawIso(last, 1); };
 $("copyAll").onclick = () => { if (last?.talk.length) copy(last.talk.join("\n"), $("copyAll")); };
 let rs; window.addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(() => last && draw(last, 1), 120); });
+window.addEventListener("hashchange", () => { const t = programFromHash(location.hash); if (!t) return; code.value = t; syncGutter(); try { localStorage.setItem(KEY, t); } catch {} try { history.replaceState(null, "", location.pathname + location.search); } catch {} run(true); });
 syncGutter(); run(true);
 window.__turtleLogo = { runProgram, last: () => last };

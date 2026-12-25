@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const core = await import(path.join(ROOT, "public/logo/logo-core.js"));
-const { runProgram, START } = await import(path.join(ROOT, "public/logo/logo-run.js"));
+const { runProgram, START, logoLink, programFromHash, PROGRAM_MAX } = await import(path.join(ROOT, "public/logo/logo-run.js"));
 const errs = []; let n = 0;
 const ok = (c, what) => { n++; if (!c) errs.push(what); };
 const keys = cells => cells.map(c => `${c.x},${c.y},${c.z}`).sort().join(" ");
@@ -87,6 +87,29 @@ if (existsSync(pack)) {
   const src = readFileSync(pack, "utf8"), body = src.slice(src.indexOf("const LOGO_CAPS"), src.indexOf("// Wires Logo to the world.")).trim();
   ok(readFileSync(path.join(ROOT, "public/logo/logo-core.js"), "utf8").includes(body), "logo-core.js matches the world pack's Logo code");
 } else console.log("(world pack not beside this repo; skipped the word-for-word check)");
+
+// 7b. Programs in a link (#program=, from /builds/ "Open it in Turtle Logo"): round trip, and the page opens them in the editor.
+const tricky = ["turtle here\nto ring repeat 3 [fd 36 rt 120] end\nsetpen white_concrete pu lt 90 fd 10.3923 rt 90 bk 20 pd\nrepeat 12 [ring pu up 1 pd]", "fd 5 # 100% ? & = + \u00e9", "  fd 1\r\nrt 90  "];
+for (const t of tricky) ok(programFromHash(new URL(logoLink(t), "https://turtleblockai.com").hash) === t.replace(/\r\n?/g, "\n"), `link round trip: ${JSON.stringify(t).slice(0, 40)}`);
+ok(logoLink("fd 5").startsWith("/logo/#program="), "the link is /logo/#program=...");
+ok(programFromHash("#program=%E0%A4%A") === null && programFromHash("#program=") === null && programFromHash("#other=fd") === null && programFromHash("") === null, "a broken, empty, or other hash opens nothing");
+ok(programFromHash("#program=" + encodeURIComponent("fd 1\n".repeat(PROGRAM_MAX))) === null, `a program over ${PROGRAM_MAX} characters opens nothing`);
+{
+  const { default: jsdom } = await import("jsdom");
+  const html = readFileSync(path.join(ROOT, "public/logo/index.html"), "utf8"), prog = tricky[0];
+  const dom = new jsdom.JSDOM(html, { url: "https://turtleblockai.com" + logoLink(prog), pretendToBeVisual: true });
+  const w = dom.window;
+  w.HTMLCanvasElement.prototype.getContext = function () { return new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => { o[k] = v; return true; } }); };
+  for (const k of ["window", "document", "navigator", "HTMLElement", "Event", "localStorage", "location", "history", "requestAnimationFrame"]) Object.defineProperty(globalThis, k, { value: k === "window" ? w : w[k], configurable: true, writable: true });
+  await import(path.join(ROOT, "public/logo/logo.js") + "?v=test");
+  const want = runProgram(prog), page = w.__turtleLogo.last();
+  ok(w.document.getElementById("code").value === prog, "/logo/ opens the linked program in the editor");
+  ok(page && page.count === want.count && want.count === 1224 && page.errors === 0, `/logo/ runs the linked Triangle to ${want.count} blocks (${page && page.count})`);
+  ok(w.location.hash === "" && w.localStorage.getItem("tb-logo-draft-program") === prog, "the link goes back to plain /logo/ and the program is kept, so a reload keeps your edits");
+  ok(/\.log li\.note\{white-space:pre-line\}/.test(html), "HELP shows one idea per line, like the Turtle");
+  w.location.hash = "#program=" + encodeURIComponent("fd 3"); w.dispatchEvent(new w.HashChangeEvent("hashchange"));
+  ok(w.document.getElementById("code").value === "fd 3" && w.__turtleLogo.last().count === 3, "a second link while the page is open loads too");
+}
 
 // 8. Walls: nothing on the page talks to a server or names one.
 const page = ["index.html", "logo.js", "logo-run.js", "logo-core.js"].map(f => readFileSync(path.join(ROOT, "public/logo", f), "utf8")).join("\n");
