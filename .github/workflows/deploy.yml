@@ -93,6 +93,12 @@ jobs:
       - name: Validate Turtle Builds page (every polygon, MakeCode, Cut it open, Copy for Turtle)
         run: npm run validate:builds-page
 
+      - name: Validate Turtle Builds page again under the game's math (sin and cos rounded to 12 decimals)
+        run: npm run validate:builds-page:game-math
+
+      - name: Validate Turtle Logo page (world pack's Logo, Copy for Turtle, links from /builds/)
+        run: npm run validate:logo-page
+
       - name: Audit repository-to-D1 reconciliation candidates
         run: npm run audit:d1-coverage
 

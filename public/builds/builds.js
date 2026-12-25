@@ -1,5 +1,5 @@
 // Turtle Builds page: sliders and shape chips, the turtle drawing, the 3D build, Cut it open, and both Copy buttons.
-import { PRESETS, DEFAULT, STORY, settle, codeFor, runCode, solidCount, isoCells, turtleFor, compare, apothem, circumradius, fmt, WORD } from "./builds-core.js?v=20261225-2";
+import { PRESETS, DEFAULT, STORY, settle, codeFor, runCode, solidCount, isoCells, turtleFor, compare, apothem, circumradius, fmt, WORD } from "./builds-core.js?v=20261225-3";
 
 const $ = id => document.getElementById(id);
 const want = { ...DEFAULT };
@@ -76,6 +76,7 @@ async function copy(text, btn, label) {
 function showTurtle(p, r, t) {
   $("talk").innerHTML = t.talk.map((line, i) => `<div class="t"><span class="k">${i + 1}</span><code>${esc(line)}</code><button class="ghost" data-i="${i}">Copy</button></div>`).join("");
   $("talk").querySelectorAll("button[data-i]").forEach(b => b.onclick = () => copy(t.talk[+b.dataset.i], b, "Copy"));
+  $("openLogo").href = t.link;
   const c = compare(r.vox, t), solid = solidCount(r.vox);
   const split = t.split ? ` That is more than one Talk box line can lay, so the layers are split across ${t.perLine.filter(Boolean).length} lines: say them one after another.` : "";
   $("tstat").innerHTML = `The Turtle lays <b>${t.count.toLocaleString()} blocks</b> of outside wall: ${c.ring} per layer, ${t.layers} layers, one block at a time.${split} The MakeCode builds <b>${solid.toLocaleString()} blocks</b>, because it also fills the floors, yard, stage, stairs, and roof.<br>

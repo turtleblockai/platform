@@ -1,8 +1,8 @@
-// Turtle Logo (draft) core: copied word for word from the TurtleBlock AI world pack 0.6.0
+// Turtle Logo (draft) core: copied word for word from the TurtleBlock AI world pack 0.6.2
 // (turtleblockai-world, packs/turtle_bp/scripts/main.js, between "--- logo start ---" and startLogo).
 // Same tokenizer, parser, caps, and block walk the in-game Turtle uses, so the page shows what the Turtle lays.
 // Do not edit by hand: copy it again from the pack when the pack changes.
-const LOGO_CAPS = { line: 4000, side: 200, radius: 128, path: 20000, steps: 20000, depth: 16, repeat: 360, undo: 20, keep: 20000, stack: 100, watch: 300, save: 30000, recordMs: 300000, name: 20 };
+const LOGO_CAPS = { line: 4000, side: 200, radius: 128, path: 20000, steps: 20000, depth: 16, repeat: 360, undo: 20, keep: 20000, stack: 100, watch: 300, layer: 45, most: 1200, save: 30000, recordMs: 300000, name: 20 };
 const PEN_DEFAULT = "minecraft:lime_wool";
 const PEN_OK = new Set(["stone", "cobblestone", "dirt", "grass_block", "sand", "sandstone", "smooth_sandstone", "glass", "gold_block",
   "iron_block", "emerald_block", "diamond_block", "lapis_block", "redstone_block", "quartz_block", "bricks", "stone_bricks", "glowstone",
@@ -76,7 +76,7 @@ function parse(text, procs = {}) {
       } else if (t === "[" || t === "]") logoErr("Square brackets go after REPEAT, like REPEAT 4 [FD 5 RT 90].");
       else if (Object.prototype.hasOwnProperty.call(procs, t)) list.push({ op: "call", name: t });
       else if (BASE_WORDS.has(t)) logoErr(`Say ${t.toUpperCase()} on its own line.`);
-      else if (/^-?\d/.test(t)) logoErr(`What should I do with ${t}? Put a word first, like FD ${t}.`);
+      else if (/^-?\d/.test(t)) { const num = t.replace(/[?!.,;:]+$/, ""); logoErr(`What should I do with ${num}? Put a word first, like FD ${num}.`); }
       else logoErr(`I don't know ${t.toUpperCase()} yet. Teach me with TO ${t.toUpperCase()}, or try FD 5 RT 90.`);
     }
     return list;
@@ -120,6 +120,22 @@ const replaceable = b => !b || b.isAir || REPLACEABLE.test(String(b.typeId || ""
 // Ground the server hasn't loaded yet: getBlock throws an unloaded-chunk error or hands back nothing.
 const unloadedErr = e => /unloaded|chunk/i.test(`${e?.name || ""} ${e?.message || e || ""}`);
 
+// One block's step along heading h (degrees): east (x) and north (minus z), rounded to 12 decimals. Same in every engine
+// (V8 on the web, the game's engine in the world): a last-bit difference in sin or cos never survives the rounding.
+const DIR_ROUND = 1e12;
+const stepDir = (h, sign = 1) => { const r = h * Math.PI / 180, q = v => Math.round(v * DIR_ROUND) / DIR_ROUND + 0; return [q(Math.sin(r)) * sign, q(-Math.cos(r)) * sign]; };
+
+// How fast I walk, in steps per beat (a beat is every other tick, a tenth of a second). A flat drawing goes at least one step
+// a beat, and a long one speeds up to finish in about 30 seconds (watch beats). A build that climbs (it lays blocks on two or more
+// levels) gives each layer about 4.5 seconds (layer beats), so you can watch the wall rise, never slower than one step a beat,
+// and the whole build stays under 2 minutes (most beats): a taller one goes faster.
+function paceOf(path) {
+  const n = path.length; if (!n) return 1;
+  const ys = new Set(); for (const c of path) if (c.draw) ys.add(c.y);
+  if (ys.size < 2) return Math.max(1, Math.ceil(n / LOGO_CAPS.watch));
+  return Math.max(1, n / Math.min(ys.size * LOGO_CAPS.layer, LOGO_CAPS.most));
+}
+
 // Walks commands from state s0. Returns { path, cells, state, clipped }: path is every cell the Turtle steps on, in order
 // ({ x, y, z, draw, block, h }); cells are the ones it draws. Throws LogoError on caps. center: the player, for the reach limit.
 function runLogo(prog, s0, procs = {}, center = null) {
@@ -152,9 +168,11 @@ function runLogo(prog, s0, procs = {}, center = null) {
   };
   // FD: one block per unit along the heading on the ground plane. The float position keeps odd angles (RT 72) true,
   // each unit lands on its rounded cell, and y stays where the Turtle stands.
+  // The step direction is rounded to 12 decimals (stepDir), so the game's JavaScript and the web page's pick the same blocks:
+  // their sin and cos can differ in the last bit, and at RT 120 that last bit decides which way a half block rounds.
   const forward = n => {
     if (clipped) return;
-    const r = s.h * Math.PI / 180, ux = Math.sin(r) * Math.sign(n), uz = -Math.cos(r) * Math.sign(n), y = Math.round(s.y);
+    const [ux, uz] = stepDir(s.h, Math.sign(n)), y = Math.round(s.y);
     for (let k = 0; k < Math.abs(n) && !clipped; k++) {
       const cx = Math.round(s.x), cz = Math.round(s.z);
       const step = Math.min(1, Math.abs(n) - k);
@@ -214,7 +232,7 @@ const HINTS = [
   [/\blogo\b/, "Logo is how you talk to me: hold a scute, use it, and type FD 5 RT 90. What shape do you see in your head?"],
 ];
 const HINT_UNKNOWN = "Try it and watch my trail. Change one number.";
-const LOGO_HELP = "Hold a scute, use it, and type Logo in the box. I walk it: FD 5 forward, BK 5 back, RT 90 and LT 90 turn, PU pen up, PD pen down, SETPEN stone, UP 2 and DOWN 2, REPEAT 4 [FD 5 RT 90]. STACK records lines (LIST, DEL 2, CLEAR, END, then RUN). TO SQUARE ... END teaches me a word. Write a whole program in a Book and Quill, then crouch and use it (or say READ) and I read every page. UNDO, HOME, CS, TURTLE HERE. Ask me with TURTLE ... or end with a ?";
+const LOGO_HELP = "Hold a scute, use it, and type Logo in the box. I walk it.\nFD 5 and BK 5 walk. RT 90 and LT 90 turn. UP 2 and DOWN 2 climb.\nPU lifts my pen, PD puts it down, and SETPEN stone picks my block.\nREPEAT 4 [FD 5 RT 90] does the part in brackets 4 times.\nTO SQUARE, your lines, then END teaches me a word.\nSTACK records lines: LIST, DEL 2, CLEAR, END, then RUN.\nWrite a whole program in a Book and Quill, then crouch and use it, or say READ.\nUNDO, HOME, CS, and TURTLE HERE help too. Ask me with TURTLE ... or end with a ?";
 
 function hint(text) {
   const t = String(text).toLowerCase().replace(/^turtle[\s,:!]*/, "");
@@ -349,7 +367,7 @@ function bookProgram(pages, known = {}) {
       }
       words.push({ name: to.name, body });
     } else if (l === "end") return fail(ln, "This END has no TO before it.");
-    else if (control(ln.text)) return fail(ln, `${ln.text.toUpperCase()} works in the Talk box. In a book, write Logo, like FD 5 RT 90.`);
+    else if (control(ln.text)) return fail(ln, `Say ${ln.text.toUpperCase()} in the Talk box. A book holds moves and the words you teach me, like FD 5 RT 90.`);
     else top.push(ln);
   }
   // Every word in the book is known before any is read, so a word can use one written later.
@@ -419,4 +437,4 @@ function containerBook(dim, at) {
   return null;
 }
 // --- Book of Words end ---
-export { LOGO_CAPS, PEN_DEFAULT, BASE_WORDS, LogoError, penBlock, tokenize, parse, parseTo, nameProblem, TO_HELP, snapHeading, runLogo, hint, HINT_UNKNOWN, LOGO_HELP, control, route, bareMove };
+export { LOGO_CAPS, PEN_DEFAULT, BASE_WORDS, LogoError, penBlock, tokenize, parse, parseTo, nameProblem, TO_HELP, snapHeading, stepDir, paceOf, runLogo, hint, HINT_UNKNOWN, LOGO_HELP, control, route, bareMove };
