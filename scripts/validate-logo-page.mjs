@@ -74,6 +74,13 @@ for (const src of ["to square\nrepeat 4 [fd 10 rt 90]\nend\nsquare", "fd 5\nhome
 ok(runProgram("fd 5\nhome\nfd 5").talk.length === 3, "HOME is never folded into a walk line");
 ok(runProgram("fd 5\nrt 90\nfd 5").talk.length === 1, "walk lines fold into one Talk box line");
 
+// 6b. 0.6.0 parity: READ is the Turtle's word (it reads a Book and Quill), so the page refuses TO READ like the Turtle does,
+// and a READ line gets a note instead of "I don't know READ".
+ok(errLines(runProgram("to read\nfd 1\nend")).some(e => /READ is already one of my words/.test(e.msg)), "TO READ is refused, like the 0.6.0 Turtle");
+const rd = runProgram("fd 5\nread\nfd 5");
+ok(rd.errors === 0 && rd.log.some(e => e.kind === "note" && /Book and Quill/.test(e.msg)), "READ on its own line gets the book note");
+ok(/Book and Quill/.test(readFileSync(path.join(ROOT, "public/logo/index.html"), "utf8")), "Copy for Turtle names the Book and Quill");
+
 // 7. The core is the pack's own code, word for word (when the world repo sits beside this one).
 const pack = path.resolve(ROOT, "../turtleblockai-world/packs/turtle_bp/scripts/main.js");
 if (existsSync(pack)) {

@@ -89,6 +89,7 @@ export function runProgram(text) {
       else if (r.cmd === "cs") { blocks.clear(); order.length = 0; segs.length = 0; state = { ...START }; addTalk("cs", "cs"); say(n, src, "Cleared my trail. I'm home."); }
       else if (r.cmd === "end") say(n, src, "Nothing to END. Start a word with TO SQUARE first.", "err");
       else if (r.cmd === "cancel") say(n, src, "Nothing is recording now.", "err");
+      else if (r.cmd === "read") say(n, src, "In the game, READ reads the Book and Quill in your hand. Here every line runs top to bottom.", "note");
       else say(n, src, `${BOX_ONLY[r.cmd] || r.cmd.toUpperCase()} works in the game's Talk box. Here every line runs top to bottom.`, "note");
     } else if (r.kind === "to") {
       const to = parseTo(src);
