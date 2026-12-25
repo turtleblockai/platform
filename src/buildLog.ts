@@ -24,6 +24,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-25-the-turtle-listens-better",
+    date: "Dec 25, 2026",
+    title: "The Turtle listens better: FD 100 goes the distance, and everyday words stay everyday words",
+    body: "On Christmas Eve night Bryan said \"crank on turtleblockAI,\" so the Turtle got a careful tune-up.\n\nThe robot crew read every line of the Turtle's Logo and found six places it could trip. Saying an everyday word like \"up\" or \"back\" could make the Turtle move. A sentence that began with \"to\" could start recording a new word by accident. A word a learner taught it, like SQ2, could split into SQ and 2. UNDO could miscount, a very full notebook could forget its words, and one console build could stay silent.\n\nVersion 0.5.2 fixes all six. Now UP alone gets a friendly nudge: \"UP needs a number. Try UP 2.\" TO starts recording only when it gets a real name, and the Turtle says it is recording. CANCEL stops a recording, and so do five quiet minutes. Taught words stay whole, UNDO counts true, and a full notebook keeps every word it already has. The Turtle can also walk twice as far now, up to 128 blocks from you, so FD 100 goes the whole way and steps around anything someone else built.\n\nFollowing Bryan's new rule, \"Poke holes and strengthen before red team,\" every fix has a test that fails without it. Then 0.5.2 walked the practice world, and all 641 shape checks passed. The Globe also rebuilt there with every one of its 3,753 blocks in place. Version 0.5.2 waits for Bryan's yes before it reaches the world players use. Product remains v0.1.0.",
+    done: true
+  },
+  {
     id: "2026-12-24-festivus-night-straighter-trails",
     date: "Dec 24, 2026",
     title: "Festivus night: the Globe builds itself, the trails straighten out, and FD 100 waits its turn",
