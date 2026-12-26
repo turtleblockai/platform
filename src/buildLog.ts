@@ -24,6 +24,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-25-christmas-day-book-and-front-door",
+    date: "Dec 25, 2026",
+    title: "Christmas Day: the Turtle reads your book, guards your build, and gets a front door",
+    body: "“I want all of this!” Bryan Sanders, 12-25-2026, on slash commands and the Grief Guard\n\nChristmas Day started with the first real walk in the world players use. Bryan wrote two pages in a Book and Quill, FD 5 and RT 90, crouched, and used it. The Turtle answered “I read your book, then drew 5 blocks,” and stepped around blocks someone else had placed. That is the Book of Words: write a Logo program across the pages, hand it to your Turtle, and watch it build. The same walk showed the welcome card arriving too early, so now it waits until you start moving.\n\nVersion 0.6.2 fixed a small math wobble. The game rounds a turn a hair differently than a web browser does, so the Triangle laid a few extra blocks. Now every step direction rounds the same way, and the Triangle lays 1,224 blocks in the game and on this site alike. Climbing builds also slowed down on purpose, to about 4.5 seconds per layer, so you can watch a tower rise. Flat drawings stay quick. On this site, every build on Turtle Builds now has an Open it in Turtle Logo link, so you can read its code, change a number, and try it.\n\nThe Grief Guard went live in the afternoon. When blocks get broken, it can put them back. It remembers block changes for 7 days, then lets them go. Ask “what happened here?” and the Turtle tells you what changed, with no names. Creepers, fire, and TNT now leave blocks where they are.\n\nThen came slash commands, each one a door you open with one word. /polygon starts a polygon puzzle and offers a hint after three tries, /words shows the Turtle's words, /book hands you a Book of Words once a day, and /blocks opens the way to Code Builder.\n\nLast, Bryan asked for a real front door: “TurtleBlockAI by Dr. Bryan P. Sanders,” spelled out in blocks before you step into the world. The Block Gate entrance leads into The Looby, Bryan's name for the spawn lobby, with a Possible Possibles wall, a quest board, and doors out. Both are in the Turtle's code now and ready to build; on a practice copy, every checked block landed in place. Every piece of today ran on a practice copy of the world first and passed its checks before it reached players. Product remains v0.1.0.",
+    done: true
+  },
+  {
     id: "2026-12-25-the-turtle-listens-better",
     date: "Dec 25, 2026",
     title: "The Turtle listens better: FD 100 goes the distance, and everyday words stay everyday words",
@@ -57,6 +64,13 @@ export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
     date: "Dec 23, 2026",
     title: "Three ways to drive the Turtle, and the Globe built from inside the world",
     body: "“i envision the tool we built as a web interface to generate the code to actually live inside of a minecraft world itself.” Bryan Sanders, 12-16-2026, then: “possible possibles?! HAHAHAA”\n\nPhase 2 puts the Logo turtle inside TURTLEBLOCKAI as a real character that builds while players watch. Bryan named three ways to drive it: “the original idea of Papertian conception and then the minecraft version way that i have been writing about,” and then “the newest NLP AI way where we generate iterative designs based on iterative dialogue in our native human tongue but will primarily be English.” In practice that means typing Logo moves like REPEAT 20 [FD 5 RT 18], giving turtle math a footprint and a few numbers so it raises a hollow build you can walk into, or saying what you want in plain words and refining it. All three end in a turtle program a learner can read and change by hand. The Turtle Toolkit on the web designs the program, git delivers it, and the world builds it.\n\nThe first milestone is his question from 12-16-2026: “that new breakthrough from yesterday should be able to be inside a 3d world with us -- possible?” On 12-23-2026 the crew started a Festivus sprint to answer it: the Turtle walks the twenty-sided footprint and raises the Globe's yard, galleries, stage, and door, block by block, with players inside. That build runs on a copy of the world first; nothing new runs in the live world yet. Product remains v0.1.0.",
+    done: true
+  },
+  {
+    id: "2026-12-20-quest-4-same-speed-faster-road",
+    date: "Dec 20, 2026",
+    title: "Quest 4: Same speed, faster road",
+    body: "“Yeah it's nice to tag people.” Bryan Sanders, 12-20-2026, on crediting where Quest 4 came from\n\nLate on 12-20-2026, Bryan shared a post by game animator Daniel Davis about the feel of speed. Game makers make a car feel faster without making it faster: road marks creep closer together, streaks stretch, and the road narrows. Your eyes count marks, not blocks. Bryan wanted it as an idea, a lesson, and a Turtle quest, and the quest went up on Discovery Quests that same night, with a link to the post on its card.\n\nQuest 4 asks you to play turtle and paint a dashed road where each gap is one block shorter than the last, from 8 down to 1, then walk it at one steady pace. Next, lay a road with every gap at 4 and walk that. Which one felt faster? The Turtle's version is MAKE \"GAP 8 REPEAT 8 [PD FD 1 PU FD :GAP MAKE \"GAP :GAP - 1]. Then add the road that fooled you most, and its numbers, to the list. Product remains v0.1.0.",
     done: true
   },
   {
