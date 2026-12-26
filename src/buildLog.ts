@@ -24,6 +24,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-25-the-hall-gets-its-banner",
+    date: "Dec 25, 2026",
+    title: "The TURTLEBLOCKAI hall gets its banner, its lights, and the world spawn",
+    body: "On Christmas night, 12-25-2026, Bryan built a great hall in TURTLEBLOCKAI and hung its banner. Across the back wall, a green pixel turtle walks above the name TURTLEBLOCKAI, and under it, in bright white letters, it says BY DR. BRYAN P. SANDERS. Right below the banner, a small glowing doorway waits.\n\nUp top, Bryan set two rows of light blocks into the ceiling, so the banner shines in the dark. Then he set the world spawn in the hall. That makes the hall home base, the spot players come back to.\n\nNext comes more light. The hall is big, and its floor and far corners are still dim. In Bryan's picture, a few night mobs wander in the shadows, and in Minecraft, mobs love dark places. The plan is a line of light blocks along the edges of the floor, where the walls meet the ground, so the whole hall glows from the floor to the ceiling.",
+    done: true
+  },
+  {
     id: "2026-12-25-the-looby-is-open",
     date: "Dec 25, 2026",
     title: "The Looby is open: a room in the sky where every new player lands",
