@@ -7,7 +7,7 @@
   "why_now": "On its first night on the server, the Turtle raised the Globe while a wolf, a skeleton, a creeper, and a zombie wandered into the yard. A build that happens around people turns construction into a shared event. The next edge moves from generating an inhabitable build to building it alongside its inhabitants.",
   "follows_commit": "626bd18ddd8716f89de33e9dd6d10bfaaadc0303",
   "follows_commit_role": "turtle_dedicated_server_post",
-  "follows_build_log_entry_id": "2026-12-25-the-turtle-listens-better",
+  "follows_build_log_entry_id": "2026-12-25-christmas-day-book-and-front-door",
   "inputs": [
     "worldspec/tests/refusal-scope-envelope-cases.json",
     "scripts/validate-refusal-scope-envelope.mjs",
