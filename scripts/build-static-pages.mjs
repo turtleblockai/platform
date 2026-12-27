@@ -51,7 +51,7 @@ function resetTemplate(html) {
 function headFor(route, title) {
   const url = routeUrl(route);
   const desc = ROUTES[route];
-  const ogTitle = route === "home" ? "TurtleBlock AI — Building, exploring, and thinking together." : title;
+  const ogTitle = route === "home" ? "TurtleBlock AI: Building, exploring, and thinking together." : title;
   return `  <!--route-head-->
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
