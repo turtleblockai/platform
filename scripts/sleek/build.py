@@ -126,6 +126,41 @@ def clean(content_html, route):
             for el in s.select(sel): el.decompose()
     return str(s).strip()
 
+# Five links that lived only on the old SPA Research template (dropped 12-26-2026 in #32),
+# restored on /research/ (Bryan, 12-26-2026). Each is (anchor already on the page, href, text);
+# the pill goes into that anchor's .pills row, or a new row closes the section. Reruns are idempotent.
+RG = "https://www.researchgate.net/publication/"
+RESEARCH_LINKS = [
+    ("https://steamhamlet.com", RG + "376893403_STEAMHAMLET_is_school_2051", "Read the vignette", "before"),
+    ("<h2 id=\"era-2023-gpts\">", "https://www.cateweb.org/journals/november-2023/", "California English issue", "newrow"),
+    ("https://www.cateweb.org/journals/november-2023/", RG + "375769340_Engaging_with_AI_--_A_radical_shift_for_the_future_today_It's_already_yesterday", "Article copy", "after"),
+    ("https://github.com/turtleblockai/platform/tree/main/worldspec\" rel=\"noopener noreferrer\" target=\"_blank\">Research ontology documentation</a>",
+     "https://github.com/turtleblockai/platform/blob/main/worldspec/Dr_Bryan_P_Sanders_TurtleBlockAI_Taxonomy.md", "Ontology architecture", "afterpill"),
+    ("https://github.com/turtleblockai/platform/blob/main/worldspec/Dr_Bryan_P_Sanders_TurtleBlockAI_Taxonomy.md", "https://scholar.google.com/scholar?q=%22Bryan+P.+Sanders%22+education", "Google Scholar", "after"),
+]
+
+def ext_pill(href, text):
+    return f'<a class="pill" href="{href}" rel="noopener noreferrer" target="_blank">{E(text)}</a>'
+
+def add_research_links(body):
+    for anchor, href, text, how in RESEARCH_LINKS:
+        if f'href="{href}"' in body:
+            continue
+        pill = ext_pill(href, text)
+        if how == "newrow":
+            i = body.index(anchor)
+            j = body.rindex("</div>", 0, i)  # close of the section's .pub
+            body = body[:j] + f'<div class="pills">{pill}</div>\n' + body[j:]
+            continue
+        key = anchor if how == "afterpill" else f'href="{anchor}"'
+        i = body.index(key)
+        if how == "before":
+            i = body.rindex("<a ", 0, i)
+        else:
+            i = body.index("</a>", i) + 4
+        body = body[:i] + pill + body[i:]
+    return body
+
 def wrap_build(body):
     return f'<div id="buildlog">\n{body}\n</div>'
 
@@ -136,6 +171,8 @@ def main():
         path = ROUTE_OF.get(key, f"/{key}/")
         body = clean(d["html"], key)
         scripts = ""; extra = ""
+        if key == "research":
+            body = add_research_links(body)
         if key == "build":
             body = wrap_build(body); scripts = '<script src="/build/build-log.js?v=sleek-1" defer></script>\n'
         if key in ("home", "try"):
