@@ -1,13 +1,15 @@
 #!/usr/bin/env node
-// Guards the site menu against the 12-26-2026 glitches:
-//  1. An SPA template must never shadow a page that has its own static file
-//     (the menu used to open an older Research page than /research/ does).
-//  2. Every data-route and data-go target must resolve: an SPA template that is
-//     prerendered, or a STATIC_ROUTES entry that loads the real page.
-//  3. Any stylesheet that forces the menu grid open with !important must also
-//     hide it in the phone compact state with !important (the menu stuck open
-//     on /terms/ and /terraria/).
-//  4. The phone menu header answers Enter and Space, on every page that has it.
+// Guards the site menu against the 12-26-2026 glitches, in the sleek shell
+// (one Menu sheet on every page, public/assets/site.js + site.css):
+//  1. Every menu link opens the real page: each href has its own static file,
+//     and no SPA router (data-go, data-route, pages templates, site-runtime.js)
+//     is left to draw a stale copy (the menu used to open an older Research page).
+//  2. No stylesheet can force the menu open: the sheet hides when [hidden], and
+//     no rule sets .sx-menu display with !important (the menu stuck open on
+//     /terms/ and /terraria/).
+//  3. The Menu control answers the keyboard: it is a real <button> with
+//     aria-controls="sx-menu" and aria-expanded, and site.js closes the sheet on
+//     Escape, on a link, and on back/forward (pageshow).
 //
 //   npm run validate:menu
 import { readFile, readdir } from "node:fs/promises";
@@ -21,34 +23,6 @@ const fails = [];
 let checks = 0;
 const check = (ok, msg) => { checks++; if (!ok) fails.push(msg); };
 
-const builder = await readFile(path.join(ROOT, "scripts", "build-static-pages.mjs"), "utf8");
-const routesBlock = builder.slice(builder.indexOf("export const ROUTES = {"), builder.indexOf("};", builder.indexOf("export const ROUTES = {")));
-const ROUTES = Object.fromEntries([...routesBlock.matchAll(/^\s*([a-z]+):\s*"/gm)].map((m) => [m[1], true]));
-const index = await readFile(path.join(PUBLIC, "index.html"), "utf8");
-const pagesBlock = index.slice(index.indexOf("const pages={"), index.indexOf("function routeFromPath"));
-const templates = [...pagesBlock.matchAll(/^\s*([a-z]+):\(\)=>/gm)].map((m) => m[1]);
-const staticMatch = index.match(/const STATIC_ROUTES=\{([^}]*)\}/);
-const staticRoutes = staticMatch ? Object.fromEntries([...staticMatch[1].matchAll(/([a-z]+):'([^']+)'/g)].map((m) => [m[1], m[2]])) : {};
-
-for (const t of templates) {
-  check(t === "home" || Object.hasOwn(ROUTES, t), `SPA template "${t}" is not prerendered, so it shadows /${t}/ (add it to ROUTES or drop it)`);
-  check(!Object.hasOwn(staticRoutes, t), `"${t}" is both an SPA template and a STATIC_ROUTES page`);
-}
-for (const [name, url] of Object.entries(staticRoutes)) {
-  check(existsSync(path.join(PUBLIC, url, "index.html")), `STATIC_ROUTES ${name} -> ${url} has no static file`);
-}
-const targets = new Set([...index.matchAll(/data-(?:go|route)="([^"]+)"/g)].map((m) => m[1]));
-for (const t of targets) {
-  check(templates.includes(t) || Object.hasOwn(staticRoutes, t), `data-go/data-route "${t}" has no SPA template and no static route`);
-}
-
-for (const css of ["site-chrome.css", "standalone-shell.css"]) {
-  const s = await readFile(path.join(PUBLIC, "assets", css), "utf8");
-  if (/\.navgrid\{display:grid!important/.test(s)) {
-    check(/\.panel\.compact \.navgrid\{display:none!important/.test(s), `${css} forces .navgrid open with !important but has no !important compact rule`);
-  }
-}
-
 async function htmlFiles(dir) {
   const out = [];
   for (const e of await readdir(dir, { withFileTypes: true })) {
@@ -58,13 +32,42 @@ async function htmlFiles(dir) {
   }
   return out;
 }
+
 for (const file of await htmlFiles(PUBLIC)) {
-  const s = await readFile(file, "utf8");
-  if (!s.includes('id="panelhead"')) continue;
   const rel = path.relative(PUBLIC, file);
-  check(/panelhead\.addEventListener\('keydown'/.test(s), `${rel}: menu header has no Enter/Space handler`);
-  check(!/href="\/research\/" data-route=/.test(s), `${rel}: Research card is intercepted by the SPA router`);
+  if (rel === path.join("lab", "index.html")) continue; // redirect stub to /terraria/
+  const s = await readFile(file, "utf8");
+  check(!/data-(?:go|route)=/.test(s), `${rel}: SPA data-go/data-route target left in the page`);
+  check(!/const pages=\{|function routeFromPath|site-runtime\.js/.test(s), `${rel}: SPA router or old runtime still loads`);
+  const sheet = (s.match(/<nav id="sx-menu"[\s\S]*?<\/nav>/) || [""])[0];
+  check(sheet && / hidden>/.test(sheet.slice(0, 120)), `${rel}: menu sheet must ship hidden`);
+  for (const [, href] of sheet.matchAll(/href="(\/[^"#?]*)"/g)) {
+    const f = href === "/" ? path.join(PUBLIC, "index.html") : path.join(PUBLIC, href, "index.html");
+    check(existsSync(f), `${rel}: menu link ${href} has no static page`);
+  }
+  for (const [btn] of s.matchAll(/<[a-z]+[^>]*class="sx-menubtn"[^>]*>/g)) {
+    check(btn.startsWith("<button") && /aria-controls="sx-menu"/.test(btn) && /aria-expanded=/.test(btn), `${rel}: Menu control must be a <button> with aria-controls and aria-expanded`);
+  }
 }
+
+const room = await readFile(path.join(PUBLIC, "assets", "turtle-room.js"), "utf8");
+for (const [btn] of room.matchAll(/<[a-z]+[^>]*data-sx-menu[^>]*>/g)) {
+  check(btn.startsWith("<button") && /aria-controls="sx-menu"/.test(btn), "turtle-room.js: Turtle Room Menu must be a <button> controlling #sx-menu");
+}
+
+const css = await readFile(path.join(PUBLIC, "assets", "site.css"), "utf8");
+check(/\.sx-menu\[hidden\]\{display:none/.test(css), "site.css: .sx-menu[hidden] must hide the sheet");
+check(!/\.sx-menu[^{]*\{[^}]*display:[^;}]*!important/.test(css), "site.css: no !important display on .sx-menu (it can pin the menu open)");
+for (const f of await readdir(path.join(PUBLIC, "assets"))) {
+  if (!f.endsWith(".css") || f === "site.css") continue;
+  const s = await readFile(path.join(PUBLIC, "assets", f), "utf8");
+  check(!/\.sx-menu[^{]*\{[^}]*display:[^;}]*!important/.test(s), `${f}: no !important display on .sx-menu`);
+}
+
+const js = await readFile(path.join(PUBLIC, "assets", "site.js"), "utf8");
+check(/e\.key === "Escape"/.test(js), "site.js: Escape must close the menu");
+check(/closest\("#sx-menu a"\)/.test(js), "site.js: following a menu link must close the menu");
+check(/addEventListener\("pageshow"/.test(js), "site.js: back/forward must never show a stale open menu");
 
 if (fails.length) {
   console.error(`Menu: ${fails.length} of ${checks} checks failed:`);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sleek rebuild guard (preview branch hark/sleek-rebuild, 12-26-2026).
+// Sleek shell guard (live since 12-26-2026).
 //   npm run validate:sleek
 // Every page: one shared header and menu that lists every page, current page
 // marked once, shared site.css and site.js, no old SPA menu or runtime.
@@ -16,8 +16,11 @@ const MENU = ["/try/", "/logo/", "/builds/", "/toolkit/", "/today/", "/terraria/
 const TOOLS = new Set(["/today/", "/toolkit/", "/logo/", "/builds/"]);
 const UNDER13 = "The Playground is for people 13 and up, or younger learners working with a teacher or parent, who sets up and submits their work.";
 const CONTACT = 'Questions or requests about your data: <a href="mailto:privacy@turtleblockai.com">privacy@turtleblockai.com</a>';
-const WALLS = [/culvercitycoalition/i, /save-?overland/i, /save-?sepulveda/i, /\b(?:\d{1,3}\.){3}\d{1,3}\b/, /\bvultr\b/i, /meloncube/i, /passcode/i];
+const WALLS = [/culvercity(?:coalition|election|records|gov)\b/i, /\b(?:19132|19133|25565)\b/, /save-?overland/i, /save-?sepulveda/i, /\b(?:\d{1,3}\.){3}\d{1,3}\b/, /\bvultr\b/i, /meloncube/i, /passcode/i];
 
+const SITE = "https://turtleblockai.com";
+const sitemap = await readFile(path.join(PUBLIC, "sitemap.xml"), "utf8");
+const robots = await readFile(path.join(PUBLIC, "robots.txt"), "utf8");
 const fails = []; let checks = 0;
 const check = (ok, msg) => { checks++; if (!ok) fails.push(msg); };
 async function pages(dir) {
@@ -41,10 +44,15 @@ for (const file of await pages(PUBLIC)) {
   check(current === (MENU.includes(route) ? 1 : 0), `${route}: menu marks ${current} current pages`);
   check(/\/assets\/site\.css\?v=/.test(s) && /\/assets\/site\.js\?v=/.test(s), `${route}: shared site.css and site.js`);
   check(!/navpanel|site-runtime\.js|site-chrome\.css|standalone-shell\.css/.test(s), `${route}: still carries the old menu or runtime`);
-  check(/<meta name="robots" content="noindex">/.test(s), `${route}: preview pages stay noindex`);
+  check(!/noindex/i.test(s), `${route}: live pages must not carry noindex`);
+  const canon = (s.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
+  check(canon === SITE + route, `${route}: canonical is ${canon}, want ${SITE + route}`);
+  check(sitemap.includes(`<loc>${SITE}${route}</loc>`), `${route}: missing from sitemap.xml`);
   if (!TOOLS.has(route)) check(!/<style[\s>]/.test(s) && !/ style="/.test(s), `${route}: inline CSS on a content page`);
   for (const w of WALLS) check(!w.test(s.replace(/fonts\.googleapis\.com[^"]*/g, "")), `${route}: wall pattern ${w}`);
 }
+check(robots.includes(`Sitemap: ${SITE}/sitemap.xml`) && !/Disallow:\s*\/\s*$/m.test(robots), "robots.txt: allows the site and points at the sitemap");
+for (const loc of sitemap.match(/<loc>[^<]*<\/loc>/g) || []) check(loc.startsWith(`<loc>${SITE}/`), `sitemap: off-site ${loc}`);
 const privacy = await readFile(path.join(PUBLIC, "privacy", "index.html"), "utf8");
 const disclaimer = await readFile(path.join(PUBLIC, "disclaimer", "index.html"), "utf8");
 check(privacy.includes(UNDER13), "privacy: under-13 line word for word");

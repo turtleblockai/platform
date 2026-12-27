@@ -1,9 +1,9 @@
-# Sleek rebuild (preview only, 12-26-2026)
+# Sleek shell (live 12-26-2026)
 
-Branch `hark/sleek-rebuild`. Never merge without Bryan's yes.
+Every page is a plain static page in one shell: `public/assets/site.css`, `public/assets/site.js`, one Menu sheet.
 
-- `snapshot.py <base>` reads each content page's rendered content from the live site into `snap/` (exact live wording, after every runtime patch).
-- `build.py` writes every page as a plain static page in one shell: `public/assets/site.css`, `public/assets/site.js`, one menu.
-- Guard: `npm run validate:sleek`.
+- `snapshot.py <base>` reads each content page's rendered content into `snap/` (exact wording).
+- `build.py` writes every page in the shared shell (indexable, canonical on https://turtleblockai.com).
+- Guards: `npm run validate:sleek`, `validate:menu`, `validate:static-pages`, `validate:build-log-connections`.
 
-The old SPA template (`public/index.html` pages object) and `build:static` are retired on this branch, so `validate:static-pages` no longer applies here.
+The old SPA template and `build:static` (scripts/build-static-pages.mjs) are retired; `validate:static-pages` now guards the same promise (real static HTML per route, own title, description, canonical, Open Graph) in this shell.

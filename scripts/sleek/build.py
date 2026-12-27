@@ -1,6 +1,6 @@
 """Sleek rebuild generator (12-26-2026). Reads the live-content snapshots in
 snap/ and the platform repo's current files, writes every page as a plain
-static page in one shared shell. Preview only: pages carry noindex."""
+static page in one shared shell. Live since 12-26-2026: pages are indexable."""
 import json, os, re, html, sys, subprocess
 from bs4 import BeautifulSoup
 
@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 PUB = os.path.join(REPO, "public")
 V = "sleek-1"
+SITE = "https://turtleblockai.com"
 
 GROUPS = [
     ("Make", [("/try/", "Try It", "Talk to Turtle"), ("/logo/", "Turtle Logo", "Draft: code to blocks"),
@@ -62,8 +63,9 @@ def footer(path):
     return (f'<footer class="sx-foot"><div class="sx-foot-inner"><nav class="sx-foot-nav" aria-label="Site pages">{groups}</nav>'
             f'<p class="sx-credit">{CREDIT}</p></div></footer>\n')
 
-def head_tags(h, extra=""):
+def head_tags(h, extra="", path=None):
     out = [f"<title>{E(h['title'])}</title>"]
+    if path and not h.get("canonical"): h = dict(h, canonical=SITE + path)
     if h.get("description"): out.append(f'<meta name="description" content="{E(h["description"])}">')
     if h.get("canonical"): out.append(f'<link rel="canonical" href="{E(h["canonical"])}">')
     for k, v in (h.get("og") or {}).items():
@@ -79,9 +81,7 @@ def page(path, h, body, scripts="", extra_head=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- sleek rebuild preview: noindex until Bryan decides; remove before any merge -->
-<meta name="robots" content="noindex">
-{head_tags(h)}
+{head_tags(h, path=path)}
 <meta name="theme-color" content="#faf6ee">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {FONTS}
@@ -171,7 +171,6 @@ def main():
     # Tool pages: keep their own app and styles, add the shared header and menu
     for key in ["today", "toolkit", "logo", "builds"]:
         f = os.path.join(PUB, key, "index.html"); s = orig(f"{key}/index.html"); path = f"/{key}/"
-        s = s.replace("<head>", "<head>\n<!-- sleek rebuild preview: noindex until Bryan decides; remove before any merge -->\n<meta name=\"robots\" content=\"noindex\">", 1) if 'name="robots"' not in s else s
         inject = f'<link rel="stylesheet" href="/assets/site.css?v={V}">\n<script src="/assets/site.js?v={V}" defer></script>\n'
         s = re.sub(r"(<style>)", inject + r"\1", s, count=1)
         s = re.sub(r'<header class="top">[\s\S]*?</header>', "", s, count=1)

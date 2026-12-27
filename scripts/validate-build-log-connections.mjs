@@ -1,11 +1,14 @@
 import { readFile } from "node:fs/promises";
 
 const canonicalPath = "src/buildLog.ts";
-const runtimePath = "public/assets/site-runtime.js";
+// Sleek shell (12-26-2026): the page's live feed renderer is public/build/build-log.js.
+const runtimePath = "public/build/build-log.js";
+const pagePath = "public/build/index.html";
 
-const [canonical, runtime] = await Promise.all([
+const [canonical, runtime, page] = await Promise.all([
   readFile(canonicalPath, "utf8"),
-  readFile(runtimePath, "utf8")
+  readFile(runtimePath, "utf8"),
+  readFile(pagePath, "utf8")
 ]);
 
 const errors = [];
@@ -20,6 +23,10 @@ requireText(canonical, "Evidence ·", "canonical Build Log renderer");
 requireText(runtime, "e.waitAMinute", "direct-asset Build Log renderer");
 requireText(runtime, 'class="waitaminute"', "direct-asset Build Log renderer");
 requireText(runtime, "Evidence ·", "direct-asset Build Log renderer");
+requireText(runtime, "/api/build-log", "direct-asset Build Log feed fetch");
+requireText(page, 'id="buildlog"', "static Build Log page");
+requireText(page, "/build/build-log.js", "static Build Log page script");
+requireText(page, 'class="waitaminute"', "static Build Log page (prerendered connections)");
 
 const connectionBlocks = [...canonical.matchAll(/waitAMinute:\s*\{([\s\S]*?)\n\s*\}/g)].map((match) => match[1]);
 if (connectionBlocks.length < 1) errors.push("at least one evidence-backed Wait a minute connection must exist");
