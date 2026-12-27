@@ -1,0 +1,186 @@
+"""Sleek rebuild generator (12-26-2026). Reads the live-content snapshots in
+snap/ and the platform repo's current files, writes every page as a plain
+static page in one shared shell. Preview only: pages carry noindex."""
+import json, os, re, html, sys, subprocess
+from bs4 import BeautifulSoup
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+PUB = os.path.join(REPO, "public")
+V = "sleek-1"
+
+GROUPS = [
+    ("Make", [("/try/", "Try It", "Talk to Turtle"), ("/logo/", "Turtle Logo", "Draft: code to blocks"),
+              ("/builds/", "Turtle Builds", "Walk-in structures"), ("/toolkit/", "Turtle Toolkit", "Draw, then build"),
+              ("/today/", "Discovery Quests", "Things we found"), ("/terraria/", "Turtle Terraria", "Live habitats")]),
+    ("Read", [("/about/", "About", "The story"), ("/worldspec/", "WorldSpec", "Idea blueprints"),
+              ("/charter/", "Turtle Charter", "Turtle's rules"), ("/research/", "Research", "Papers + lineage"),
+              ("/research/library/", "Research Library", "The bookshelf"), ("/build/", "Build Log", "What changed"),
+              ("/steamhamlet/", "STEAMHAMLET", "Earlier work"), ("/reeducation/", "RE/EDUCATION", "Classroom practice")]),
+    ("Fine print", [("/privacy/", "Privacy", "Your data"), ("/terms/", "Terms", "Rules of use"),
+                    ("/disclaimer/", "Disclaimer", "Fine print")]),
+]
+QUICK = [("/try/", "Try It"), ("/logo/", "Logo"), ("/today/", "Quests"), ("/build/", "Build Log"), ("/research/", "Research"), ("/about/", "About")]
+CREDIT = ('A <a href="https://culvercitystudioworks.com/" target="_blank" rel="noopener noreferrer">Culver City Studio Works</a> project, led by '
+          '<a href="https://read.bryansanders.com" target="_blank" rel="noopener noreferrer">Dr. Bryan P. Sanders</a> · '
+          '<a href="https://github.com/turtleblockai" target="_blank" rel="noopener noreferrer">GitHub</a> · '
+          '<a href="https://orcid.org/0000-0001-6866-7280" target="_blank" rel="me noopener noreferrer">ORCID</a> · '
+          '<a href="https://www.linkedin.com/in/nayrbgo/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>')
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">')
+E = html.escape
+
+def orig(rel):
+    """Source as it is on main, so reruns never stack edits."""
+    return subprocess.run(["git", "-C", REPO, "show", f"main:public/{rel}"], capture_output=True, text=True, check=True).stdout
+
+
+def cur(href, path):
+    return ' aria-current="page"' if href == path else ""
+
+def header(path):
+    quick = "".join(f'<a href="{h}"{cur(h, path)}>{t}</a>' for h, t in QUICK)
+    return (f'<a class="skip" href="#main">Skip to content</a>\n'
+            f'<header class="sx-head"><div class="sx-bar">'
+            f'<a class="sx-brand" href="/"{cur("/", path)}><img src="/assets/turtleblock-mark.svg" alt="" width="34" height="34"><span>TurtleBlock AI</span></a>'
+            f'<nav class="sx-quick" aria-label="Main">{quick}</nav>'
+            f'<button class="sx-menubtn" type="button" aria-expanded="false" aria-controls="sx-menu" data-sx-menu>Menu</button>'
+            f'</div></header>\n' + menu(path))
+
+def menu(path):
+    groups = "".join(
+        f'<section class="sx-group"><h2>{g}</h2><ul>' +
+        "".join(f'<li><a href="{h}"{cur(h, path)}>{t}<span>{s}</span></a></li>' for h, t, s in items) +
+        "</ul></section>" for g, items in GROUPS)
+    return (f'<nav id="sx-menu" class="sx-menu" aria-label="All pages" hidden><div class="sx-menu-inner">{groups}</div></nav>'
+            f'<div id="sx-scrim" class="sx-scrim" hidden></div>\n')
+
+def footer(path):
+    groups = "".join(
+        f'<div><h2>{g}</h2><ul>' + "".join(f'<li><a href="{h}"{cur(h, path)}>{t}</a></li>' for h, t, _ in items) + "</ul></div>"
+        for g, items in GROUPS)
+    return (f'<footer class="sx-foot"><div class="sx-foot-inner"><nav class="sx-foot-nav" aria-label="Site pages">{groups}</nav>'
+            f'<p class="sx-credit">{CREDIT}</p></div></footer>\n')
+
+def head_tags(h, extra=""):
+    out = [f"<title>{E(h['title'])}</title>"]
+    if h.get("description"): out.append(f'<meta name="description" content="{E(h["description"])}">')
+    if h.get("canonical"): out.append(f'<link rel="canonical" href="{E(h["canonical"])}">')
+    for k, v in (h.get("og") or {}).items():
+        attr = "name" if k.startswith("twitter:") else "property"
+        out.append(f'<meta {attr}="{E(k)}" content="{E(v or "")}">')
+    for j in h.get("jsonld") or []:
+        out.append(f'<script type="application/ld+json">{j}</script>')
+    return "\n".join(out) + extra
+
+def page(path, h, body, scripts="", extra_head=""):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- sleek rebuild preview: noindex until Bryan decides; remove before any merge -->
+<meta name="robots" content="noindex">
+{head_tags(h)}
+<meta name="theme-color" content="#faf6ee">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{FONTS}
+<link rel="stylesheet" href="/assets/site.css?v={V}">
+{extra_head}<script src="/assets/site.js?v={V}" defer></script>
+{scripts}</head>
+<body>
+{header(path)}<main id="main" class="sx-main">
+{body}
+</main>
+{footer(path)}</body>
+</html>
+"""
+
+ROUTE_OF = {"home": "/", "try": "/try/"}
+
+def clean(content_html, route):
+    s = BeautifulSoup(content_html, "html.parser")
+    for el in s.select(".markrow"):
+        pill = el.select_one(".buildpill")
+        label = re.sub(r"^[^A-Za-z]+", "", pill.get_text()).strip() if pill else ""
+        if label:
+            k = s.new_tag("p"); k["class"] = ["kicker"]; k.string = label; el.replace_with(k)
+        else:
+            el.decompose()
+    # data-go buttons become real links
+    for b in s.select("[data-go]"):
+        r = b["data-go"]; a = s.new_tag("a", href="/" if r == "home" else f"/{r}/")
+        a["class"] = b.get("class", []); a.string = b.get_text()
+        b.replace_with(a)
+    for el in s.select("[style]"): del el["style"]
+    for a in s.select('a[href="/lab/"]'): a["href"] = "/terraria/"
+    # dead SPA Talk form on /try/: the Turtle Room carries Talk now
+    if route == "try":
+        for el in s.select(".actions"):
+            loop = [x for x in el.find_all(string=True) if "WorldSpec" in x]
+            if loop:
+                q = s.new_tag("p"); q["class"] = ["loop"]; q.string = loop[0].strip(); el.replace_with(q)
+            else:
+                el.decompose()
+        for sel in [".examplebar", "textarea", ".consent", "#conversation", ".conversation", "#conversationmeta", ".conversationmeta", ".worldspecpeek", "label[for=idea]"]:
+            for el in s.select(sel): el.decompose()
+    return str(s).strip()
+
+def wrap_build(body):
+    return f'<div id="buildlog">\n{body}\n</div>'
+
+def main():
+    snaps = {k[:-5]: json.load(open(os.path.join(HERE, "snap", k))) for k in os.listdir(os.path.join(HERE, "snap")) if k.endswith(".json")}
+    written = []
+    for key, d in snaps.items():
+        path = ROUTE_OF.get(key, f"/{key}/")
+        body = clean(d["html"], key)
+        scripts = ""; extra = ""
+        if key == "build":
+            body = wrap_build(body); scripts = '<script src="/build/build-log.js?v=sleek-1" defer></script>\n'
+        if key in ("home", "try"):
+            extra = '<link rel="stylesheet" href="/assets/turtle-room.css?v=sleek-1">\n'
+            scripts = '<script src="/assets/turtle-room.js?v=sleek-1" defer></script>\n'
+        out = os.path.join(PUB, "index.html" if path == "/" else os.path.join(path.strip("/"), "index.html"))
+        open(out, "w").write(page(path, d["head"], body, scripts, extra))
+        written.append(out)
+    # Research Library: its own catalog script and styles, page content from source
+    lib_src = os.path.join(PUB, "research", "library", "index.html")
+    src = orig("research/library/index.html")
+    soup = BeautifulSoup(src, "html.parser")
+    h = {"title": soup.title.string, "description": soup.find("meta", attrs={"name": "description"})["content"],
+         "canonical": (soup.find("link", rel="canonical") or {}).get("href") if soup.find("link", rel="canonical") else None,
+         "og": {m.get("property") or m.get("name"): m.get("content") for m in soup.select('meta[property^="og:"],meta[name^="twitter:"]')},
+         "jsonld": [x.string for x in soup.select('script[type="application/ld+json"]')]}
+    art = soup.select_one("article.content")
+    inline = [x.string for x in soup.find_all("script") if not x.get("src") and x.get("type") != "application/ld+json" and x.string and "catalog" in x.string]
+    css_all = " ".join(x.string or "" for x in soup.find_all("style"))
+    i = css_all.find(".provenance{"); j = css_all.find(".panelhead{")
+    lib_css = css_all[i:j].strip()
+    lib_css = lib_css.replace(".pills{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.15rem}", "")
+    lib_css = re.sub(r"\.pill\{[^}]*\}\.pill:hover\{[^}]*\}", "", lib_css)
+    lib_css += "\n@media(max-width:820px){.stats{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.bookhead{grid-template-columns:1fr}.year{justify-self:start}.row{grid-template-columns:1fr;gap:.16rem}}\n"
+    open(os.path.join(PUB, "research", "library", "library.css"), "w").write("/* Research Library catalog (moved out of the page, 12-26-2026) */\n" + lib_css)
+    js = "\n".join(l for l in inline[0].strip().split("\n") if not re.search(r"navpanel|panelhead|menutoggle|function setMenu|function toggleMenu", l))
+    open(os.path.join(PUB, "research", "library", "library.js"), "w").write("// Research Library catalog (moved out of the page, 12-26-2026)\n" + js + "\n")
+    lib_body = clean(art.decode_contents(), "library")
+    open(lib_src, "w").write(page("/research/library/", h, lib_body,
+         '<script src="/research/library/library.js?v=sleek-1" defer></script>\n',
+         '<link rel="stylesheet" href="/research/library/library.css?v=sleek-1">\n'))
+    written.append(lib_src)
+    # Tool pages: keep their own app and styles, add the shared header and menu
+    for key in ["today", "toolkit", "logo", "builds"]:
+        f = os.path.join(PUB, key, "index.html"); s = orig(f"{key}/index.html"); path = f"/{key}/"
+        s = s.replace("<head>", "<head>\n<!-- sleek rebuild preview: noindex until Bryan decides; remove before any merge -->\n<meta name=\"robots\" content=\"noindex\">", 1) if 'name="robots"' not in s else s
+        inject = f'<link rel="stylesheet" href="/assets/site.css?v={V}">\n<script src="/assets/site.js?v={V}" defer></script>\n'
+        s = re.sub(r"(<style>)", inject + r"\1", s, count=1)
+        s = re.sub(r'<header class="top">[\s\S]*?</header>', "", s, count=1)
+        s = s.replace("<body>", "<body>\n" + header(path), 1)
+        if key == "builds" and 'rel="canonical"' not in s:
+            s = s.replace("</title>", '</title>\n<link rel="canonical" href="https://turtleblockai.com/builds/">', 1)
+        open(f, "w").write(s)
+        written.append(f)
+    print("\n".join(os.path.relpath(w, REPO) for w in written))
+
+if __name__ == "__main__":
+    main()

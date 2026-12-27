@@ -10,6 +10,7 @@
     "build:static": "node scripts/build-static-pages.mjs",
     "validate:static-pages": "node scripts/build-static-pages.mjs --check",
     "validate:menu": "node scripts/validate-menu.mjs",
+    "validate:sleek": "node scripts/validate-sleek.mjs",
     "validate:next-edge": "node scripts/validate-next-edge.mjs",
     "validate:learner-verification": "node scripts/validate-learner-verification.mjs",
     "validate:world-evidence": "node scripts/validate-world-evidence-envelope.mjs",

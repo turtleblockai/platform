@@ -1,0 +1,55 @@
+#!/usr/bin/env node
+// Sleek rebuild guard (preview branch hark/sleek-rebuild, 12-26-2026).
+//   npm run validate:sleek
+// Every page: one shared header and menu that lists every page, current page
+// marked once, shared site.css and site.js, no old SPA menu or runtime.
+// Content pages: no inline <style>. Privacy wording carried word for word.
+// Walls: no Coalition-family links, no server address.
+import { readFile, readdir } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const PUBLIC = path.join(ROOT, "public");
+const MENU = ["/try/", "/logo/", "/builds/", "/toolkit/", "/today/", "/terraria/", "/about/", "/worldspec/", "/charter/", "/research/",
+  "/research/library/", "/build/", "/steamhamlet/", "/reeducation/", "/privacy/", "/terms/", "/disclaimer/"];
+const TOOLS = new Set(["/today/", "/toolkit/", "/logo/", "/builds/"]);
+const UNDER13 = "The Playground is for people 13 and up, or younger learners working with a teacher or parent, who sets up and submits their work.";
+const CONTACT = 'Questions or requests about your data: <a href="mailto:privacy@turtleblockai.com">privacy@turtleblockai.com</a>';
+const WALLS = [/culvercitycoalition/i, /save-?overland/i, /save-?sepulveda/i, /\b(?:\d{1,3}\.){3}\d{1,3}\b/, /\bvultr\b/i, /meloncube/i, /passcode/i];
+
+const fails = []; let checks = 0;
+const check = (ok, msg) => { checks++; if (!ok) fails.push(msg); };
+async function pages(dir) {
+  const out = [];
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...(await pages(p)));
+    else if (e.name === "index.html") out.push(p);
+  }
+  return out;
+}
+for (const file of await pages(PUBLIC)) {
+  const rel = "/" + path.relative(PUBLIC, path.dirname(file)).replace(/\\/g, "/");
+  const route = rel === "/" ? "/" : rel + "/";
+  if (route === "/lab/") continue; // redirect stub
+  const s = await readFile(file, "utf8");
+  check((s.match(/class="sx-head"/g) || []).length === 1, `${route}: needs exactly one shared header`);
+  const menu = (s.match(/<nav id="sx-menu"[\s\S]*?<\/nav>/) || [""])[0];
+  for (const href of MENU) check(menu.includes(`href="${href}"`), `${route}: menu is missing ${href}`);
+  const current = (menu.match(/aria-current="page"/g) || []).length;
+  check(current === (MENU.includes(route) ? 1 : 0), `${route}: menu marks ${current} current pages`);
+  check(/\/assets\/site\.css\?v=/.test(s) && /\/assets\/site\.js\?v=/.test(s), `${route}: shared site.css and site.js`);
+  check(!/navpanel|site-runtime\.js|site-chrome\.css|standalone-shell\.css/.test(s), `${route}: still carries the old menu or runtime`);
+  check(/<meta name="robots" content="noindex">/.test(s), `${route}: preview pages stay noindex`);
+  if (!TOOLS.has(route)) check(!/<style[\s>]/.test(s) && !/ style="/.test(s), `${route}: inline CSS on a content page`);
+  for (const w of WALLS) check(!w.test(s.replace(/fonts\.googleapis\.com[^"]*/g, "")), `${route}: wall pattern ${w}`);
+}
+const privacy = await readFile(path.join(PUBLIC, "privacy", "index.html"), "utf8");
+const disclaimer = await readFile(path.join(PUBLIC, "disclaimer", "index.html"), "utf8");
+check(privacy.includes(UNDER13), "privacy: under-13 line word for word");
+check(privacy.includes(CONTACT), "privacy: data contact line word for word");
+check(disclaimer.includes(CONTACT), "disclaimer: data contact line word for word");
+
+if (fails.length) { console.error(`Sleek: ${fails.length} of ${checks} checks failed:`); for (const f of fails) console.error("  " + f); process.exit(1); }
+console.log(`Sleek: all ${checks} checks pass.`);
