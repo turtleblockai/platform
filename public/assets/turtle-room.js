@@ -8,7 +8,6 @@
   var COLORS = { black: "#121010", teal: "#00635f", red: "#b3261e", blue: "#1f4e9a", green: "#2e7d32", orange: "#c75b12", purple: "#6a3d9a", gold: "#b5891d", pink: "#c2185b", gray: "#6b6259" };
   var PALETTE = ["#121010", "#1f4e9a", "#b3261e", "#2e7d32", "#00635f", "#6a3d9a", "#c75b12", "#c2185b", "#b5891d", "#6b6259"];
   var MOVES = { NOTICE: "look quietly", KNOCK: "offer one idea", ENTER: "come help", RETREAT: "step back", ROAM: "make its own" };
-  var NAV = [["About", "/about/"], ["WorldSpec", "/worldspec/"], ["Charter", "/charter/"], ["Research", "/research/"], ["Library", "/research/library/"], ["Build Log", "/build/"], ["Terraria", "/terraria/"], ["STEAMHAMLET", "/steamhamlet/"], ["RE/EDUCATION", "/reeducation/"]];
   var IDEAS = {
     "Abandoned village": "I want to make an abandoned village that has clear structures that are in disarray but were once nice, and then in the corner somewhere of the village a little shining light of hope of rebirth.",
     "Glowing river": "Let's make a river that has glowing deep depths and a fishing pier with a hamburger stand.",
@@ -114,7 +113,7 @@
     el.setAttribute("role", "application"); el.setAttribute("aria-label", "The Turtle Room");
     el.innerHTML =
       '<div class="tr-top"><a class="tr-brand" href="/" aria-label="TurtleBlock AI home"><img src="/assets/turtleblock-mark.svg" alt=""><span>TurtleBlock AI</span></a>' +
-      '<nav class="tr-nav" aria-label="Site">' + NAV.map(function (n) { return '<a href="' + n[1] + '">' + n[0] + "</a>"; }).join("") + "</nav></div>" +
+      '<button class="tr-menu" type="button" aria-expanded="false" aria-controls="sx-menu" data-sx-menu>Menu</button></div>' +
       '<div class="tr-head"><p class="tr-hello">Meet the turtle. Tell it where to go<span class="long">, then teach it to be a good companion</span>.</p>' +
       '<div class="tr-modes" role="tablist" aria-label="Mode"><button type="button" role="tab" data-mode="draw" aria-selected="true">Draw</button><button type="button" role="tab" data-mode="talk" aria-selected="false">Talk</button></div></div>' +
       '<div class="tr-stage">' +

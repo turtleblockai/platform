@@ -87,3 +87,9 @@ html.troom-on,html.troom-on body{overflow:hidden;height:100%}
 
 .tr-hello .short{display:none}
 @media(max-width:600px){.tr-hello .short{display:inline}}
+
+/* Sleek rebuild (12-26-2026): one site menu; this button opens the shared sheet */
+.troom .tr-top{height:46px}
+.tr-menu{margin-left:auto;display:inline-flex;align-items:center;min-height:34px;padding:0 .9rem;border:1px solid #8f8370;border-radius:999px;background:#fffaf0;color:#1d1a17;font:600 .8rem/1 "IBM Plex Mono",ui-monospace,monospace;cursor:pointer}
+.tr-menu:hover{border-color:#00635f}
+.tr-menu:focus-visible{outline:3px solid #00635f;outline-offset:2px}
