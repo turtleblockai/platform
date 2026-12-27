@@ -94,7 +94,7 @@
     const current=MODES[window.__turtleTerrariaEntryMode]||MODES.wander;
     document.querySelectorAll('[data-terraria-mode]').forEach(button=>button.classList.toggle('active',button.getAttribute('data-terraria-mode')===window.__turtleTerrariaEntryMode));
     const note=document.getElementById('terraria-mode-note');
-    if(note)note.textContent=`${current.label} — ${current.note}`;
+    if(note)note.textContent=`${current.label}: ${current.note}`;
     const textarea=document.getElementById('idea');
     if(textarea)textarea.placeholder=current.placeholder;
     if(updateOpening){

@@ -506,7 +506,7 @@
       knockBox.hidden = true; speak(m === "talk" ? "" : say.textContent);
       var want = m === "talk" ? "/try/" : "/";
       if (location.pathname !== want) history.replaceState(history.state, "", want);
-      document.title = m === "talk" ? "Talk with Turtle — TurtleBlock AI" : "TurtleBlock AI";
+      document.title = m === "talk" ? "Talk with Turtle · TurtleBlock AI" : "TurtleBlock AI";
       talkSync(); ghostSync();
       if (m === "draw") requestAnimationFrame(size);
     }
