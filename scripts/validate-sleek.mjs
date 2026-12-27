@@ -59,5 +59,15 @@ check(privacy.includes(UNDER13), "privacy: under-13 line word for word");
 check(privacy.includes(CONTACT), "privacy: data contact line word for word");
 check(disclaimer.includes(CONTACT), "disclaimer: data contact line word for word");
 
+// Research links restored from the old template (12-26-2026): present, same text, open in a new tab.
+const research = await readFile(path.join(PUBLIC, "research", "index.html"), "utf8");
+for (const [href, text] of [
+  ["https://github.com/turtleblockai/platform/blob/main/worldspec/Dr_Bryan_P_Sanders_TurtleBlockAI_Taxonomy.md", "Ontology architecture"],
+  ["https://scholar.google.com/scholar?q=%22Bryan+P.+Sanders%22+education", "Google Scholar"],
+  ["https://www.cateweb.org/journals/november-2023/", "California English issue"],
+  ["https://www.researchgate.net/publication/376893403_STEAMHAMLET_is_school_2051", "Read the vignette"],
+  ["https://www.researchgate.net/publication/375769340_Engaging_with_AI_--_A_radical_shift_for_the_future_today_It's_already_yesterday", "Article copy"],
+]) check(research.includes(`<a class="pill" href="${href}" rel="noopener noreferrer" target="_blank">${text}</a>`), `/research/: missing restored link ${text}`);
+
 if (fails.length) { console.error(`Sleek: ${fails.length} of ${checks} checks failed:`); for (const f of fails) console.error("  " + f); process.exit(1); }
 console.log(`Sleek: all ${checks} checks pass.`);
