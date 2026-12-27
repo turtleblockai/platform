@@ -33,6 +33,9 @@ jobs:
       - name: Validate prerendered static route pages
         run: npm run validate:static-pages
 
+      - name: Validate site menu (routes, compact state, keyboard)
+        run: npm run validate:menu
+
       - name: Validate Next Edge research contract
         run: npm run validate:next-edge
 

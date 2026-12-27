@@ -57,3 +57,7 @@ main{padding-top:28px!important}
 
 /* Same scrollbar on every page so short pages do not shift sideways */
 html{overflow-y:scroll!important;scrollbar-gutter:stable!important}
+
+/* Menu fix (12-26-2026): the hardened grid rule above is !important, so the phone
+   compact state must be too, or the menu sticks open on standalone pages. */
+@media(max-width:820px){.panel.compact .navgrid{display:none!important}.panel.compact .railstatus,.panel.compact .status{display:none!important}}
