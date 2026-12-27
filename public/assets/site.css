@@ -1,6 +1,6 @@
 /* TurtleBlock AI site styles (sleek rebuild, 12-26-2026).
    One sheet for every content page: phone first, no !important, no inline CSS.
-   Contrast: body text #1d1a17 on #faf6ee is 15.9:1; --soft #44524f is 7.6:1; --accent #00635f is 6.9:1. */
+   Contrast on #faf6ee: text #1d1a17 16.1:1, --soft 7.6:1, --dim 6.6:1, --accent 6.6:1; white on --accent 7.1:1. */
 :root{
   --bg:#faf6ee;--card:#fffaf0;--tint:#f1e9da;--line:#d9cdb6;--line2:#8f8370;
   --text:#1d1a17;--muted:#3d3630;--soft:#44524f;--dim:#5f574f;
