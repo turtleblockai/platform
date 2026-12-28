@@ -57,6 +57,13 @@ const privacy = await readFile(path.join(PUBLIC, "privacy", "index.html"), "utf8
 const disclaimer = await readFile(path.join(PUBLIC, "disclaimer", "index.html"), "utf8");
 check(privacy.includes(UNDER13), "privacy: under-13 line word for word");
 check(privacy.includes(CONTACT), "privacy: data contact line word for word");
+// Turtle Room consent and the /try/ notice carry the same under-13 line as /privacy/, and no notice version /privacy/ does not show (12-27-2026).
+const room = await readFile(path.join(PUBLIC, "assets", "turtle-room.js"), "utf8");
+const tryPage = await readFile(path.join(PUBLIC, "try", "index.html"), "utf8");
+check(room.includes(UNDER13), "turtle-room.js: consent carries the /privacy/ under-13 line word for word");
+check(tryPage.includes(UNDER13), "/try/: notice carries the /privacy/ under-13 line word for word");
+check(!/Privacy Notice v\d/.test(room) && !/Privacy Notice v\d/.test(tryPage), "Turtle Room: consent names a notice version /privacy/ does not show");
+check(!/13 or up, or working with/.test(room), "turtle-room.js: old short age line still present");
 check(disclaimer.includes(CONTACT), "disclaimer: data contact line word for word");
 
 // Research links restored from the old template (12-26-2026): present, same text, open in a new tab.

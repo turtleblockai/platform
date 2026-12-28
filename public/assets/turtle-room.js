@@ -125,7 +125,7 @@
       '<div class="tr-ledger" hidden><ol></ol></div>' +
       '<section class="tr-talk" hidden aria-label="Talk with Turtle">' +
       '<div class="tr-turn turtle"><b>Turtle</b>What kind of place are you thinking about making in Minecraft? We can talk through what it means and what should matter before we place blocks, then build a version you can enter, inspect, and change.</div>' +
-      '<label class="tr-consent"><input type="checkbox"><span>I understand that my submissions may be retained and used for TurtleBlock AI research, evaluation, improvement, and future training/evaluation datasets under the <a href="/privacy/">Privacy Notice v0.1</a>. I will not submit personal or sensitive information. I\'m 13 or up, or working with a teacher or parent.</span></label>' +
+      '<label class="tr-consent"><input type="checkbox"><span>I understand that my submissions may be retained and used for TurtleBlock AI research, evaluation, improvement, and future training/evaluation datasets under the <a href="/privacy/">Privacy Notice</a>. I will not submit personal or sensitive information. The Playground is for people 13 and up, or younger learners working with a teacher or parent, who sets up and submits their work.</span></label>' +
       '<div class="tr-convo"></div><p class="tr-meta"></p>' +
       '<details class="tr-spec" hidden><summary>Inspect the current WorldSpec</summary><pre></pre></details>' +
       "</section>" +
