@@ -1,0 +1,3 @@
+# Old Build Log address (12-28-2026): a real 301 to /build/ instead of the home fallback.
+/build-log /build/ 301
+/build-log/ /build/ 301
