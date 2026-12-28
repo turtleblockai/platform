@@ -67,6 +67,12 @@ const consentHtml = (tryPage.match(/<label class="tk-consent">[\s\S]*?<\/label>/
 check(/<section [^>]*id="talk"/.test(tryPage) && /<section [^>]*class="tk"/.test(tryPage), "/try/: Talk panel in the page");
 check(tryPage.indexOf('id="talk"') < tryPage.indexOf('id="terraria-entry"'), "/try/: Talk box comes before the Terrarium box");
 check(consentHtml.includes(UNDER13), "/try/: consent carries the /privacy/ under-13 line word for word");
+// Dataset clause (Bryan yes 12-27-2026 8:43 PM): the whole consent sentence matches /privacy/'s wording, word for word.
+const DATASET_CLAUSE = "future research or evaluation datasets";
+const CONSENT_SENTENCE = 'I understand that my submissions may be retained and used for TurtleBlock AI research, evaluation, improvement, and ' + DATASET_CLAUSE + ' under the <a href="/privacy/">Privacy Notice</a>.';
+check(privacy.includes("and improve TurtleBlock AI, Turtle, WorldSpec, related educational tools, and " + DATASET_CLAUSE + "."), "privacy: dataset clause word for word");
+check(consentHtml.includes(CONSENT_SENTENCE), "/try/: consent sentence matches /privacy/ dataset clause word for word");
+check(!/training\/evaluation/.test(consentHtml + homeJs + talkJs), "Try It: consent still says training/evaluation");
 check(consentHtml.includes('<a href="/privacy/">Privacy Notice</a>'), "/try/: consent links the Privacy Notice by its /privacy/ name");
 check(!/Privacy Notice v\d/.test(tryPage + homeJs + talkJs), "Try It: consent names a notice version /privacy/ does not show");
 check(!/13 or up, or working with/.test(tryPage + homeJs + talkJs), "Try It: old short age line still present");

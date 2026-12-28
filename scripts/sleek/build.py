@@ -174,7 +174,7 @@ TALK_PANEL = (
     '<textarea id="tk-in" class="tk-in" rows="1" enterkeyhint="send" placeholder="Describe a place to build in Minecraft…"></textarea>'
     '<button class="tk-send" type="submit" disabled>Send</button></form>'
     '<label class="tk-consent"><input type="checkbox"><span>I understand that my submissions may be retained and used for TurtleBlock AI research, '
-    'evaluation, improvement, and future training/evaluation datasets under the <a href="/privacy/">Privacy Notice</a>. '
+    'evaluation, improvement, and future research or evaluation datasets under the <a href="/privacy/">Privacy Notice</a>. '
     f'I will not submit personal or sensitive information. {UNDER13}</span></label>'
     '<p class="tk-try">Try: <code>a library on a cliff where every floor holds a different season</code></p>'
     '<p class="tk-meta"></p><details class="tk-spec" hidden><summary>Inspect the current WorldSpec</summary><pre></pre></details>'
