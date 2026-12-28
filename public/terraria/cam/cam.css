@@ -1,0 +1,23 @@
+/* Turtle Cam on /terraria/ (12-27-2026): first footage from the practice copy, static frames only. */
+.cam{margin:1.4rem 0 2rem;padding:1rem 1.1rem 1.1rem;border:1px solid var(--accent);border-radius:var(--radius);background:var(--accent-tint)}
+.cam h2{margin-top:0}
+.camtag{display:inline-block;margin:0 0 .9rem;padding:.3rem .65rem;border-radius:999px;background:var(--accent);color:#fff;font:600 .72rem/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.camplay{margin:0 auto 1rem;max-width:20rem}
+.camreel{position:relative;aspect-ratio:344/446;border-radius:10px;overflow:hidden;background:#0d1117;border:1px solid var(--line2)}
+.camreel img{position:absolute;inset:0;width:100%;height:100%;display:block;margin:0;opacity:0}
+.camreel img:last-child{opacity:1}
+.camplay figcaption,.camsheet figcaption{margin-top:.5rem;color:var(--soft);font-size:.88rem;line-height:1.45}
+.camnext{font-weight:700}
+.camsheet{margin:1rem 0 0}
+.camsheet img{display:block;width:100%;border-radius:10px;border:1px solid var(--line2)}
+/* The reel cycles f01 to f10, 2.5 s a frame; with reduced motion it holds on f10. Hover or focus pauses it. */
+@media(prefers-reduced-motion:no-preference){
+  .camreel img,.camreel img:last-child{opacity:0;animation:camcycle 25s steps(1,end) infinite}
+  .camreel:hover img,.camreel:focus-within img{animation-play-state:paused}
+  .camreel img:nth-child(2){animation-delay:2.5s}.camreel img:nth-child(3){animation-delay:5s}
+  .camreel img:nth-child(4){animation-delay:7.5s}.camreel img:nth-child(5){animation-delay:10s}
+  .camreel img:nth-child(6){animation-delay:12.5s}.camreel img:nth-child(7){animation-delay:15s}
+  .camreel img:nth-child(8){animation-delay:17.5s}.camreel img:nth-child(9){animation-delay:20s}
+  .camreel img:nth-child(10){animation-delay:22.5s}
+}
+@keyframes camcycle{0%{opacity:1}10%{opacity:0}100%{opacity:0}}
