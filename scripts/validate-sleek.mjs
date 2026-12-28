@@ -57,13 +57,38 @@ const privacy = await readFile(path.join(PUBLIC, "privacy", "index.html"), "utf8
 const disclaimer = await readFile(path.join(PUBLIC, "disclaimer", "index.html"), "utf8");
 check(privacy.includes(UNDER13), "privacy: under-13 line word for word");
 check(privacy.includes(CONTACT), "privacy: data contact line word for word");
-// Turtle Room consent and the /try/ notice carry the same under-13 line as /privacy/, and no notice version /privacy/ does not show (12-27-2026).
-const room = await readFile(path.join(PUBLIC, "assets", "turtle-room.js"), "utf8");
+// Try It rebuild (12-27-2026): Talk sits in the /try/ page, consent wording matches /privacy/ word for word,
+// the request contract is unchanged, and the Turtle Room on / carries one link into Minecraft.
+const homeJs = await readFile(path.join(PUBLIC, "assets", "turtle-home.js"), "utf8");
+const talkJs = await readFile(path.join(PUBLIC, "assets", "turtle-talk.js"), "utf8");
 const tryPage = await readFile(path.join(PUBLIC, "try", "index.html"), "utf8");
-check(room.includes(UNDER13), "turtle-room.js: consent carries the /privacy/ under-13 line word for word");
-check(tryPage.includes(UNDER13), "/try/: notice carries the /privacy/ under-13 line word for word");
-check(!/Privacy Notice v\d/.test(room) && !/Privacy Notice v\d/.test(tryPage), "Turtle Room: consent names a notice version /privacy/ does not show");
-check(!/13 or up, or working with/.test(room), "turtle-room.js: old short age line still present");
+const home = await readFile(path.join(PUBLIC, "index.html"), "utf8");
+const consentHtml = (tryPage.match(/<label class="tk-consent">[\s\S]*?<\/label>/) || [""])[0];
+check(/<section [^>]*id="talk"/.test(tryPage) && /<section [^>]*class="tk"/.test(tryPage), "/try/: Talk panel in the page");
+check(tryPage.indexOf('id="talk"') < tryPage.indexOf('id="terraria-entry"'), "/try/: Talk box comes before the Terrarium box");
+check(consentHtml.includes(UNDER13), "/try/: consent carries the /privacy/ under-13 line word for word");
+check(consentHtml.includes('<a href="/privacy/">Privacy Notice</a>'), "/try/: consent links the Privacy Notice by its /privacy/ name");
+check(!/Privacy Notice v\d/.test(tryPage + homeJs + talkJs), "Try It: consent names a notice version /privacy/ does not show");
+check(!/13 or up, or working with/.test(tryPage + homeJs + talkJs), "Try It: old short age line still present");
+check(/<button class="tk-send"[^>]*\bdisabled\b[^>]*>/.test(tryPage), "/try/: Send starts closed until consent");
+check(/\/assets\/turtle-talk\.js\?v=/.test(tryPage) && !/turtle-room\.js/.test(tryPage), "/try/: loads the Talk script, not the full-screen room");
+for (const k of ["utterance", "anonymous_session_id", "consent_version: \"0.1\"", "worldspec_version: \"0.1\""])
+  check(talkJs.includes(k) && talkJs.includes('"/api/turtle/converse"'), `turtle-talk.js: request contract keeps ${k}`);
+check(/consent\.checked/.test(talkJs), "turtle-talk.js: sends only after consent");
+check(/<a class="tk-cam" href="\/terraria\/"/.test(tryPage), "/try/: Turtle Cam glimpse links /terraria/");
+// Home leads with Turtle Logo (12-27-2026): a typed Logo line first, the drawing and the Minecraft blocks side by side,
+// run by /logo/'s own engine and views, and one next step into Minecraft. The full-screen Draw room is retired.
+const lh = (home.match(/<section id="logo-home"[\s\S]*?<\/section>/) || [""])[0];
+check(lh && home.indexOf('id="logo-home"') < home.indexOf("<h1>"), "/: Turtle Logo section leads the page, before the title");
+check(/<textarea id="lh-in"[^>]*>repeat 4 \[fd 70 rt 90\]<\/textarea>/.test(lh), "/: typed Logo line starts with repeat 4 [fd 70 rt 90]");
+check(/<label class="lh-label" for="lh-in">/.test(lh), "/: the Logo line has a visible, inviting label");
+check(/id="lh-flat"/.test(lh) && /id="lh-iso"/.test(lh), "/: Logo drawing and Minecraft blocks panes");
+check(/<a id="lh-go" class="lh-go" href="\/logo\/\?send=1">Take your Turtle into Minecraft/.test(lh), "/: one next step takes the Turtle into Minecraft");
+check(/<a href="\/try\/">Or talk with Turtle in plain words<\/a>/.test(lh), "/: Talk with Turtle stays a secondary link");
+check(!/<button/.test(lh) && !/NOTICE|KNOCK|RETREAT|ROAM/.test(lh), "/: typed Logo, no buttons or companion moves on the first screen");
+check(/\/assets\/turtle-home\.js\?v=/.test(home) && !/turtle-room/.test(home), "/: loads the Logo home script, not the full-screen room");
+check(/from "\/logo\/logo-run\.js\?v=/.test(homeJs) && /from "\/logo\/logo-view\.js\?v=/.test(homeJs), "turtle-home.js: reuses /logo/'s engine and views");
+check(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|\/api\//.test(homeJs), "turtle-home.js: nothing leaves the device");
 check(disclaimer.includes(CONTACT), "disclaimer: data contact line word for word");
 
 // Research links restored from the old template (12-26-2026): present, same text, open in a new tab.
