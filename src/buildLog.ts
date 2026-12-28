@@ -24,6 +24,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-28-every-page-shares-a-card",
+    date: "Dec 28, 2026",
+    title: "Every page now shares a card",
+    body: "On 12-28-2026 every page on the site got a share card. Eight pages had none: Research, the Research Library, Turtle Terraria, Terms, Discovery Quests, the Turtle Toolkit, Turtle Logo, and Turtle Builds. Now a link to any of them, posted in a chat, a feed, or a teachers' group, opens with the Turtle, the page's own title, and a line about what is there.\n\nThe card's alt text now describes the picture: a block-shelled turtle beside the TurtleBlock AI logo and the words Building, exploring, and thinking together. And the old address /build-log/ now goes straight to the Build Log at /build/.",
+    done: true
+  },
+  {
     id: "2026-12-28-next-edge-can-the-world-write-it",
     date: "Dec 28, 2026",
     title: "A new Next Edge: can the world write the next edge?",
