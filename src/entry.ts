@@ -1,6 +1,7 @@
 import app, { type Env } from "./index";
 import { BUILD_LOG_ENTRIES, injectBuildLogRuntime } from "./buildLog";
 import { applySiteChrome } from "./siteChrome";
+import { handleCamGet, handleCamPost } from "./turtleCam";
 
 const TERRARIA_TRY_SCRIPT = '<script src="/assets/terraria-try.js?v=20260912.1"></script>';
 
@@ -237,6 +238,13 @@ export default {
 
     if (originalUrl.pathname === "/api/research/library" && request.method === "GET") {
       return handlePublicLibrary(env);
+    }
+
+    // Turtle Cam feed (12-28-2026): POST from the world's signed sender only; GET the lane's delayed frames.
+    if (originalUrl.pathname === "/api/terraria/cam") {
+      if (request.method === "POST") return handleCamPost(request, env);
+      if (request.method === "GET" || request.method === "HEAD") return handleCamGet(request, env);
+      return new Response(null, { status: 405, headers: { allow: "GET, HEAD, POST" } });
     }
 
     if (originalUrl.pathname === "/api/terraria/play" && request.method === "POST") {

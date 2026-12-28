@@ -35,7 +35,8 @@
     "validate:conflict-explanation": "node scripts/validate-conflict-explanation.mjs",
     "validate:publication-state": "node scripts/validate-publication-state.mjs",
     "validate:refusal-scope": "node scripts/validate-refusal-scope-envelope.mjs",
-    "validate:d1-backfill-preflight": "node scripts/validate-d1-backfill-preflight.mjs"
+    "validate:d1-backfill-preflight": "node scripts/validate-d1-backfill-preflight.mjs",
+    "validate:turtle-cam": "node --experimental-strip-types --no-warnings scripts/validate-turtle-cam.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "latest",

@@ -14,9 +14,16 @@ export interface BuildLogEntry {
   images?: BuildLogImage[];
 }
 
+// The Build Log image column is 632 CSS px at most (318 at 390); the Turtle Cam frame is pixel art, so its larger copies are
+// exact 2x and 4x pixel doubles, never resampled.
+export const BUILD_IMG_SIZES = "(min-width: 768px) 632px, calc(100vw - 72px)";
+const CAM_F09_SRCSET = "/terraria/cam/cam-f09.webp 344w, /terraria/cam/cam-f09-2x.webp 688w, /terraria/cam/cam-f09-4x.webp 1376w";
+
 export interface BuildLogImage {
   src: string;
   alt: string;
+  srcset?: string; // width descriptors, so wide screens get a sharp copy (12-28-2026)
+  sizes?: string;
 }
 
 // Newest completed work first. The public asset runtime remains the primary WWW path;
@@ -50,7 +57,7 @@ export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
     title: "Turtle Cam: first footage from the practice copy",
     body: "At 4:27 PM on 12-27-2026, Bryan asked for a Turtle Cam, a way to watch the Turtle at work the way nature cams watch baby pandas and condors. That evening the practice copy of the world sent back its first footage: ten frames, one a minute, of the Turtle resting, wandering and looking, joining its spots, and building a mirror in its studio.\n\nThe cam is a drawing made from the Turtle's own state. It shows the Turtle and its own blocks, and only those. When the Turtle builds from a shape a kid drew in Logo, the cam blurs that sketch into soft tiles, so the kid's drawing stays the kid's. Whenever a kid is near the studio, the cam rests and says only that the Turtle has company.\n\nThe crew checked every block in every frame against the world itself, and 9 of 10 frames matched exactly. The tenth caught the Turtle clearing room for a new sketch between two checks, a timing slip in the checking kit, and the kit is fixed for the next run. Every block and count in this footage is synthetic, from a practice world with only the Turtle on it. Bryan approved giving the cam the top of Turtle Terraria, and the first footage plays there now. The live cam comes once ROAM reaches the shared world.",
     done: true,
-    images: [{ src: "/terraria/cam/cam-f09.webp", alt: "Turtle Cam frame 9 of 10 from the practice copy: the Turtle wandering and looking beside its orange blocks, with its later sketches shown as soft square tiles." }]
+    images: [{ src: "/terraria/cam/cam-f09.webp", srcset: CAM_F09_SRCSET, sizes: BUILD_IMG_SIZES, alt: "Turtle Cam frame 9 of 10 from the practice copy: the Turtle wandering and looking beside its orange blocks, with its later sketches shown as soft square tiles." }]
   },
   {
     id: "2026-12-27-roam-a-kids-block-always-wins",
@@ -633,7 +640,7 @@ function entryHtml(entry: BuildLogEntry) {
   const marker = entry.done ? "✓ " : "→ ";
   const badge = entry.breakthrough ? '<span class="breakthrough">Breakthrough</span>' : "";
   const body = entry.body.split("\n\n").map((para) => `<p>${escapeHtml(para)}</p>`).join("");
-  const images = (entry.images || []).map((img) => `<img class="buildimg" src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy">`).join("");
+  const images = (entry.images || []).map((img) => `<img class="buildimg" src="${escapeHtml(img.src)}"${img.srcset ? ` srcset="${escapeHtml(img.srcset)}" sizes="${escapeHtml(img.sizes || BUILD_IMG_SIZES)}"` : ""} alt="${escapeHtml(img.alt)}" loading="lazy">`).join("");
   return `<div class="stage${entry.breakthrough ? " breakthrough-entry" : ""}" id="${escapeHtml(entry.id)}" data-build-entry-id="${escapeHtml(entry.id)}"><span class="date">${escapeHtml(usDate(entry.date))}</span>${badge}<strong${doneClass}>${marker}${escapeHtml(entry.title)}</strong>${images}${body}${waitAMinuteHtml(entry)}</div>`;
 }
 
