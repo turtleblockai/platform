@@ -24,6 +24,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-27-type-logo-watch-it-build",
+    date: "Dec 27, 2026",
+    title: "Type Logo. Watch it build: the home page now starts with your own Logo line",
+    body: "“I think the logo side by side with Minecraft structure is better.” Bryan Sanders, 12-27-2026\n\nThat evening Bryan named the goal plainly: getting kids to type Logo commands. So the home page now opens on a Logo line, repeat 4 [fd 70 rt 90], waiting for you to change a number or type your own. Every keystroke redraws two pictures: the Turtle's drawing in Logo, and the same shape laid out in Minecraft blocks. On a phone the two sit one above the other, and on a wider screen they sit side by side. A half-typed line gets a gentle nudge from the Turtle and keeps the last good drawing, and a tap on the blocks turns them so you can look around.\n\nWhen you like what you made, Take your Turtle into Minecraft opens Turtle Logo with your line ready to copy for the Turtle in the world. The old full-screen Draw room stepped aside so nothing covers the page, and Try It is now a plain page for talking with the Turtle, with a short glimpse of the Turtle Cam. What you type on the home page stays on your own device.\n\nBefore it went live, the new home page ran on a preview copy of the site. A walk on a phone screen, opened the way Facebook opens links, and on a laptop screen checked typing, both pictures, the trip into Minecraft, the menu, and the Try It page: 112 checks with no misses. Bryan said yes, and the same walk passed again on the live site. Product remains v0.1.0.",
+    done: true
+  },
+  {
     id: "2026-12-27-turtle-cam-first-footage",
     date: "Dec 27, 2026",
     title: "Turtle Cam: first footage from the practice copy",
