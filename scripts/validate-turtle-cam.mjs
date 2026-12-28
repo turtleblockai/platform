@@ -120,5 +120,29 @@ VEC.bad.forEach(b => ok(payloadProblem(b.p) !== "", `bad vector refused: ${b.why
   ok(!/TURTLECAM_SECRET/.test(readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8")), "the secret is not in wrangler.jsonc");
 }
 
+
+// ---------- the two small Cam fixes (12-28-2026, Bryan's yes 10:18 AM) ----------
+{
+  const js = readFileSync(new URL("../public/terraria/cam/cam-live.js", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../public/terraria/cam/cam.css", import.meta.url), "utf8");
+  const page = readFileSync(new URL("../public/terraria/index.html", import.meta.url), "utf8");
+  ok(/createElement\("button"\)/.test(js) && /btn\.type = "button"/.test(js) && /aria-controls/.test(js), "pause: a real button (keyboard reachable) that names the reel it controls");
+  ok(js.includes('"Pause the Turtle Cam"') && js.includes('"Play the Turtle Cam"'), "pause: its label says the action, Pause or Play");
+  ok(/prefers-reduced-motion: reduce/.test(js) && /@media\(prefers-reduced-motion:reduce\)\{\.campause\{display:none\}\}/.test(css), "pause: reduced motion keeps the reel still and the button out");
+  ok(/\.camreel\.campaused img\{animation-play-state:paused\}|\.camreel\.campaused img[,{]/.test(css.replace(/\s+/g, "")) || css.includes(".camreel.campaused img{animation-play-state:paused}"), "pause: the paused class stops the reel");
+  ok(/@media\(prefers-reduced-motion:no-preference\)\{[^@]*camcycle/.test(css), "reduced motion: the reel animates only when motion is allowed");
+  ok(js.indexOf("campause") < js.indexOf("if (!window.fetch) return;"), "pause: works even where fetch is missing (the button comes first)");
+  ok(page.includes("cam.css?v=cam-3") && page.includes("cam-live.js?v=cam-live-2"), "terraria: cache versions bumped for the new CSS and JS");
+  const build = readFileSync(new URL("../public/build/index.html", import.meta.url), "utf8");
+  const img = (build.match(/<img[^>]*cam-f09[^>]*>/g) || [])[0] || "";
+  const set = (img.match(/srcset="([^"]+)"/) || [])[1] || "";
+  ok(/344w/.test(set) && /688w/.test(set) && /1376w/.test(set) && /sizes="\(min-width: 768px\) 632px, calc\(100vw - 72px\)"/.test(img), "build log: the Cam image has a 1x, 2x, and 4x source with sizes");
+  const webpSize = f => { const b = readFileSync(new URL(`../public/terraria/cam/${f}`, import.meta.url)); const c = b.indexOf("VP8L"); return c > 0 ? [1 + ((b[c + 9] | (b[c + 10] << 8)) & 0x3fff), 1 + (((b[c + 10] >> 6) | (b[c + 11] << 2) | (b[c + 12] << 10)) & 0x3fff)] : null; };
+  const w2 = webpSize("cam-f09-2x.webp"), w4 = webpSize("cam-f09-4x.webp");
+  ok(w2 && w2[0] === 688 && w2[1] === 892 && w4 && w4[0] === 1376 && w4[1] === 1784, `build log: the larger copies are exact 2x and 4x (${w2} ${w4})`);
+  const bl = readFileSync(new URL("../src/buildLog.ts", import.meta.url), "utf8");
+  ok(/srcset: CAM_F09_SRCSET/.test(bl) && /img\.srcset \?/.test(bl), "build log: the entry and the Worker fallback carry the same srcset");
+}
+
 if (errs.length) { console.error(`FAIL validate-turtle-cam (${errs.length}):\n- ${errs.join("\n- ")}`); process.exit(1); }
 console.log("Turtle Cam feed checks passed: signed only (401 unsigned, forged, replayed), 4 posts a minute per lane, strict schema with no free strings (all bad vectors 422), 10-minute delay in and out, live counts for finished days only and stored once, lanes apart by host, retention 60 frames and 14 days, 8 KB cap.");

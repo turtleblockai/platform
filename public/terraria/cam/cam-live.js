@@ -4,9 +4,25 @@
 (function () {
   "use strict";
   var sec = document.getElementById("turtle-cam");
-  if (!sec || !window.fetch) return;
+  if (!sec) return;
   var play = sec.querySelector(".camplay"), tag = sec.querySelector(".camtag"), next = sec.querySelector(".camnext");
   if (!play) return;
+  // Pause and play for the practice reel (12-28-2026): a real button, so Tab, Enter, and Space work and a screen reader hears
+  // "Pause the Turtle Cam" or "Play the Turtle Cam". With reduced motion the reel holds still and the button stays out.
+  var reel = play.querySelector(".camreel");
+  if (reel) {
+    var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    reel.id = reel.id || "turtle-cam-reel";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "campause"; btn.setAttribute("aria-controls", reel.id);
+    var setPaused = function (on) { reel.classList.toggle("campaused", on); btn.textContent = on ? "Play the Turtle Cam" : "Pause the Turtle Cam"; };
+    btn.addEventListener("click", function () { setPaused(!reel.classList.contains("campaused")); });
+    setPaused(false);
+    var place = function () { var still = !!(mq && mq.matches); if (still) { if (btn.parentNode) btn.remove(); } else if (!btn.parentNode) reel.parentNode.insertBefore(btn, reel.nextSibling); };
+    place();
+    if (mq) { if (mq.addEventListener) mq.addEventListener("change", place); else if (mq.addListener) mq.addListener(place); }
+  }
+  if (!window.fetch) return;
   var FRESH_MIN = 20, N = 20, T = 5, SVGNS = "http://www.w3.org/2000/svg";
   var tag0 = tag ? tag.textContent : "", fig = null, timer = null;
   var KIND = { ring: "a ring", mirror: "a mirror shape", spiral: "a spiral", stretch: "a stretch", echo: "an echo", spots: "its spots" };
