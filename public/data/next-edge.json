@@ -1,116 +1,118 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-28",
   "status": "open_question",
-  "title": "How should the Turtle build with players inside?",
-  "question": "The Turtle now builds the Globe Theatre live, one fill at a time, while players stand in the space. How should it share that space: where people stand, what it announces, when it pauses, and how a learner steers it mid-build?",
-  "why_now": "On its first night on the server, the Turtle raised the Globe while a wolf, a skeleton, a creeper, and a zombie wandered into the yard. A build that happens around people turns construction into a shared event. The next edge moves from generating an inhabitable build to building it alongside its inhabitants.",
-  "follows_commit": "626bd18ddd8716f89de33e9dd6d10bfaaadc0303",
-  "follows_commit_role": "turtle_dedicated_server_post",
+  "title": "Can the world write the next edge?",
+  "question": "When kids clean, undo, try again, take back the Turtle's blocks, and leave it alone long enough to get bored, what can that play tell the Turtle about what to build and ask next, counting only what happened and keeping every name, word, and book at home on the server?",
+  "why_now": "ROAM gave the Turtle its own studio, its own work, and one firm rule: a kid's block always wins. CLEAN brings back Logo's try, clear, and try again. Turtle Terraria already has the habitats, the event traces, and the idea of a Turtle that gets bored and knocks, but it has been waiting for a world to watch. The server now makes exactly the kind of difference Terraria was built to study, and ROAM's knock is already a small, real TurtleAsk. The next edge moves from building alongside players to letting their play help choose what comes next.",
+  "follows_commit": "8f43230f20bf15dc790fe52d71ffcc47c9a34652",
+  "follows_commit_role": "build_log_roam_entry_refresh",
   "follows_build_log_entry_id": "2026-12-27-type-logo-watch-it-build",
   "inputs": [
-    "worldspec/tests/refusal-scope-envelope-cases.json",
-    "scripts/validate-refusal-scope-envelope.mjs",
-    "worldspec/INTERACTION_CAPTURE.md",
-    "worldspec/schema/initiative-authority-envelope.schema.json",
-    "research/daily-build/2026-10-22-sunshine-pce.md",
-    "research/daily-build/2026-10-31.md",
-    "research/d1-reconciliation/2026-10-31.json"
+    "research/TURTLE_TERRARIA.md",
+    "research/TERRARIA_ENGINE.md",
+    "research/TURTLE_ASK.md",
+    "research/NEXT_EDGE.md",
+    "migrations/0009_human_tamagotchi_terrarium_and_turtle_ask.sql",
+    "research/daily-build/2026-11-17.md",
+    "turtleblockai-world docs/ROAM.md (branch turtle/roam-0.8.2, 9e84fa2)",
+    "turtleblockai-world CLEAN spec (12-27-2026, spec only)"
   ],
   "source_classes_consulted": [
     "live_repository_and_build_log",
-    "live_d1_read_and_write_permission_boundary",
     "authorized_primary_project_sources",
-    "external_primary_source_hunt",
+    "world_pack_source_and_preview_walks",
+    "server_play_signals_counts_only_designed_not_collected",
     "wait_a_minute_cross_connection"
   ],
   "possible_possibles": [
-    "Mark the footprint before the first fill and tell players where to stand.",
-    "Pause when a player steps into the next wall, then resume once the space clears.",
-    "Narrate each phase in chat (footprint, walls, galleries, roof) so watchers learn the turtle math as it rises."
+    "Count how often CLEAN or UNDO comes right before a new try, and let a rising number point the next build toward better tools for iterating.",
+    "Treat ROAM's long rests, when it has noticed no new Logo line, as the Turtle's first honest boredom signal, and count a knock nobody hears as a perfectly good answer.",
+    "Count which kinds of taught words kids rewrite most, never the words themselves, and let that suggest the next Discovery Quest."
   ],
-  "x_factor": "whoooo knooooowwwssssssssssss: maybe the zombies already bought front-row seats.",
+  "x_factor": "whoooo knooooowwwssssssssssss: maybe the pandas and the condors start watching the Turtle Cam back.",
   "constraints": [
-    "Do not infer a broader task, purpose, identity, or enduring preference from a local refusal.",
-    "No private raw dialogue duplication merely to resolve deixis.",
-    "World/context evidence may narrow a target but does not acquire final authority over human meaning.",
-    "Synthetic examples remain synthetic and cannot be treated as human evidence.",
+    "Counts only leave the server: no gamertags, names, avatars, positions, chat, Logo text, word names, or book text.",
+    "Book text stays on the server, and Grief Guard records keep their 7-day window; no signal is read from either beyond a count.",
+    "Small numbers are shown as buckets (none, a few, lots), so no count can point to one kid.",
+    "No student accounts, and no per-player history is kept for research.",
+    "A play signal may nominate a possible possible; a person selects the question.",
+    "Turtle's own counts (its rests, knocks, sketches) stay labeled as machine events, separate from counts of kid play.",
     "Human scholarly judgment and learner correction remain authoritative."
   ],
   "ontology_mappings": [
     {
-      "concept_key": "freedom_and_individuality",
-      "rationale": "The learner must remain able to correct what Turtle thinks was refused."
+      "concept_key": "co_active_emergence",
+      "rationale": "The horizon partly emerges from what kids and the Turtle do together in the world, rather than from the backlog alone."
     },
     {
-      "concept_key": "problem_posing_education",
-      "rationale": "Ambiguity remains an inspectable problem rather than being prematurely closed."
+      "concept_key": "freedom_and_individuality",
+      "rationale": "A kid's block always wins, and a kid's choice to clean, retry, or ignore the Turtle stays theirs."
     },
     {
       "concept_key": "predetermined_outcomes",
-      "rationale": "The system must not let an uncertain referent determine future suppression."
+      "rationale": "Play signals open the next question rather than fixing it in advance."
     },
     {
-      "concept_key": "shared_democracy",
-      "rationale": "Human meaning and machine interpretation remain distinguishable and negotiable."
-    },
-    {
-      "concept_key": "co_active_emergence",
-      "rationale": "Later human correction can reshape the machine's interpretation without erasing the earlier trace."
+      "concept_key": "possible_possibles",
+      "rationale": "Counts from play add new candidates to the cloud without choosing among them."
     },
     {
       "concept_key": "provenance_aware_retrieval",
-      "rationale": "Candidate targets need source/world pointers and uncertainty rather than copied dialogue."
+      "rationale": "Each signal carries where it came from and what it is a count of, never the play itself."
     }
   ],
   "ctc_mappings": [
     {
-      "domain": "Personal Inquiry",
-      "rationale": "The learner retains ownership over what their refusal means."
-    },
-    {
-      "domain": "Compelling Problem or Question",
-      "rationale": "An unresolved referent becomes a legitimate inquiry state instead of a guessed answer."
-    },
-    {
-      "domain": "Technology as Tool to Think With",
-      "rationale": "Candidate target representations can make ambiguity inspectable."
+      "domain": "Formative Demonstration of Learning",
+      "rationale": "Clean, retry, and revise loops are visible traces of iteration, read only as counts."
     },
     {
       "domain": "Reflection as Learning",
-      "rationale": "Learner correction or later reinterpretation can revise the target."
+      "rationale": "A rewritten word or a retry after CLEAN is a reflection made in code."
     },
     {
-      "domain": "Social and Cultural Critique",
-      "rationale": "Who gets to decide what a refusal means is an authority question."
+      "domain": "Technology as Tool to Think With",
+      "rationale": "The Turtle's studio and knock make the machine's own inquiry inspectable."
+    },
+    {
+      "domain": "Compelling Problem or Question",
+      "rationale": "The project's next question is shaped in part by what the world shows."
     },
     {
       "domain": "Sharing and Collaborating",
-      "rationale": "Clarification and correction remain collaborative rather than machine-final."
+      "rationale": "Kids and the Turtle share one studio, and the Turtle Cam shares the Turtle's side of it publicly."
     }
   ],
   "uncaptured_residue": [
     {
-      "observation": "World-state evidence may narrow a deictic reference but cannot prove the learner's intended referent.",
+      "observation": "A rest with no new Logo line may mean an empty server, a busy class elsewhere, or a Turtle with nothing new to notice; a count cannot tell these apart.",
       "status": "open"
     },
     {
-      "observation": "The smallest defensible target may still be too broad or too narrow from the learner's perspective.",
+      "observation": "Whether the Minecraft world is its own Terrarium or a setting inside Human + Turtle is a scholarly call not yet made.",
       "status": "open"
     },
     {
-      "observation": "No new CTC domain is proposed.",
+      "observation": "No server play signals have been collected yet; this edge is a design question, not a finding.",
       "status": "held"
     }
   ],
+  "retired_prior": {
+    "title": "How should the Turtle build with players inside?",
+    "updated_at": "2026-12-16",
+    "retired_at": "2026-12-28",
+    "disposition": "historical_research_signal",
+    "note": "ROAM answers much of it in practice on the preview copy: the Turtle builds only in its own studio, steps around anyone, gives back any block a kid changes, and knocks once instead of narrating. It is kept as a research signal, not as unfinished work."
+  },
   "provenance": {
     "actor": "machine_synthesis_under_human_research_direction",
-    "evidence_class": "repository_records_live_d1_read_project_primary_sources_and_public_primary_sources",
+    "evidence_class": "repository_records_world_pack_source_preview_walks_and_project_primary_sources",
     "privacy_class": "public",
-    "selection_method": "closing_reconciliation_plus_wait_a_minute_plus_authorized_source_hunt",
+    "selection_method": "human_direction_12_27_plus_wait_a_minute_cross_connection",
     "consent_safe_try_it_used": false,
-    "d1_write_status": "permission_denied_7500_staged_in_git"
+    "server_play_signals_used": "none_design_only"
   },
-  "selected_by": "daily_build_synthesis_subject_to_human_override",
+  "selected_by": "human_direction_with_machine_synthesis_subject_to_human_override",
   "scope": "system_research_horizon"
 }

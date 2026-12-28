@@ -585,10 +585,10 @@ export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
 ];
 
 export const NEXT_EDGE_FALLBACK = {
-  date: "Dec 16, 2026",
-  title: "How should the Turtle build with players inside?",
-  question: "The Turtle now builds the Globe Theatre live, one fill at a time, while players stand in the space. How should it share that space: where people stand, what it announces, when it pauses, and how a learner steers it mid-build?",
-  xFactor: "whoooo knooooowwwssssssssssss: maybe the zombies already bought front-row seats."
+  date: "Dec 28, 2026",
+  title: "Can the world write the next edge?",
+  question: "When kids clean, undo, try again, take back the Turtle's blocks, and leave it alone long enough to get bored, what can that play tell the Turtle about what to build and ask next, counting only what happened and keeping every name, word, and book at home on the server?",
+  xFactor: "whoooo knooooowwwssssssssssss: maybe the pandas and the condors start watching the Turtle Cam back."
 };
 
 function usDate(value: string) {

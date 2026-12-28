@@ -91,8 +91,8 @@ This keeps the open question separate from the historical Build Log. Daily build
 
 ## Current theoretical question
 
-**How should the Turtle build with players inside?**
+**Can the world write the next edge?**
 
-The Turtle now builds the Globe Theatre live, one fill at a time, while players stand in the space. How should it share that space: where people stand, what it announces, when it pauses, and how a learner steers it mid-build?
+When kids clean, undo, try again, take back the Turtle's blocks, and leave it alone long enough to get bored, what can that play tell the Turtle about what to build and ask next, counting only what happened and keeping every name, word, and book at home on the server?
 
-This horizon follows the Dec 16, 2026 Build Log entry in which the Turtle moved into its own Minecraft Education server and built the Globe Theatre live while night mobs wandered into the yard. The completed work generates an inhabitable build; the open question is how the Turtle builds alongside the people who will inhabit it. The prior question, "Can “not that” remain uncertain?", is retired as a historical research signal. No deployed shared-space building behavior is claimed. The public machine-readable source of truth is `public/data/next-edge.json`.
+This horizon follows the 12-27-2026 Build Log entries in which ROAM gave the Turtle its own studio and the rule that a kid's block always wins, CLEAN brought back Logo's try, clear, and try again, and the Turtle Cam showed first footage from the practice copy. Turtle Terraria was built to study exactly this kind of play, and the server now makes it. The prior question, "How should the Turtle build with players inside?" (12-16-2026), is retired as a historical research signal: ROAM answers much of it in practice on the preview copy: the Turtle builds only in its own studio, steps around anyone, gives back any block a kid changes, and knocks once instead of narrating. It is kept as a research signal, not as unfinished work. No server play signals have been collected; this edge is a design question, not a finding. Counts only would ever leave the server, and only after a human yes on that new data class. The public machine-readable source of truth is `public/data/next-edge.json`.
