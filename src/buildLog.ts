@@ -24,6 +24,14 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-27-turtle-cam-first-footage",
+    date: "Dec 27, 2026",
+    title: "Turtle Cam: first footage from the practice copy",
+    body: "At 4:27 PM on 12-27-2026, Bryan asked for a Turtle Cam, a way to watch the Turtle at work the way nature cams watch baby pandas and condors. That evening the practice copy of the world sent back its first footage: ten frames, one a minute, of the Turtle resting, wandering and looking, joining its spots, and building a mirror in its studio.\n\nThe cam is a drawing made from the Turtle's own state. It shows the Turtle and its own blocks, and only those. When the Turtle builds from a shape a kid drew in Logo, the cam blurs that sketch into soft tiles, so the kid's drawing stays the kid's. Whenever a kid is near the studio, the cam rests and says only that the Turtle has company.\n\nThe crew checked every block in every frame against the world itself, and 9 of 10 frames matched exactly. The tenth caught the Turtle clearing room for a new sketch between two checks, a timing slip in the checking kit, and the kit is fixed for the next run. Every block and count in this footage is synthetic, from a practice world with only the Turtle on it. Bryan approved giving the cam the top of Turtle Terraria, and the first footage plays there now. The live cam comes once ROAM reaches the shared world.",
+    done: true,
+    images: [{ src: "/terraria/cam/cam-f09.webp", alt: "Turtle Cam frame 9 of 10 from the practice copy: the Turtle wandering and looking beside its orange blocks, with its later sketches shown as soft square tiles." }]
+  },
+  {
     id: "2026-12-27-roam-a-kids-block-always-wins",
     date: "Dec 27, 2026",
     title: "ROAM: the Turtle wanders its own studio, and a kid's block always wins",

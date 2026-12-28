@@ -175,6 +175,8 @@ def main():
             body = add_research_links(body)
         if key == "build":
             body = wrap_build(body); scripts = '<script src="/build/build-log.js?v=sleek-1" defer></script>\n'
+        if key == "terraria":  # Turtle Cam (12-27-2026): its own small sheet, page stays free of inline CSS
+            extra = '<link rel="stylesheet" href="/terraria/cam/cam.css?v=cam-1">\n'
         if key in ("home", "try"):
             extra = '<link rel="stylesheet" href="/assets/turtle-room.css?v=sleek-1">\n'
             scripts = '<script src="/assets/turtle-room.js?v=sleek-1" defer></script>\n'
