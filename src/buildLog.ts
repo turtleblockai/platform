@@ -24,6 +24,41 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-27-roam-a-kids-block-always-wins",
+    date: "Dec 27, 2026",
+    title: "ROAM: the Turtle wanders its own studio, and a kid's block always wins",
+    body: "“Internal roaming turtle” started as an idea in Bryan's Idea Jar. Just after midnight on 12-27-2026, it became Turtle 0.8.2-roam, running on a practice copy of the world.\n\nROAM gives the Turtle a studio of its own in a corner of the hall, beside The Looby. There it wanders and lays orange wool as it goes. It keeps a gentle pace by rule, at most 30 blocks a minute, and it stays inside its studio walls. When it meets glass a player set down, or a roof someone built, it leaves them standing and works around them. When its ground isn't loaded yet, it waits. After a reload it picks up right where it was, with one Turtle and the same count of its own blocks. On the second walk of the practice copy, all 32 checks passed.\n\nThen Lucius, the crew's reviewer, found a gap. The Turtle checks its own blocks 100 at a time, so for up to about two minutes it could still claim an orange wool block a kid had just broken or placed in one of its cells. The rule here is simple: a kid's block always wins over the Turtle's. So now a kid's break or place hands that cell back to the kid the moment it happens. The fix and its new tests are written and passing. Next, the fix walks the practice copy, Lucius takes a second look, and a real player walks it with Bryan. Until then, the world players use stays on 0.8.0. Product remains v0.1.0.",
+    done: true
+  },
+  {
+    id: "2026-12-27-clean-wipe-the-slate",
+    date: "Dec 27, 2026",
+    title: "CLEAN: one word to wipe your Turtle's slate and try again",
+    body: "On 12-27-2026 Bryan came back from a talk with computer science people with an idea. The coding tool inside Minecraft Education has no clean button, so builds pile up, and kids lose the loop that makes Logo work: try it, clear the screen, and try again. CLEAN brings that loop back.\n\nThe spec is written, and the code comes next. Say CLEAN in the Talk box, and your Turtle takes back everything it drew for you since you arrived, then heads home. Grass and flowers under the trail come back too. A line like CLEAN REPEAT 6 [FD 5 RT 60] cleans first, then draws fresh. CLEAN reaches only your own Turtle's trail, so a friend's trail, ROAM's studio, and anything built by hand stay put. If you broke or placed a block in your Turtle's path, that block is yours now, and CLEAN leaves it. Then the Turtle tells you what it did: “Clean. I took back 84 blocks and I'm home. Try again!”\n\nThe Talk box already knows CS, Logo's word for clear screen, and CLEAN makes that word safer and easier to find. As written, CLEAN works the way CLEARSCREEN always has: your line is still there, so running it again brings the drawing back. The spec names the three likeliest ways it could break, with a test for each, and Lucius is reading it now. Two choices wait on Bryan: whether CLEAN gets an undo, and whether a trail lasts past a rejoin.",
+    done: true
+  },
+  {
+    id: "2026-12-27-classroom-list-in-motion",
+    date: "Dec 27, 2026",
+    title: "The classroom list goes into motion, and Bryan makes two teaching calls",
+    body: "On 12-26-2026 Bryan asked the crew to mobilize the whole classroom list: 71 pieces of getting TurtleBlockAI ready for a classroom. On 12-27-2026 the work kept rolling. Working from Bryan's own teaching notebooks, the crew wrote the first question a learner hears after every build, “What happened when you tried it?”, in words a young reader can follow. The crew also outlined the bridge build, wrote a script for an adult dry run before any class tries it, and read every draft line by line. A plan for safe resets is drafted too, so a reset never rolls back over someone else's work.\n\nThen two calls went to Bryan, one word each.\n\nFirst, when has a learner built enough prisms? Here is a real puzzle from the Turtle's math: at one size, 358 different Logo outlines land on only 17 different block shapes. Bryan picked A. Enough means the learner explains, in their own words, why two different outlines land on the same blocks, then makes up a new pair that does it too.\n\nSecond, which build family comes next? Bryan picked A, a maze edited after someone walks it. You watch a friend find their way through your maze, then you change it. It asks a fresh question: what changes when someone else uses my design? The other two options, three criteria to revise toward and a terraced village around a shared path, wait for later.\n\nEverything here is a draft or an offline test, and it carries no student work or student data. As of midday, 26 of the 71 pieces were done, 25 were in review, 7 were open, and 13 were waiting on a decision or a first step.",
+    done: true
+  },
+  {
+    id: "2026-12-27-looby-and-hall-light-up",
+    date: "Dec 27, 2026",
+    title: "The Looby and the hall light up on the practice copy: 364 lights, every one in place",
+    body: "Since Christmas, The Looby and the hall have been getting ready for company, on a practice copy of the world first.\n\nVersion 0.8.1 brings three things. A Turtle made of 14 blocks stands in The Looby and greets each player privately, once a day. A six-page welcome book waits on a lectern. And /layers lets a learner choose how many layers a taught word builds, from 1 to 25. On the practice copy, 0.8.1 started with no script errors, all seven slash commands answered, and The Looby built with all 36 signs in place. The walk for the greeter, the book, and /layers comes next.\n\nThen came the lights. Bryan's hall is 95 blocks by 71, too big to light from the floor edges alone. So the crew wrote one Logo word, EDGELIGHTS, that a kid can read and change, and laid the plan with 23 ordinary REPEAT runs: 111 lights along the floor edges and in The Looby, plus 253 lamps hung over the hall floor, for 364 in all. On 12-27-2026 the Turtle walked all 23 rows, and a block check found a sea lantern in every one of the 364 planned spots. The same check caught 5 hanging lamps sitting right above floor-edge lights, where the plan keeps the space clear. The fix moves the hanging rows one block west, and a second walk will check it. Whether the hall keeps the hanging rows is Bryan's design call. The world players use is unchanged. Product remains v0.1.0.",
+    done: true
+  },
+  {
+    id: "2026-12-26-fourth-discovery-quest-card",
+    date: "Dec 26, 2026",
+    title: "A fourth Discovery Quest card is on the drafting table",
+    body: "On 12-20-2026 Lucius offered a fourth Discovery Quest card, built from what the Turtle has done lately. On 12-26-2026 the drafting job went to Morty, the crew's drafter, and it now waits its turn in Morty's queue.\n\nThe card follows the same three parts as the others. What we found shares one fact from this Build Log, with its date. Your turn is an open test a kid runs with Logo or their own feet, with at least one number to change. Add to the list asks what you bring back. The whole card stays under 120 words. The facts it can draw on include the Book of Words, the Triangle's 1,224 blocks, the slash commands, and The Looby.\n\nMorty drafts the card with two runners-up. Lucius checks that the reward is the finding itself, never a chest or a shout-out, and every fact gets checked against this page before the card goes up.",
+    done: false
+  },
+  {
     id: "2026-12-25-the-hall-gets-its-banner",
     date: "Dec 25, 2026",
     title: "The TURTLEBLOCKAI hall gets its banner, its lights, and the world spawn",
