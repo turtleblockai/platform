@@ -1,0 +1,552 @@
+{
+ "note": "Shared test vectors for the Turtle Cam feed (world tools/cam-send.py and platform src/turtleCam.ts). The secret here is a public test value, never the real one.",
+ "secret": "test-vector-only-NOT-the-turtlecam-secret-0000",
+ "ts": 1798444800,
+ "body": "{\"frame\":{\"b\":0,\"c\":[[1,1],[2,1]],\"k\":\"ring\",\"m\":29444000,\"own\":30,\"ph\":\"build\",\"t\":[[2,0]],\"tu\":[12,2,2],\"v\":1},\"kind\":\"frame\",\"lane\":\"preview\",\"v\":1}",
+ "sig": "f2d56f41adb91c7fc10b43c39e2cfa7064c82a851512d3e1566e49215f4e21c0",
+ "good": [
+  {
+   "v": 1,
+   "kind": "frame",
+   "lane": "preview",
+   "frame": {
+    "v": 1,
+    "m": 29444000,
+    "ph": "build",
+    "k": "ring",
+    "c": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "t": [
+     [
+      2,
+      0
+     ]
+    ],
+    "tu": [
+     12,
+     2,
+     2
+    ],
+    "own": 30,
+    "b": 0
+   }
+  },
+  {
+   "v": 1,
+   "kind": "frame",
+   "lane": "live",
+   "frame": {
+    "v": 1,
+    "m": 29444001,
+    "ph": "company"
+   }
+  },
+  {
+   "v": 1,
+   "kind": "counts",
+   "lane": "preview",
+   "day": "2026-12-28",
+   "partial": 1,
+   "ev": "preview_synthetic",
+   "b": {
+    "roam_rest": "5+",
+    "turtle_bored": "a few"
+   }
+  },
+  {
+   "v": 1,
+   "kind": "counts",
+   "lane": "live",
+   "day": "2026-12-27",
+   "partial": 0,
+   "ev": "server_play",
+   "b": {}
+  }
+ ],
+ "bad": [
+  {
+   "why": "extra key with a name",
+   "p": {
+    "v": 1,
+    "kind": "frame",
+    "lane": "preview",
+    "frame": {
+     "v": 1,
+     "m": 29444000,
+     "ph": "build",
+     "k": "ring",
+     "c": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "t": [
+      [
+       2,
+       0
+      ]
+     ],
+     "tu": [
+      12,
+      2,
+      2
+     ],
+     "own": 30,
+     "b": 0
+    },
+    "who": "Fake Kid"
+   }
+  },
+  {
+   "why": "name inside the frame",
+   "p": {
+    "v": 1,
+    "kind": "frame",
+    "lane": "preview",
+    "frame": {
+     "v": 1,
+     "m": 29444000,
+     "ph": "build",
+     "k": "ring",
+     "c": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "t": [
+      [
+       2,
+       0
+      ]
+     ],
+     "tu": [
+      12,
+      2,
+      2
+     ],
+     "own": 30,
+     "b": 0,
+     "name": "Fake Kid"
+    }
+   }
+  },
+  {
+   "why": "free string as kind",
+   "p": {
+    "v": 1,
+    "kind": "frame",
+    "lane": "preview",
+    "frame": {
+     "v": 1,
+     "m": 29444000,
+     "ph": "build",
+     "k": "Fake Kid",
+     "c": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "t": [
+      [
+       2,
+       0
+      ]
+     ],
+     "tu": [
+      12,
+      2,
+      2
+     ],
+     "own": 30,
+     "b": 0
+    }
+   }
+  },
+  {
+   "why": "world coordinates",
+   "p": {
+    "v": 1,
+    "kind": "frame",
+    "lane": "preview",
+    "frame": {
+     "v": 1,
+     "m": 29444000,
+     "ph": "build",
+     "k": "ring",
+     "c": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "t": [
+      [
+       2,
+       0
+      ]
+     ],
+     "tu": [
+      12,
+      2,
+      2
+     ],
+     "own": 30,
+     "b": 0,
+     "x0": 1024
+    }
+   }
+  },
+  {
+   "why": "cell outside the studio",
+   "p": {
+    "v": 1,
+    "kind": "frame",
+    "lane": "preview",
+    "frame": {
+     "v": 1,
+     "m": 29444000,
+     "ph": "build",
+     "k": "ring",
+     "c": [
+      [
+       20,
+       1
+      ]
+     ],
+     "t": [
+      [
+       2,
+       0
+      ]
+     ],
+     "tu": [
+      12,
+      2,
+      2
+     ],
+     "own": 30,
+     "b": 0
+    }
+   }
+  },
+  {
+   "why": "fine cell inside a coarse tile",
+   "p": {
+    "v": 1,
+    "kind": "frame",
+    "lane": "preview",
+    "frame": {
+     "v": 1,
+     "m": 29444000,
+     "ph": "build",
+     "k": "ring",
+     "c": [
+      [
+       11,
+       1
+      ]
+     ],
+     "t": [
+      [
+       2,
+       0
+      ]
+     ],
+     "tu": [
+      12,
+      2,
+      2
+     ],
+     "own": 30,
+     "b": 0
+    }
+   }
+  },
+  {
+   "why": "company frame carrying cells",
+   "p": {
+    "v": 1,
+    "kind": "frame",
+    "lane": "preview",
+    "frame": {
+     "v": 1,
+     "m": 3,
+     "ph": "company",
+     "c": [
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "why": "chat text",
+   "p": {
+    "v": 1,
+    "kind": "frame",
+    "lane": "preview",
+    "frame": {
+     "v": 1,
+     "m": 29444000,
+     "ph": "build",
+     "k": "ring",
+     "c": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "t": [
+      [
+       2,
+       0
+      ]
+     ],
+     "tu": [
+      12,
+      2,
+      2
+     ],
+     "own": 30,
+     "b": 0
+    },
+    "chat": "hi"
+   }
+  },
+  {
+   "why": "gamertag in counts",
+   "p": {
+    "v": 1,
+    "kind": "counts",
+    "lane": "preview",
+    "day": "2026-12-28",
+    "partial": 1,
+    "ev": "preview_synthetic",
+    "b": {
+     "roam_rest": "5+"
+    },
+    "gamertag": "FakeKid"
+   }
+  },
+  {
+   "why": "raw small count",
+   "p": {
+    "v": 1,
+    "kind": "counts",
+    "lane": "preview",
+    "day": "2026-12-28",
+    "partial": 1,
+    "ev": "preview_synthetic",
+    "b": {
+     "roam_rest": 1
+    }
+   }
+  },
+  {
+   "why": "bucket not a multiple of 5",
+   "p": {
+    "v": 1,
+    "kind": "counts",
+    "lane": "preview",
+    "day": "2026-12-28",
+    "partial": 1,
+    "ev": "preview_synthetic",
+    "b": {
+     "roam_rest": "7+"
+    }
+   }
+  },
+  {
+   "why": "code not on the allowlist (a word name)",
+   "p": {
+    "v": 1,
+    "kind": "counts",
+    "lane": "preview",
+    "day": "2026-12-28",
+    "partial": 1,
+    "ev": "preview_synthetic",
+    "b": {
+     "word_SQUARE": "a few"
+    }
+   }
+  },
+  {
+   "why": "book text",
+   "p": {
+    "v": 1,
+    "kind": "counts",
+    "lane": "preview",
+    "day": "2026-12-28",
+    "partial": 1,
+    "ev": "preview_synthetic",
+    "b": {},
+    "book": "Once upon"
+   }
+  },
+  {
+   "why": "live counts labeled synthetic",
+   "p": {
+    "v": 1,
+    "kind": "counts",
+    "lane": "live",
+    "day": "2026-12-27",
+    "partial": 0,
+    "ev": "preview_synthetic",
+    "b": {}
+   }
+  },
+  {
+   "why": "unknown kind",
+   "p": {
+    "v": 1,
+    "kind": "chat",
+    "lane": "preview"
+   }
+  },
+  {
+   "why": "unknown lane",
+   "p": {
+    "v": 1,
+    "kind": "frame",
+    "lane": "school",
+    "frame": {
+     "v": 1,
+     "m": 29444000,
+     "ph": "build",
+     "k": "ring",
+     "c": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "t": [
+      [
+       2,
+       0
+      ]
+     ],
+     "tu": [
+      12,
+      2,
+      2
+     ],
+     "own": 30,
+     "b": 0
+    }
+   }
+  },
+  {
+   "why": "version",
+   "p": {
+    "v": 2,
+    "kind": "frame",
+    "lane": "preview",
+    "frame": {
+     "v": 1,
+     "m": 29444000,
+     "ph": "build",
+     "k": "ring",
+     "c": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "t": [
+      [
+       2,
+       0
+      ]
+     ],
+     "tu": [
+      12,
+      2,
+      2
+     ],
+     "own": 30,
+     "b": 0
+    }
+   }
+  },
+  {
+   "why": "player id",
+   "p": {
+    "v": 1,
+    "kind": "frame",
+    "lane": "preview",
+    "frame": {
+     "v": 1,
+     "m": 29444000,
+     "ph": "build",
+     "k": "ring",
+     "c": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "t": [
+      [
+       2,
+       0
+      ]
+     ],
+     "tu": [
+      12,
+      2,
+      2
+     ],
+     "own": 30,
+     "b": 0
+    },
+    "id": "-4294967295"
+   }
+  }
+ ]
+}

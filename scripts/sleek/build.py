@@ -236,7 +236,9 @@ def main():
         if key == "build":
             body = wrap_build(body); scripts = '<script src="/build/build-log.js?v=sleek-1" defer></script>\n'
         if key == "terraria":  # Turtle Cam (12-27-2026): its own small sheet, page stays free of inline CSS
-            extra = '<link rel="stylesheet" href="/terraria/cam/cam.css?v=cam-1">\n'
+            extra = '<link rel="stylesheet" href="/terraria/cam/cam.css?v=cam-2">\n'
+            # live reader (12-28-2026): draws the newest delayed frame; with none it leaves the practice footage
+            scripts = '<script src="/terraria/cam/cam-live.js?v=cam-live-1" defer></script>\n'
         if key == "home":
             body = logo_home(body)
             extra = '<link rel="stylesheet" href="/assets/turtle-home.css?v=logo-home-1">\n'

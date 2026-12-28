@@ -21,3 +21,13 @@
   .camreel img:nth-child(10){animation-delay:22.5s}
 }
 @keyframes camcycle{0%{opacity:1}10%{opacity:0}100%{opacity:0}}
+/* Live reader (12-28-2026, cam-live.js): the newest delayed frame, drawn from the feed. Hidden until a recent frame comes. */
+.camlive{margin:0 auto 1rem;max-width:20rem}
+.camlivebox{aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#0d1117;border:1px solid var(--line2)}
+.camsvg{display:block;width:100%;height:100%}
+.camfloor{fill:#1f2630}
+.camcell{fill:#f28c28}
+.camtile{fill:#f28c28;fill-opacity:.45}
+.camturtle{fill:#3fb950;stroke:#0d1117;stroke-width:.12}
+.camhead{stroke:#3fb950;stroke-width:.28;stroke-linecap:round}
+.camlive figcaption{margin-top:.5rem;color:var(--soft);font-size:.88rem;line-height:1.45}

@@ -11,6 +11,7 @@ export interface Env {
   OPENAI_MODEL?: string;
   AI?: { run: (model: string, input: unknown) => Promise<any> };
   WORKERS_AI_MODEL?: string;
+  TURTLECAM_SECRET?: string; // Worker secret (Turtle Cam sender); never in a repo or wrangler vars
 }
 
 const worldSpecSummary = {
