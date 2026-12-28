@@ -161,6 +161,38 @@ def add_research_links(body):
         body = body[:i] + pill + body[i:]
     return body
 
+# Talk with Turtle (rebuild, 12-27-2026): the Talk box sits in the /try/ page itself, right under the title,
+# so the intro and the Terrarium box below it are reachable. public/assets/turtle-talk.js wires it to
+# /api/turtle/converse with the same request as before. The consent wording matches /privacy/ word for word.
+UNDER13 = "The Playground is for people 13 and up, or younger learners working with a teacher or parent, who sets up and submits their work."
+CAM = "".join(f'<img src="/terraria/cam/cam-f{i:02d}.webp" alt="" width="344" height="446" loading="lazy" decoding="async">' for i in range(1, 11))
+TALK_PANEL = (
+    '<section id="talk" class="tk" aria-label="Talk with Turtle">'
+    '<div class="tk-convo" aria-live="polite"><div class="tk-turn turtle"><b>Turtle</b>What kind of place are you thinking about making in Minecraft? '
+    'We can talk through what it means and what should matter before we place blocks, then build a version you can enter, inspect, and change.</div></div>'
+    '<form class="tk-form" autocomplete="off"><label class="tk-label" for="tk-in">Describe a place to build in Minecraft</label>'
+    '<textarea id="tk-in" class="tk-in" rows="1" enterkeyhint="send" placeholder="Describe a place to build in Minecraft…"></textarea>'
+    '<button class="tk-send" type="submit" disabled>Send</button></form>'
+    '<label class="tk-consent"><input type="checkbox"><span>I understand that my submissions may be retained and used for TurtleBlock AI research, '
+    'evaluation, improvement, and future training/evaluation datasets under the <a href="/privacy/">Privacy Notice</a>. '
+    f'I will not submit personal or sensitive information. {UNDER13}</span></label>'
+    '<p class="tk-try">Try: <code>a library on a cliff where every floor holds a different season</code></p>'
+    '<p class="tk-meta"></p><details class="tk-spec" hidden><summary>Inspect the current WorldSpec</summary><pre></pre></details>'
+    f'<div class="tk-world"><a class="tk-cam" href="/terraria/"><span class="tk-reel">{CAM}</span><span>Turtle Cam →</span></a>'
+    '<p>Coming to the world: <strong>ROAM</strong>, where the Turtle wanders its own studio and builds as it goes, and <strong>CLEAN</strong>, '
+    'where it clears away its own trail. ROAM runs on a practice copy now, and the Turtle Cam shows its first footage.</p></div>'
+    '<p class="tk-draw"><a href="/">Draw with the Turtle</a> · <a href="/logo/">Take your Turtle into Minecraft</a></p>'
+    '</section>')
+
+def talk_page(body):
+    s = BeautifulSoup(body, "html.parser")
+    h1 = s.find("h1"); h1["class"] = ["tk-h1"]
+    h1.insert_after(BeautifulSoup(TALK_PANEL, "html.parser"))
+    inner = s.select_one("div.callout > div.callout#terraria-entry")
+    if inner:  # the Terrarium box was a callout inside a callout: keep one
+        inner.parent.unwrap()
+    return str(s).strip()
+
 def wrap_build(body):
     return f'<div id="buildlog">\n{body}\n</div>'
 
@@ -177,39 +209,47 @@ def main():
             body = wrap_build(body); scripts = '<script src="/build/build-log.js?v=sleek-1" defer></script>\n'
         if key == "terraria":  # Turtle Cam (12-27-2026): its own small sheet, page stays free of inline CSS
             extra = '<link rel="stylesheet" href="/terraria/cam/cam.css?v=cam-1">\n'
-        if key in ("home", "try"):
-            extra = '<link rel="stylesheet" href="/assets/turtle-room.css?v=sleek-1">\n'
-            scripts = '<script src="/assets/turtle-room.js?v=sleek-1" defer></script>\n'
+        if key == "home":
+            extra = '<link rel="stylesheet" href="/assets/turtle-room.css?v=tryit-2">\n'
+            scripts = '<script src="/assets/turtle-room.js?v=tryit-2" defer></script>\n'
+        if key == "try":
+            body = talk_page(body)
+            extra = '<link rel="stylesheet" href="/assets/turtle-talk.css?v=tryit-2">\n'
+            scripts = '<script src="/assets/turtle-talk.js?v=tryit-2" defer></script>\n'
         out = os.path.join(PUB, "index.html" if path == "/" else os.path.join(path.strip("/"), "index.html"))
         open(out, "w").write(page(path, d["head"], body, scripts, extra))
         written.append(out)
     # Research Library: its own catalog script and styles, page content from source
-    lib_src = os.path.join(PUB, "research", "library", "index.html")
-    src = orig("research/library/index.html")
-    soup = BeautifulSoup(src, "html.parser")
-    h = {"title": soup.title.string, "description": soup.find("meta", attrs={"name": "description"})["content"],
-         "canonical": (soup.find("link", rel="canonical") or {}).get("href") if soup.find("link", rel="canonical") else None,
-         "og": {m.get("property") or m.get("name"): m.get("content") for m in soup.select('meta[property^="og:"],meta[name^="twitter:"]')},
-         "jsonld": [x.string for x in soup.select('script[type="application/ld+json"]')]}
-    art = soup.select_one("article.content")
-    inline = [x.string for x in soup.find_all("script") if not x.get("src") and x.get("type") != "application/ld+json" and x.string and "catalog" in x.string]
-    css_all = " ".join(x.string or "" for x in soup.find_all("style"))
-    i = css_all.find(".provenance{"); j = css_all.find(".panelhead{")
-    lib_css = css_all[i:j].strip()
-    lib_css = lib_css.replace(".pills{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.15rem}", "")
-    lib_css = re.sub(r"\.pill\{[^}]*\}\.pill:hover\{[^}]*\}", "", lib_css)
-    lib_css += "\n@media(max-width:820px){.stats{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.bookhead{grid-template-columns:1fr}.year{justify-self:start}.row{grid-template-columns:1fr;gap:.16rem}}\n"
-    open(os.path.join(PUB, "research", "library", "library.css"), "w").write("/* Research Library catalog (moved out of the page, 12-26-2026) */\n" + lib_css)
-    js = "\n".join(l for l in inline[0].strip().split("\n") if not re.search(r"navpanel|panelhead|menutoggle|function setMenu|function toggleMenu", l))
-    open(os.path.join(PUB, "research", "library", "library.js"), "w").write("// Research Library catalog (moved out of the page, 12-26-2026)\n" + js + "\n")
-    lib_body = clean(art.decode_contents(), "library")
-    open(lib_src, "w").write(page("/research/library/", h, lib_body,
-         '<script src="/research/library/library.js?v=sleek-1" defer></script>\n',
-         '<link rel="stylesheet" href="/research/library/library.css?v=sleek-1">\n'))
-    written.append(lib_src)
+    # Rerun-safe: once main carries the sleek library page (since #33), leave it as it is.
+    if 'class="sx-head"' not in orig("research/library/index.html"):
+        lib_src = os.path.join(PUB, "research", "library", "index.html")
+        src = orig("research/library/index.html")
+        soup = BeautifulSoup(src, "html.parser")
+        h = {"title": soup.title.string, "description": soup.find("meta", attrs={"name": "description"})["content"],
+             "canonical": (soup.find("link", rel="canonical") or {}).get("href") if soup.find("link", rel="canonical") else None,
+             "og": {m.get("property") or m.get("name"): m.get("content") for m in soup.select('meta[property^="og:"],meta[name^="twitter:"]')},
+             "jsonld": [x.string for x in soup.select('script[type="application/ld+json"]')]}
+        art = soup.select_one("article.content")
+        inline = [x.string for x in soup.find_all("script") if not x.get("src") and x.get("type") != "application/ld+json" and x.string and "catalog" in x.string]
+        css_all = " ".join(x.string or "" for x in soup.find_all("style"))
+        i = css_all.find(".provenance{"); j = css_all.find(".panelhead{")
+        lib_css = css_all[i:j].strip()
+        lib_css = lib_css.replace(".pills{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.15rem}", "")
+        lib_css = re.sub(r"\.pill\{[^}]*\}\.pill:hover\{[^}]*\}", "", lib_css)
+        lib_css += "\n@media(max-width:820px){.stats{grid-template-columns:1fr}.tools{grid-template-columns:1fr}.bookhead{grid-template-columns:1fr}.year{justify-self:start}.row{grid-template-columns:1fr;gap:.16rem}}\n"
+        open(os.path.join(PUB, "research", "library", "library.css"), "w").write("/* Research Library catalog (moved out of the page, 12-26-2026) */\n" + lib_css)
+        js = "\n".join(l for l in inline[0].strip().split("\n") if not re.search(r"navpanel|panelhead|menutoggle|function setMenu|function toggleMenu", l))
+        open(os.path.join(PUB, "research", "library", "library.js"), "w").write("// Research Library catalog (moved out of the page, 12-26-2026)\n" + js + "\n")
+        lib_body = clean(art.decode_contents(), "library")
+        open(lib_src, "w").write(page("/research/library/", h, lib_body,
+             '<script src="/research/library/library.js?v=sleek-1" defer></script>\n',
+             '<link rel="stylesheet" href="/research/library/library.css?v=sleek-1">\n'))
+        written.append(lib_src)
     # Tool pages: keep their own app and styles, add the shared header and menu
     for key in ["today", "toolkit", "logo", "builds"]:
         f = os.path.join(PUB, key, "index.html"); s = orig(f"{key}/index.html"); path = f"/{key}/"
+        if 'class="sx-head"' in s:  # rerun-safe: main already carries the shared header (since #33)
+            continue
         inject = f'<link rel="stylesheet" href="/assets/site.css?v={V}">\n<script src="/assets/site.js?v={V}" defer></script>\n'
         s = re.sub(r"(<style>)", inject + r"\1", s, count=1)
         s = re.sub(r'<header class="top">[\s\S]*?</header>', "", s, count=1)

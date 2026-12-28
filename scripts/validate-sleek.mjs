@@ -57,13 +57,28 @@ const privacy = await readFile(path.join(PUBLIC, "privacy", "index.html"), "utf8
 const disclaimer = await readFile(path.join(PUBLIC, "disclaimer", "index.html"), "utf8");
 check(privacy.includes(UNDER13), "privacy: under-13 line word for word");
 check(privacy.includes(CONTACT), "privacy: data contact line word for word");
-// Turtle Room consent and the /try/ notice carry the same under-13 line as /privacy/, and no notice version /privacy/ does not show (12-27-2026).
+// Try It rebuild (12-27-2026): Talk sits in the /try/ page, consent wording matches /privacy/ word for word,
+// the request contract is unchanged, and the Turtle Room on / carries one link into Minecraft.
 const room = await readFile(path.join(PUBLIC, "assets", "turtle-room.js"), "utf8");
+const talkJs = await readFile(path.join(PUBLIC, "assets", "turtle-talk.js"), "utf8");
 const tryPage = await readFile(path.join(PUBLIC, "try", "index.html"), "utf8");
-check(room.includes(UNDER13), "turtle-room.js: consent carries the /privacy/ under-13 line word for word");
-check(tryPage.includes(UNDER13), "/try/: notice carries the /privacy/ under-13 line word for word");
-check(!/Privacy Notice v\d/.test(room) && !/Privacy Notice v\d/.test(tryPage), "Turtle Room: consent names a notice version /privacy/ does not show");
-check(!/13 or up, or working with/.test(room), "turtle-room.js: old short age line still present");
+const home = await readFile(path.join(PUBLIC, "index.html"), "utf8");
+const consentHtml = (tryPage.match(/<label class="tk-consent">[\s\S]*?<\/label>/) || [""])[0];
+check(/<section [^>]*id="talk"/.test(tryPage) && /<section [^>]*class="tk"/.test(tryPage), "/try/: Talk panel in the page");
+check(tryPage.indexOf('id="talk"') < tryPage.indexOf('id="terraria-entry"'), "/try/: Talk box comes before the Terrarium box");
+check(consentHtml.includes(UNDER13), "/try/: consent carries the /privacy/ under-13 line word for word");
+check(consentHtml.includes('<a href="/privacy/">Privacy Notice</a>'), "/try/: consent links the Privacy Notice by its /privacy/ name");
+check(!/Privacy Notice v\d/.test(tryPage + room + talkJs), "Try It: consent names a notice version /privacy/ does not show");
+check(!/13 or up, or working with/.test(tryPage + room + talkJs), "Try It: old short age line still present");
+check(/<button class="tk-send"[^>]*\bdisabled\b[^>]*>/.test(tryPage), "/try/: Send starts closed until consent");
+check(/\/assets\/turtle-talk\.js\?v=/.test(tryPage) && !/turtle-room\.js/.test(tryPage), "/try/: loads the Talk script, not the full-screen room");
+for (const k of ["utterance", "anonymous_session_id", "consent_version: \"0.1\"", "worldspec_version: \"0.1\""])
+  check(talkJs.includes(k) && talkJs.includes('"/api/turtle/converse"'), `turtle-talk.js: request contract keeps ${k}`);
+check(/consent\.checked/.test(talkJs), "turtle-talk.js: sends only after consent");
+check(/<a class="tk-cam" href="\/terraria\/"/.test(tryPage), "/try/: Turtle Cam glimpse links /terraria/");
+check(/class="tr-mc" href="\/logo\/"/.test(room) && /Take your Turtle into Minecraft/.test(room), "turtle-room.js: one link takes the Turtle into Minecraft");
+check(!/tr-consent|\/api\/turtle\/converse/.test(room), "turtle-room.js: Talk lives on /try/ only");
+check(/\/assets\/turtle-room\.js\?v=/.test(home), "/: Turtle Room still mounts on the home page");
 check(disclaimer.includes(CONTACT), "disclaimer: data contact line word for word");
 
 // Research links restored from the old template (12-26-2026): present, same text, open in a new tab.

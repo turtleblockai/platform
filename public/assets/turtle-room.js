@@ -1,6 +1,7 @@
-/* TurtleBlock AI: the Turtle Room. One full-viewport, no-scroll view on / and /try/.
-   DRAW: live Logo. TALK: build a Minecraft world with Turtle (/api/turtle/converse).
-   The five companion moves (NOTICE, KNOCK, ENTER, RETREAT, ROAM) are always on screen. */
+/* TurtleBlock AI: the Turtle Room. One full-viewport, no-scroll Draw view on /.
+   DRAW: live Logo. Talk lives in the page at /try/ (public/assets/turtle-talk.js, 12-27-2026 rebuild).
+   The five companion moves (NOTICE, KNOCK, ENTER, RETREAT, ROAM) are always on screen, and one link
+   takes the drawing into Minecraft through Turtle Logo (/logo/#program=). */
 (function () {
   "use strict";
   var STARTER = "repeat 4 [fd 70 rt 90]";
@@ -8,11 +9,6 @@
   var COLORS = { black: "#121010", teal: "#00635f", red: "#b3261e", blue: "#1f4e9a", green: "#2e7d32", orange: "#c75b12", purple: "#6a3d9a", gold: "#b5891d", pink: "#c2185b", gray: "#6b6259" };
   var PALETTE = ["#121010", "#1f4e9a", "#b3261e", "#2e7d32", "#00635f", "#6a3d9a", "#c75b12", "#c2185b", "#b5891d", "#6b6259"];
   var MOVES = { NOTICE: "look quietly", KNOCK: "offer one idea", ENTER: "come help", RETREAT: "step back", ROAM: "make its own" };
-  var IDEAS = {
-    "Abandoned village": "I want to make an abandoned village that has clear structures that are in disarray but were once nice, and then in the corner somewhere of the village a little shining light of hope of rebirth.",
-    "Glowing river": "Let's make a river that has glowing deep depths and a fishing pier with a hamburger stand.",
-    "Cliffside library": "I want to make a library on a cliff where every floor holds a different season."
-  };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -115,7 +111,7 @@
       '<div class="tr-top"><a class="tr-brand" href="/" aria-label="TurtleBlock AI home"><img src="/assets/turtleblock-mark.svg" alt=""><span>TurtleBlock AI</span></a>' +
       '<button class="tr-menu" type="button" aria-expanded="false" aria-controls="sx-menu" data-sx-menu>Menu</button></div>' +
       '<div class="tr-head"><p class="tr-hello">Meet the turtle. Tell it where to go<span class="long">, then teach it to be a good companion</span>.</p>' +
-      '<div class="tr-modes" role="tablist" aria-label="Mode"><button type="button" role="tab" data-mode="draw" aria-selected="true">Draw</button><button type="button" role="tab" data-mode="talk" aria-selected="false">Talk</button></div></div>' +
+      '<nav class="tr-modes" aria-label="Mode"><span aria-current="page">Draw</span><a href="/try/">Talk</a></nav></div>' +
       '<div class="tr-stage">' +
       '<canvas class="tr-canvas" aria-label="Turtle drawing area"></canvas>' +
       '<div class="tr-say" aria-live="polite"></div>' +
@@ -123,12 +119,6 @@
       '<div class="tr-studio" hidden><span>Turtle\'s studio. It never touches your page.</span><canvas aria-label="The turtle\'s own studio"></canvas></div>' +
       '<button type="button" class="tr-ledger-btn" aria-expanded="false">Who did what</button>' +
       '<div class="tr-ledger" hidden><ol></ol></div>' +
-      '<section class="tr-talk" hidden aria-label="Talk with Turtle">' +
-      '<div class="tr-turn turtle"><b>Turtle</b>What kind of place are you thinking about making in Minecraft? We can talk through what it means and what should matter before we place blocks, then build a version you can enter, inspect, and change.</div>' +
-      '<label class="tr-consent"><input type="checkbox"><span>I understand that my submissions may be retained and used for TurtleBlock AI research, evaluation, improvement, and future training/evaluation datasets under the <a href="/privacy/">Privacy Notice</a>. I will not submit personal or sensitive information. The Playground is for people 13 and up, or younger learners working with a teacher or parent, who sets up and submits their work.</span></label>' +
-      '<div class="tr-convo"></div><p class="tr-meta"></p>' +
-      '<details class="tr-spec" hidden><summary>Inspect the current WorldSpec</summary><pre></pre></details>' +
-      "</section>" +
       "</div>" +
       '<div class="tr-moves" role="group" aria-label="Companion moves">' +
       Object.keys(MOVES).map(function (m) { return '<button type="button" class="tr-move" data-move="' + m + '"><b>' + m + "</b><span>" + MOVES[m] + "</span></button>"; }).join("") + "</div>" +
@@ -140,8 +130,7 @@
       chip("repeat 5 [fd 90 rt 144]", "Star") + chip("repeat 90 [fd repcount / 1.5 rt 31]", "Spiral") +
       chip("repeat 12 [repeat 4 [fd 50 rt 90] rt 30]", "Flower") + chip("repeat 36 [fd 8 rt 10] rt 90 fd 30", "Wander") + chip("cs", "Clear") +
       '<a class="tr-chip ghost" href="https://bryansanders.com/make/" target="_blank" rel="noopener">Disks ↗</a></div>' +
-      '<div class="tr-chips talk" role="group" aria-label="World ideas" hidden>' +
-      Object.keys(IDEAS).map(function (k) { return '<button type="button" class="tr-chip" data-idea="' + esc(k) + '">' + k + "</button>"; }).join("") + "</div>" +
+      '<a class="tr-mc" href="/logo/"><b>Take your Turtle into Minecraft</b><span>See the blocks your drawing lays, then send it to the Turtle in the world →</span></a>' +
       '<div class="tr-foot" role="contentinfo"><span>A <a href="https://culvercitystudioworks.com/" target="_blank" rel="noopener noreferrer">Culver City Studio Works</a> project, led by <a href="https://read.bryansanders.com" target="_blank" rel="noopener noreferrer">Dr. Bryan P. Sanders</a></span>' +
       '<span class="tr-dot">•</span><a href="https://github.com/turtleblockai" target="_blank" rel="noopener noreferrer">GitHub</a><span class="tr-dot">•</span><a href="https://orcid.org/0000-0001-6866-7280" target="_blank" rel="me noopener noreferrer">ORCID</a><span class="tr-dot">•</span><a href="https://www.linkedin.com/in/nayrbgo/" target="_blank" rel="me noopener noreferrer">LinkedIn</a><span class="tr-dot">•</span><a href="/privacy/">Privacy</a></div>';
     return el;
@@ -154,11 +143,11 @@
     var say = $(".tr-say"), form = $(".tr-prompt"), input = $(".tr-in"), runBtn = $(".tr-run");
     var mirror = $(".tr-mirror"), ghost = $(".tr-ghost");
     var knockBox = $(".tr-knock"), studio = $(".tr-studio"), ledgerBox = $(".tr-ledger"), ledgerList = $(".tr-ledger ol"), ledgerBtn = $(".tr-ledger-btn");
-    var talk = $(".tr-talk"), convo = $(".tr-convo"), consent = $(".tr-consent input"), meta = $(".tr-meta"), spec = $(".tr-spec"), specPre = $(".tr-spec pre");
+    var mc = $(".tr-mc");
 
     var S = { x: 0, y: 0, h: 0, pen: true, color: YOU, shown: true };
     var strokes = [], marks = [], busy = false, firstDone = false, retreated = false, movesTried = {};
-    var lastCmd = "", hist = [], hIdx = 0, never = {}, pendingOffer = null, knockedOn = "", mode = "draw", drawDraft = STARTER, talkDraft = "", talking = false;
+    var lastCmd = "", hist = [], hIdx = 0, never = {}, pendingOffer = null, knockedOn = "", mode = "draw";
     var dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1)), W = 0, H = 0, scale = 1, tools = null;
 
     function size() {
@@ -198,7 +187,7 @@
       var li = document.createElement("li"); li.innerHTML = '<span class="tr-who ' + who + '">' + who + "</span> " + esc(what);
       ledgerList.appendChild(li); while (ledgerList.children.length > 14) ledgerList.removeChild(ledgerList.firstChild);
     }
-    function ghostSync() { mirror.textContent = input.value; ghost.hidden = mode !== "draw" || document.activeElement === input || !input.value; }
+    function ghostSync() { mirror.textContent = input.value; ghost.hidden = document.activeElement === input || !input.value; }
 
     function animate(ops, author, color, done) {
       busy = true;
@@ -268,7 +257,6 @@
     }
 
     function doMove(m) {
-      if (mode !== "draw") setMode("draw");
       movesTried[m] = 1;
       root.querySelectorAll(".tr-move").forEach(function (b) { b.classList.toggle("on", b.dataset.move === m); });
       ledger("you", m);
@@ -469,63 +457,31 @@
       });
     }
 
-    /* TALK */
-    function sessionId() { var id = localStorage.getItem("turtleblock_session"); if (!id) { id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); localStorage.setItem("turtleblock_session", id); } return id; }
-    function addTurn(who, text) {
-      var d = document.createElement("div"); d.className = "tr-turn " + who;
-      d.innerHTML = "<b>" + (who === "learner" ? "You" : "Turtle") + "</b>"; d.appendChild(document.createTextNode(text));
-      convo.appendChild(d); d.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    /* Into Minecraft: the link carries what you typed to Turtle Logo, which shows the blocks it lays.
+       Only programs Turtle Logo reads the same way travel (FD, BK, RT, LT, REPEAT, PU, PD, HOME); anything else opens Logo fresh. */
+    var MC_OK = /^(?:fd|forward|bk|back|rt|right|lt|left|repeat|pu|penup|pd|pendown|home)$/i;
+    function mcProgram() {
+      var lines = hist.slice(-20).filter(function (l) {
+        return tokenize(l).every(function (t) { return t === "[" || t === "]" || /^-?[0-9]*\.?[0-9]+$/.test(t) || MC_OK.test(t); });
+      });
+      return lines.join("\n");
     }
-    function talkSync() { runBtn.disabled = mode === "talk" && (!consent.checked || input.value.trim().length < 3 || talking); }
-    async function submitTalk(text) {
-      text = (text || "").trim(); if (!text || !consent.checked || talking) return;
-      talking = true; addTurn("learner", text); input.value = ""; runBtn.textContent = "…"; talkSync();
-      try {
-        var r = await fetch("/api/turtle/converse", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ utterance: text, anonymous_session_id: sessionId(), consent_version: "0.1", worldspec_version: "0.1" }) });
-        var data = await r.json(); if (!r.ok) throw new Error(data.error || "Request failed");
-        addTurn("turtle", data.turtle);
-        meta.textContent = "Session " + data.session_id + " · WorldSpec " + data.worldspec_id + " · revision " + String(data.revision).padStart(4, "0");
-        specPre.textContent = JSON.stringify(data.worldspec, null, 2); spec.hidden = false;
-      } catch (e) { addTurn("turtle", "I hit a system error instead of losing the thread: " + e.message); }
-      finally { talking = false; runBtn.textContent = "SEND ↵"; talkSync(); }
-    }
+    function mcSync() { var prog = mcProgram(); mc.href = prog ? "/logo/#program=" + encodeURIComponent(prog) : "/logo/"; }
+    mc.addEventListener("pointerdown", mcSync); mc.addEventListener("focus", mcSync); mc.addEventListener("click", mcSync);
 
-    function setMode(m) {
-      if (m === mode) return;
-      if (mode === "draw") drawDraft = input.value; else talkDraft = input.value;
-      mode = m; root.dataset.mode = m;
-      root.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.mode === m)); });
-      talk.hidden = m !== "talk"; $(".tr-chips.draw").hidden = m !== "draw"; $(".tr-chips.talk").hidden = m !== "talk";
-      input.value = m === "draw" ? drawDraft : talkDraft;
-      input.placeholder = m === "draw" ? "try: rt 45 fd 80" : "Describe a place to build in Minecraft…";
-      input.setAttribute("aria-label", m === "draw" ? "Logo command" : "Describe a place to build");
-      input.setAttribute("autocapitalize", m === "draw" ? "off" : "sentences");
-      $(".tr-q").textContent = m === "draw" ? "?" : ">";
-      runBtn.textContent = m === "draw" ? "RUN ↵" : "SEND ↵"; runBtn.disabled = false;
-      knockBox.hidden = true; speak(m === "talk" ? "" : say.textContent);
-      var want = m === "talk" ? "/try/" : "/";
-      if (location.pathname !== want) history.replaceState(history.state, "", want);
-      document.title = m === "talk" ? "Talk with Turtle · TurtleBlock AI" : "TurtleBlock AI";
-      talkSync(); ghostSync();
-      if (m === "draw") requestAnimationFrame(size);
-    }
-
-    form.addEventListener("submit", function (e) { e.preventDefault(); if (mode === "draw") submitDraw(input.value); else submitTalk(input.value); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); submitDraw(input.value); });
     input.addEventListener("keydown", function (e) {
-      if (mode !== "draw" || !hist.length) return;
+      if (!hist.length) return;
       if (e.key === "ArrowUp") { hIdx = Math.max(0, hIdx - 1); input.value = hist[hIdx]; e.preventDefault(); }
       else if (e.key === "ArrowDown") { hIdx = Math.min(hist.length, hIdx + 1); input.value = hist[hIdx] || ""; e.preventDefault(); }
     });
-    ["input", "focus", "blur"].forEach(function (ev) { input.addEventListener(ev, function () { ghostSync(); talkSync(); }); });
-    consent.addEventListener("change", talkSync);
+    ["input", "focus", "blur"].forEach(function (ev) { input.addEventListener(ev, ghostSync); });
     $(".tr-chips.draw").addEventListener("click", function (e) { var c = e.target.closest("[data-cmd]"); if (c) submitDraw(c.dataset.cmd); });
-    $(".tr-chips.talk").addEventListener("click", function (e) { var c = e.target.closest("[data-idea]"); if (c) { input.value = IDEAS[c.dataset.idea]; talkSync(); input.focus(); } });
     $(".tr-moves").addEventListener("click", function (e) { var b = e.target.closest("[data-move]"); if (b && !busy) doMove(b.dataset.move); });
-    $(".tr-modes").addEventListener("click", function (e) { var b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
     ledgerBtn.addEventListener("click", function () { ledgerBox.hidden = !ledgerBox.hidden; ledgerBtn.setAttribute("aria-expanded", String(!ledgerBox.hidden)); });
-    window.addEventListener("resize", function () { if (root.isConnected && mode === "draw") size(); });
+    window.addEventListener("resize", function () { if (root.isConnected) size(); });
     var api = {
-      root: root, canvas: cv, input: input, S: S, P: P, draw: draw, speak: speak, submit: submitDraw, setMode: setMode,
+      root: root, canvas: cv, input: input, S: S, P: P, draw: draw, speak: speak, submit: submitDraw,
       get W() { return W; }, get H() { return H; }, get scale() { return scale; }, get strokes() { return strokes; }, get hist() { return hist; }, get busy() { return busy; }
     };
     $(".tr-tools-btn").addEventListener("click", function () {
@@ -538,18 +494,17 @@
     });
     size(); ghostSync();
     var shared = /^#draw=/.test(location.hash) ? (function () { try { return decodeURIComponent(location.hash.slice(6)); } catch (e) { return ""; } })() : "";
-    if (shared && startMode !== "talk") {
+    if (shared) {
       var lines = shared.split("\n").map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 60);
       input.value = ""; ghostSync();
       (function next() { if (!lines.length) return; if (busy) { setTimeout(next, 120); return; } submitDraw(lines.shift()); setTimeout(next, 120); })();
     }
-    if (startMode === "talk") setMode("talk");
-    else if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
       try { input.focus({ preventScroll: true }); input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
     }
   }
 
-  function wanted() { var p = location.pathname.replace(/\/+$/, "/"); return p === "/" ? "draw" : (p === "/try/" || p === "/try") ? "talk" : null; }
+  function wanted() { return location.pathname === "/" ? "draw" : null; }
   var room = null;
   function sync() {
     var m = wanted();

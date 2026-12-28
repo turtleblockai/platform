@@ -1,0 +1,45 @@
+/* Talk with Turtle on /try/ (rebuild, 12-27-2026): the Talk box first, in the site's own shell. */
+.tk{margin:0 0 2rem;padding:1rem;border:1px solid var(--line2);border-radius:18px;background:var(--card);box-shadow:0 10px 30px rgba(29,26,23,.06)}
+.tk-convo{display:grid;gap:.55rem;margin:0 0 .8rem}
+.tk-turn{border:1px solid var(--line);border-radius:12px;padding:.6rem .75rem;line-height:1.5;white-space:pre-wrap;font-size:1rem;background:var(--bg)}
+.tk-turn b{display:block;font:600 .72rem/1.2 var(--mono);letter-spacing:.04em;margin-bottom:.2rem}
+.tk-turn.turtle b{color:var(--accent)}
+.tk-turn.learner{margin-left:12%;background:var(--accent-tint);border-color:#bde8e4}
+.tk-form{display:flex;align-items:flex-end;gap:.5rem;padding:.45rem .45rem .45rem .8rem;border:2px solid var(--accent);border-radius:14px;background:#fff}
+.tk-form:focus-within{box-shadow:0 0 0 3px var(--accent-tint)}
+.tk-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tk-in{flex:1;min-width:0;min-height:2.9rem;max-height:220px;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:400 16px/1.45 var(--serif);padding:.45rem 0}
+.tk-in::placeholder{color:var(--dim)}
+.tk-send{flex:none;min-height:44px;padding:0 1.05rem;border:0;border-radius:10px;background:var(--accent);color:#fff;font:600 .85rem/1 var(--mono);cursor:pointer}
+.tk-send:disabled{background:#b9c9c6;color:#1d1a17;cursor:default}
+.tk-send:not(:disabled):hover{background:var(--accent-deep)}
+.tk-consent{display:flex;gap:.6rem;align-items:flex-start;margin:.75rem 0 0;font-size:.86rem;line-height:1.45;color:var(--muted);cursor:pointer}
+.tk-consent input{flex:none;width:20px;height:20px;margin-top:.12rem;accent-color:var(--accent)}
+.tk-try{margin:.7rem 0 0;font-size:.9rem;color:var(--soft)}
+.tk-try code{font-family:var(--serif);font-style:italic;background:none;padding:0}
+.tk-meta{margin:.6rem 0 0;font:400 .72rem/1.4 var(--mono);color:var(--soft)}
+.tk-meta:empty{display:none}
+.tk-spec{margin:.4rem 0 0}
+.tk-spec summary{cursor:pointer;font:600 .8rem/1.4 var(--mono);color:var(--accent)}
+.tk-spec pre{white-space:pre-wrap;word-break:break-word;font-size:.74rem;max-height:240px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem}
+.tk-world{display:flex;gap:.8rem;align-items:center;margin:1rem 0 0;padding:.75rem 0 0;border-top:1px solid var(--line)}
+.tk-world p{margin:0;font-size:.92rem;line-height:1.45;color:var(--muted)}
+.tk-cam{flex:none;display:flex;flex-direction:column;align-items:center;gap:.25rem;width:5.4rem;text-decoration:none;color:var(--accent-deep)}
+.tk-cam span{font:600 .64rem/1.2 var(--mono);text-align:center}
+.tk-reel{position:relative;display:block;width:5.4rem;aspect-ratio:344/446;border-radius:8px;overflow:hidden;background:#0d1117;border:1px solid var(--line2)}
+.tk-reel img{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.tk-reel img:last-child{opacity:1}
+.tk-cam:hover .tk-reel{border-color:var(--accent)}
+.tk-draw{margin:.85rem 0 0;font-size:.92rem}
+/* The glimpse cycles f01 to f10, 2.5 s a frame; with reduced motion it holds on f10. */
+@media(prefers-reduced-motion:no-preference){
+  .tk-reel img,.tk-reel img:last-child{opacity:0;animation:tkcycle 25s steps(1,end) infinite}
+  .tk-reel img:nth-child(2){animation-delay:2.5s}.tk-reel img:nth-child(3){animation-delay:5s}
+  .tk-reel img:nth-child(4){animation-delay:7.5s}.tk-reel img:nth-child(5){animation-delay:10s}
+  .tk-reel img:nth-child(6){animation-delay:12.5s}.tk-reel img:nth-child(7){animation-delay:15s}
+  .tk-reel img:nth-child(8){animation-delay:17.5s}.tk-reel img:nth-child(9){animation-delay:20s}
+  .tk-reel img:nth-child(10){animation-delay:22.5s}
+}
+@keyframes tkcycle{0%{opacity:1}10%{opacity:0}100%{opacity:0}}
+.sx-main .tk-h1{margin-bottom:.9rem}
+@media(min-width:900px){.tk{padding:1.25rem 1.3rem}}
