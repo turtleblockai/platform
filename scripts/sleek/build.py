@@ -214,7 +214,7 @@ def main():
             scripts = '<script src="/assets/turtle-room.js?v=tryit-2" defer></script>\n'
         if key == "try":
             body = talk_page(body)
-            extra = '<link rel="stylesheet" href="/assets/turtle-talk.css?v=tryit-2">\n'
+            extra = '<link rel="stylesheet" href="/assets/turtle-talk.css?v=tryit-3">\n'
             scripts = '<script src="/assets/turtle-talk.js?v=tryit-2" defer></script>\n'
         out = os.path.join(PUB, "index.html" if path == "/" else os.path.join(path.strip("/"), "index.html"))
         open(out, "w").write(page(path, d["head"], body, scripts, extra))

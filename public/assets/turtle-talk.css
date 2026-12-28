@@ -43,3 +43,4 @@
 @keyframes tkcycle{0%{opacity:1}10%{opacity:0}100%{opacity:0}}
 .sx-main .tk-h1{margin-bottom:.9rem}
 @media(min-width:900px){.tk{padding:1.25rem 1.3rem}}
+@media(max-width:600px){.tk{padding:.8rem}.tk-turn{font-size:.95rem}.tk-in{min-height:3.9rem}.tk-form{align-items:stretch}.tk-send{align-self:flex-end}}
