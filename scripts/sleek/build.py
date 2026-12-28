@@ -181,7 +181,7 @@ TALK_PANEL = (
     f'<div class="tk-world"><a class="tk-cam" href="/terraria/"><span class="tk-reel">{CAM}</span><span>Turtle Cam →</span></a>'
     '<p>Coming to the world: <strong>ROAM</strong>, where the Turtle wanders its own studio and builds as it goes, and <strong>CLEAN</strong>, '
     'where it clears away its own trail. ROAM runs on a practice copy now, and the Turtle Cam shows its first footage.</p></div>'
-    '<p class="tk-draw"><a href="/">Draw with the Turtle</a> · <a href="/logo/">Take your Turtle into Minecraft</a></p>'
+    '<p class="tk-draw"><a href="/">Type Logo with the Turtle</a> · <a href="/logo/">Take your Turtle into Minecraft</a></p>'
     '</section>')
 
 def talk_page(body):
@@ -192,6 +192,34 @@ def talk_page(body):
     if inner:  # the Terrarium box was a callout inside a callout: keep one
         inner.parent.unwrap()
     return str(s).strip()
+
+# Home (12-27-2026, Bryan 6:58 PM: "the logo side by side with Minecraft structure is better" and "getting kids to type
+# logo commands"): the page opens on a typed Logo line, with the drawing and the Minecraft blocks it makes side by side.
+# public/assets/turtle-home.js runs /logo/'s own engine and views. The next step takes the typed lines to the Turtle in
+# the world through /logo/ (its Copy for Turtle lines). Talk with Turtle stays on /try/.
+LOGO_HOME = (
+    '<section id="logo-home" class="lh" aria-labelledby="lh-h">'
+    '<p id="lh-h" class="lh-h">Type Logo. Watch it build.</p>'
+    '<label class="lh-label" for="lh-in">Your turn: change a number, or type your own.</label>'
+    '<div class="lh-line"><span class="lh-prompt" aria-hidden="true">&gt;</span>'
+    '<textarea id="lh-in" class="lh-in" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" '
+    'enterkeyhint="enter" placeholder="Type Logo here, like fd 50 rt 90">repeat 4 [fd 70 rt 90]</textarea></div>'
+    '<p id="lh-say" class="lh-say" aria-live="polite"></p>'
+    '<div class="lh-panes">'
+    '<figure class="lh-pane"><figcaption class="lh-cap">Logo<span>the turtle draws</span></figcaption>'
+    '<canvas id="lh-flat" class="lh-cv" role="img" aria-label="The Logo drawing from above"></canvas></figure>'
+    '<figure class="lh-pane sky"><figcaption class="lh-cap">Minecraft<span id="lh-count">0 blocks</span></figcaption>'
+    '<canvas id="lh-iso" class="lh-cv" role="img" aria-label="The same drawing as Minecraft blocks. Tap to turn it."></canvas></figure>'
+    '</div>'
+    '<div class="lh-next"><p class="lh-try">Try these: <code>fd 50</code> <code>rt 90</code> '
+    '<code>repeat 5 [fd 60 rt 144]</code> <code>setpen red</code> <code>pu</code> <code>pd</code></p>'
+    '<a id="lh-go" class="lh-go" href="/logo/?send=1">Take your Turtle into Minecraft →'
+    '<span id="lh-nextline">Next: send this line to the Turtle in the world</span></a></div>'
+    '<p class="lh-alt"><a href="/try/">Or talk with Turtle in plain words</a> · <a href="/logo/">Open the full Turtle Logo page</a></p>'
+    '</section>')
+
+def logo_home(body):
+    return LOGO_HOME + "\n" + body
 
 def wrap_build(body):
     return f'<div id="buildlog">\n{body}\n</div>'
@@ -210,8 +238,9 @@ def main():
         if key == "terraria":  # Turtle Cam (12-27-2026): its own small sheet, page stays free of inline CSS
             extra = '<link rel="stylesheet" href="/terraria/cam/cam.css?v=cam-1">\n'
         if key == "home":
-            extra = '<link rel="stylesheet" href="/assets/turtle-room.css?v=tryit-2">\n'
-            scripts = '<script src="/assets/turtle-room.js?v=tryit-2" defer></script>\n'
+            body = logo_home(body)
+            extra = '<link rel="stylesheet" href="/assets/turtle-home.css?v=logo-home-1">\n'
+            scripts = '<script type="module" src="/assets/turtle-home.js?v=logo-home-1"></script>\n'
         if key == "try":
             body = talk_page(body)
             extra = '<link rel="stylesheet" href="/assets/turtle-talk.css?v=tryit-3">\n'

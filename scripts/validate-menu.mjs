@@ -50,11 +50,6 @@ for (const file of await htmlFiles(PUBLIC)) {
   }
 }
 
-const room = await readFile(path.join(PUBLIC, "assets", "turtle-room.js"), "utf8");
-for (const [btn] of room.matchAll(/<[a-z]+[^>]*data-sx-menu[^>]*>/g)) {
-  check(btn.startsWith("<button") && /aria-controls="sx-menu"/.test(btn), "turtle-room.js: Turtle Room Menu must be a <button> controlling #sx-menu");
-}
-
 const css = await readFile(path.join(PUBLIC, "assets", "site.css"), "utf8");
 check(/\.sx-menu\[hidden\]\{display:none/.test(css), "site.css: .sx-menu[hidden] must hide the sheet");
 check(!/\.sx-menu[^{]*\{[^}]*display:[^;}]*!important/.test(css), "site.css: no !important display on .sx-menu (it can pin the menu open)");
