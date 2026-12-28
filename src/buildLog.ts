@@ -31,6 +31,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-28-turtle-cam-pause-and-sharper",
+    date: "Dec 28, 2026",
+    title: "The Turtle Cam gets a pause button",
+    body: "On 12-28-2026 the Turtle Cam on Turtle Terraria got a pause button. It sits right under the reel and says what it does: Pause the Turtle Cam, then Play the Turtle Cam. It works with a tap, a click, or the keyboard. If your device asks for less motion, the reel holds still on one frame and the button steps aside.\n\nThe cam frame here on the Build Log is sharper too. Phones and high-resolution screens now get a copy drawn at two or four times the size, so every orange block keeps its clean edges.\n\nTurtle Terraria is also ready for the cam's first live footage. Until the shared world starts sending frames, the page keeps playing the practice footage from 12-27-2026, where every block and count is synthetic. Bryan approved both changes, and they were checked on a phone in the Facebook app and on a laptop, with motion on and with motion reduced. Product remains v0.1.0.",
+    done: true
+  },
+  {
     id: "2026-12-28-every-page-shares-a-card",
     date: "Dec 28, 2026",
     title: "Every page now shares a card",
