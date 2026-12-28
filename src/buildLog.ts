@@ -24,6 +24,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-28-next-edge-can-the-world-write-it",
+    date: "Dec 28, 2026",
+    title: "A new Next Edge: can the world write the next edge?",
+    body: "“let's challenge ourselves... have what we're building for the server also have an influence on how and what we build” Bryan Sanders, 12-27-2026\n\nOn 12-28-2026 the Build Log's Next Edge took up a new open question: can the world write the next edge? ROAM gave the Turtle its own studio and one firm rule, that a kid's block always wins. CLEAN brings back Logo's try, clear, and try again. Turtle Terraria was built to study exactly this kind of play, and the server now makes it. So the question asks what kids cleaning, undoing, trying again, taking back the Turtle's blocks, and leaving it alone long enough to get bored can tell the Turtle about what to build and ask next.\n\nThe answer stays at home on the server. Only counts would ever leave it, with small numbers shown as none, a few, or lots, and every name, word, and book stays where it was made. For now it is a design question: no play has been counted, and any new kind of count leaving the server waits on Bryan's yes. The Globe question from 12-16-2026, how the Turtle should build with players inside, retires as a research signal, and ROAM already answers much of it on the practice copy.",
+    done: true
+  },
+  {
     id: "2026-12-27-type-logo-watch-it-build",
     date: "Dec 27, 2026",
     title: "Type Logo. Watch it build: the home page now starts with your own Logo line",
