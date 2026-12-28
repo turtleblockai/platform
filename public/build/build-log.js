@@ -2,7 +2,7 @@
 // The page ships with every entry already in the HTML. This only checks the
 // canonical feed (/api/build-log) and the Next Edge file, and redraws the
 // daily entries when the feed has something the page does not, so new
-// entries Lucius publishes show up without a rebuild.
+// new entries show up without a rebuild.
 (() => {
   const log = document.getElementById("buildlog");
   if (!log) return;
