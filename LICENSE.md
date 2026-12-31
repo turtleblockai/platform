@@ -1,4 +1,4 @@
-Required Notice: Copyright (c) 2026 Bryan Sanders (https://turtleblockai.com)
+Required Notice: Copyright (c) 2026 Dr. Bryan P. Sanders (https://turtleblockai.com)
 
 # PolyForm Noncommercial License 1.0.0
 

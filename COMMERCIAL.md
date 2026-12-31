@@ -4,4 +4,4 @@ TurtleBlock AI is free to use, study, and remix for noncommercial purposes under
 
 All commercial rights are reserved. Selling this software, building it into a paid product or service, or any other commercial use needs a separate written license from the copyright holder.
 
-For a commercial license, contact Bryan Sanders through https://turtleblockai.com.
+For a commercial license, contact Dr. Bryan P. Sanders through https://turtleblockai.com.
