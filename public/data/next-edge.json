@@ -7,7 +7,7 @@
   "why_now": "ROAM gave the Turtle its own studio, its own work, and one firm rule: a kid's block always wins. CLEAN brings back Logo's try, clear, and try again. Turtle Terraria already has the habitats, the event traces, and the idea of a Turtle that gets bored and knocks, but it has been waiting for a world to watch. The server now makes exactly the kind of difference Terraria was built to study, and ROAM's knock is already a small, real TurtleAsk. The next edge moves from building alongside players to letting their play help choose what comes next.",
   "follows_commit": "8f43230f20bf15dc790fe52d71ffcc47c9a34652",
   "follows_commit_role": "build_log_roam_entry_refresh",
-  "follows_build_log_entry_id": "2026-12-28-turtle-cam-pause-and-sharper",
+  "follows_build_log_entry_id": "2026-12-30-write-open-change-run",
   "inputs": [
     "research/TURTLE_TERRARIA.md",
     "research/TERRARIA_ENGINE.md",

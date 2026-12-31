@@ -31,6 +31,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-30-write-open-change-run",
+    date: "Dec 30, 2026",
+    title: "Write it, open it, change it, run it again",
+    body: "On 12-30-2026 Bryan sat down at a real Minecraft client on the live world and taught the Turtle a new Logo word. He wrote a word named BOX in the Talk to the Turtle box, and the Turtle learned it. Then he typed /words box, and the scute window opened with the code for BOX inside. He changed the code, ran BOX again, and the Turtle built the new version.\n\nHe also taught the Turtle a tower word in one line: TO, the word's name, a REPEAT, and [REPEAT 4 [FD 25 RT 90] PU UP 1 PD], then END. Each pass draws a square and lifts the Turtle one block, so the squares stack into walls. The Turtle built level lime walls straight across a river. Then one CS, Logo's clear screen, took back his whole trail in one go.\n\nThat is the full Logo loop working inside the world: write a word, read it back, revise it, and run it again. Product remains v0.1.0.",
+    done: true
+  },
+  {
     id: "2026-12-28-turtle-cam-pause-and-sharper",
     date: "Dec 28, 2026",
     title: "The Turtle Cam gets a pause button",
