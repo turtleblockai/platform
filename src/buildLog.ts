@@ -31,6 +31,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-31-words-that-take-numbers",
+    date: "Dec 31, 2026",
+    title: "Words that take numbers, and a speed you pick",
+    body: "On 12-31-2026 the Turtle learned two new things. Version 0.8.8 brings words that take numbers, and a speed you set yourself.\n\nTeach POLY once, and it makes every polygon. In chat, the TO line goes in quotes because it has a colon: /logo \"to poly :sides :size\", then /logo \"repeat :sides [fd :size rt 360 / :sides]\", then /logo end. Now /logo \"poly 6 5\" makes a hexagon, and /logo \"poly 5 8\" makes a pentagon. A number can be a sum, like RT 360 / 6. Give POLY one number and the Turtle tells you it needs two. The same word works in the Talk to the Turtle box and in a Book and Quill, where TO POLY :SIDES :SIZE needs no quotes.\n\nSPEED is a Turtle word now. Type /logo \"speed 1\" to watch each block land, /logo \"speed 5\" for a quick build, and 3 is the usual pace. Your speed lasts for your session. The change was tested offline and on the preview server, and it went live on the world in the afternoon.",
+    done: true
+  },
+  {
     id: "2026-12-31-answers-in-your-words",
     date: "Dec 31, 2026",
     title: "The Turtle answers in your words",
