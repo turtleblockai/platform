@@ -1,5 +1,5 @@
 // Turtle Builds page: sliders and shape chips, the turtle drawing, the 3D build, Cut it open, and both Copy buttons.
-import { PRESETS, DEFAULT, STORY, settle, codeFor, runCode, solidCount, isoCells, turtleFor, compare, apothem, circumradius, fmt, WORD } from "./builds-core.js?v=20261225-3";
+import { PRESETS, DEFAULT, STORY, settle, codeFor, runCode, solidCount, isoCells, turtleFor, compare, apothem, circumradius, fmt, WORD } from "./builds-core.js?v=20261231-088";
 
 const $ = id => document.getElementById(id);
 const want = { ...DEFAULT };

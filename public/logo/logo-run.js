@@ -1,6 +1,6 @@
 // Turtle Logo (draft): runs a whole program the way the in-game Talk box hears it, one line at a time.
 // Each line goes through the pack's own route(), parse(), and runLogo() (logo-core.js), so the blocks match the world.
-import { LOGO_CAPS, PEN_DEFAULT, LogoError, parse, parseTo, nameProblem, runLogo, route, LOGO_HELP, HINT_UNKNOWN } from "./logo-core.js";
+import { LOGO_CAPS, PEN_DEFAULT, LogoError, parse, parseTo, nameProblem, runLogo, route, LOGO_HELP, HINT_UNKNOWN, splitParams, parseWord, withHead, sampleEnv, sampleCall } from "./logo-core.js?v=20261231-088";
 
 // The Turtle starts 2 blocks in front of you, facing north. Your feet are the center of its 128-block reach.
 export const START = Object.freeze({ x: 0, y: 64, z: 0, h: 0, pen: true, block: PEN_DEFAULT });
@@ -22,7 +22,7 @@ function trace(prog, s, procs, segs) {
       else if (c.op === "pen") s.pen = c.on;
       else if (c.op === "setpen") s.block = c.block;
       else if (c.op === "repeat") for (let k = 0; k < c.n; k++) exec(c.body, depth + 1);
-      else if (c.op === "call") exec(procs[c.name] || [], depth + 1);
+      else if (c.op === "call") exec(c.body || procs[c.name] || [], depth + 1);
     }
   };
   exec(prog, 0);
@@ -43,15 +43,19 @@ export function runProgram(text) {
     }
     talk.push({ kind, text: src, from: { ...state } });
   };
+  // body: the word's saved lines, its inputs first (":sides :size repeat :sides [...]"), read by the pack's own parseWord (0.8.7).
   const teach = (n, name, body, src) => {
     const bad = nameProblem(name);
     if (bad) { say(n, src, bad, "err"); return; }
     try {
-      procs[name] = parse(body, { ...procs, [name]: [] }); procSrc[name] = body;
-      say(n, src, `I learned ${name.toUpperCase()}. Say ${name.toUpperCase()} and watch.`);
+      procs[name] = parseWord(body, procs, name); procSrc[name] = body;
+      const ps = procs[name].params || [];
+      say(n, src, `I learned ${name.toUpperCase()}. Say ${ps.length ? sampleCall(name, ps) : name.toUpperCase()} and watch.`);
       addTalk("to", `to ${name} ${body} end`.replace(/\s+/g, " "));
     } catch (e) { say(n, src, e instanceof LogoError ? `Inside ${name.toUpperCase()}: ${e.message}` : "I couldn't learn that one.", "err"); }
   };
+  // While a word records, it may call itself, and its inputs read as placeholder numbers (as in the game).
+  const inner = r => ({ ...procs, [r.name]: Object.assign([], { params: r.params, body: "" }) });
   const walk = (n, src) => {
     let prog, res;
     try { prog = parse(src, procs); } catch (e) { say(n, src, e instanceof LogoError ? e.message : HINT_UNKNOWN, "err"); return; }
@@ -71,12 +75,12 @@ export function runProgram(text) {
     if (!src) return;
     if (rec) {
       const r = route(src, { procs });
-      if (r.kind === "control" && r.cmd === "end") { const done = rec; rec = null; teach(n, done.name, done.lines.join(" "), src); return; }
+      if (r.kind === "control" && r.cmd === "end") { const done = rec; rec = null; teach(n, done.name, withHead(done.params, done.lines.join(" ")), src); return; }
       if (r.kind === "control" && r.cmd === "cancel") { say(n, src, `Stopped recording ${rec.name.toUpperCase()}.`); rec = null; return; }
       if (r.kind === "control") { say(n, src, `Say END first, then ${r.cmd.toUpperCase()}.`, "err"); return; }
       if (r.kind === "help") { say(n, src, LOGO_HELP, "note"); return; }
       if (r.kind === "hint") { say(n, src, r.text, "err"); return; }
-      try { parse(src, { ...procs, [rec.name]: [] }); } catch (e) { say(n, src, `${e instanceof LogoError ? e.message : HINT_UNKNOWN} (Not added.)`, "err"); return; }
+      try { parse(src, inner(rec), rec.env); } catch (e) { say(n, src, `${e instanceof LogoError ? e.message : HINT_UNKNOWN} (Not added.)`, "err"); return; }
       if (rec.lines.length >= LOGO_CAPS.stack) { say(n, src, `That's ${LOGO_CAPS.stack} lines, my most. Say END.`, "err"); return; }
       rec.lines.push(src); say(n, src, `${rec.lines.length}: ${src}`, "note"); return;
     }
@@ -95,9 +99,10 @@ export function runProgram(text) {
       const to = parseTo(src);
       if (to.done) teach(n, to.name, to.body, src);
       else {
-        rec = { name: to.name, lines: [] };
-        say(n, src, `Recording ${to.name.toUpperCase()}. Then your lines, then END.`, "note");
-        if (to.body) { try { parse(to.body, { ...procs, [to.name]: [] }); rec.lines.push(to.body); } catch (e) { say(n, src, `${e.message} (Not added.)`, "err"); } }
+        const sp = splitParams(to.body), ins = sp.params.length ? ` with ${sp.params.map(v => ":" + v.toUpperCase()).join(" and ")}` : "";
+        rec = { name: to.name, params: sp.params, env: sp.params.length ? sampleEnv(sp.params) : null, lines: [] };
+        say(n, src, `Recording ${to.name.toUpperCase()}${ins}. Then your lines, then END.`, "note");
+        if (sp.body) { try { parse(sp.body, inner(rec), rec.env); rec.lines.push(sp.body); } catch (e) { say(n, src, `${e.message} (Not added.)`, "err"); } }
       }
     } else walk(n, r.text);
   });

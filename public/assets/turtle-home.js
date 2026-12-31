@@ -1,7 +1,7 @@
 // Home page (12-27-2026): type Logo, watch the drawing and the Minecraft blocks update side by side.
 // It runs /logo/'s own engine (logo-run.js over the world pack's logo-core.js) and its views (logo-view.js),
 // so what you see here is what the Turtle builds. Everything stays on this device; nothing is sent anywhere.
-import { runProgram, logoLink } from "/logo/logo-run.js?v=20261225-2";
+import { runProgram, logoLink } from "/logo/logo-run.js?v=20261231-088";
 import { drawFlat, drawIso } from "/logo/logo-view.js?v=20261227-1";
 
 const $ = id => document.getElementById(id);
