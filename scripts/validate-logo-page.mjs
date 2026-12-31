@@ -111,6 +111,14 @@ ok(programFromHash("#program=" + encodeURIComponent("fd 1\n".repeat(PROGRAM_MAX)
   ok(w.document.getElementById("code").value === "fd 3" && w.__turtleLogo.last().count === 3, "a second link while the page is open loads too");
 }
 
+// 7c. Say it once (Design check line 1): the Draft badge carries the draft state, so the lede does not repeat it.
+{
+  const html = readFileSync(path.join(ROOT, "public/logo/index.html"), "utf8");
+  const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+  ok((main.match(/<span class="draft">Draft<\/span>/g) || []).length === 1, "the page shows one Draft badge");
+  ok(!/this page is a draft|still changing/i.test(main.replace(/<[^>]+>/g, " ")), "the page copy does not repeat the Draft badge in a sentence");
+}
+
 // 8. Walls: nothing on the page talks to a server or names one.
 const page = ["index.html", "logo.js", "logo-run.js", "logo-core.js"].map(f => readFileSync(path.join(ROOT, "public/logo", f), "utf8")).join("\n");
 ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|analytics|gtag|\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|:19132/.test(page), "no network calls, analytics, or server address");
