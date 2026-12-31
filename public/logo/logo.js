@@ -1,5 +1,5 @@
 // Turtle Logo (draft) page: editor, run log, words, 2D drawing, block view, and Talk box lines.
-import { runProgram, programFromHash } from "./logo-run.js?v=20261225-2";
+import { runProgram, programFromHash } from "./logo-run.js?v=20261231-088";
 import { drawFlat, drawIso } from "./logo-view.js?v=20261227-1";
 
 const $ = id => document.getElementById(id);

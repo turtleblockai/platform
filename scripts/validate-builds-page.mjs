@@ -10,8 +10,10 @@ import jsdom from "jsdom";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const B = await import(pathToFileURL(path.join(ROOT, "public/builds/builds-core.js")).href);
-const core = await import(pathToFileURL(path.join(ROOT, "public/logo/logo-core.js")).href);
-const { START, PLAYER, runProgram, programFromHash } = await import(pathToFileURL(path.join(ROOT, "public/logo/logo-run.js")).href);
+// The same URLs the page imports (with their ?v=), so these checks share one copy of the core with builds-core.js, as the browser does.
+const BC = readFileSync(path.join(ROOT, "public/builds/builds-core.js"), "utf8"), ver = f => (BC.match(new RegExp(f.replace(".", "\\.") + '(\\?v=[^"]*)"')) || [])[1] || "";
+const core = await import(pathToFileURL(path.join(ROOT, "public/logo/logo-core.js")).href + ver("logo-core.js"));
+const { START, PLAYER, runProgram, programFromHash } = await import(pathToFileURL(path.join(ROOT, "public/logo/logo-run.js")).href + ver("logo-run.js"));
 const errs = []; let n = 0;
 const ok = (c, what) => { n++; if (!c) { errs.push(what); if (errs.length > 60) { report(); } } };
 function report() { if (errs.length) { console.error(`Builds page: ${errs.length} of ${n} checks failed:\n  ${errs.slice(0, 60).join("\n  ")}`); process.exit(1); } }

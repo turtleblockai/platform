@@ -3,10 +3,11 @@
 // Talk box lines the page hands out rebuild the same blocks. Run: npm run validate:logo-page
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const core = await import(path.join(ROOT, "public/logo/logo-core.js"));
+// The same URL logo-run.js imports (with its ?v=), so these checks and the runner share one copy of the core, as the browser does.
+const core = await import(pathToFileURL(path.join(ROOT, "public/logo/logo-core.js")).href + ((readFileSync(path.join(ROOT, "public/logo/logo-run.js"), "utf8").match(/logo-core\.js(\?v=[^"]*)"/) || [])[1] || ""));
 const { runProgram, START, logoLink, programFromHash, PROGRAM_MAX } = await import(path.join(ROOT, "public/logo/logo-run.js"));
 const errs = []; let n = 0;
 const ok = (c, what) => { n++; if (!c) errs.push(what); };
@@ -80,6 +81,45 @@ ok(errLines(runProgram("to read\nfd 1\nend")).some(e => /READ is already one of 
 const rd = runProgram("fd 5\nread\nfd 5");
 ok(rd.errors === 0 && rd.log.some(e => e.kind === "note" && /Book and Quill/.test(e.msg)), "READ on its own line gets the book note");
 ok(/Book and Quill/.test(readFileSync(path.join(ROOT, "public/logo/index.html"), "utf8")), "Copy for Turtle names the Book and Quill");
+
+// 6c. Words with inputs (0.8.7) and SPEED (0.8.8): the page reads them with the pack's own parseWord, like the Talk box.
+{
+  const POLY = "to poly :sides :size\nrepeat :sides [fd :size rt 360 / :sides]\nend\npoly 6 5";
+  const poly = runProgram(POLY), polyOne = runProgram("to poly :sides :size repeat :sides [fd :size rt 360 / :sides] end\npoly 6 5");
+  ok(poly.errors === 0 && poly.count === 29, `POLY 6 5 lays 29 blocks, like the preview walk (got ${poly.count}, ${poly.errors} errors)`);
+  ok(keys(polyOne.cells) === keys(poly.cells) && polyOne.errors === 0, "one-line TO POLY :SIDES :SIZE ... END lays the same blocks");
+  const w = core.parseWord(":sides :size repeat :sides [fd :size rt 360 / :sides]", {}, "poly");
+  const packPoly = core.runLogo(core.parse("poly 6 5", { poly: w }), { ...START }, { poly: w }, { x: 0, z: 2 });
+  ok(keys(poly.cells) === keys(packPoly.cells), "POLY 6 5 cells match the pack walk");
+  ok(poly.log.some(e => e.msg === "I learned POLY. Say POLY 6 5 and watch."), "teaching POLY names a call with its numbers");
+  ok(poly.log.some(e => /^Recording POLY with :SIDES and :SIZE\./.test(e.msg)), "recording names the inputs");
+  const back = runProgram(poly.talk.join("\n"));
+  ok(keys(back.cells) === keys(poly.cells) && back.errors === 0, "Talk box lines for POLY rebuild the same blocks");
+  ok(poly.talk.every(l => ["to", "logo"].includes(core.route(l, { procs: poly.procs }).kind)), "each POLY Talk box line routes as TO or Logo");
+  const flower = runProgram("to poly :sides :size repeat :sides [fd :size rt 360 / :sides] end\nto flower :n\nrepeat :n [poly 6 5 rt 360 / :n]\nend\nflower 3");
+  ok(flower.errors === 0 && flower.count > poly.count, `a word with inputs calls another (FLOWER 3, ${flower.count} blocks)`);
+  ok(runProgram("to sq :s\nrepeat 4 [fd :s rt 90]\nend\nsq 3").count === 12, "SQ 3 lays 12 blocks, like the book on the preview");
+  ok(errLines(runProgram("to poly :sides\nrepeat :sides [fd 5 rt 360 / :sides]\nend\npoly")).some(e => /POLY needs 1 number/.test(e.msg)), "a word with inputs asks for its numbers");
+  ok(errLines(runProgram("to a :x :y :z :w\nfd 1\nend")).some(e => /up to 3 inputs/.test(e.msg)), "4 inputs are refused");
+  ok(errLines(runProgram("fd :size")).some(e => /works inside a word with inputs/.test(e.msg)), ":SIZE outside a word gets the inputs hint");
+  ok(errLines(runProgram("rt 360 / 0")).some(e => /divide by 0/.test(e.msg)), "divide by 0 is caught");
+  const sp = runProgram("speed 5\nfd 5");
+  ok(sp.errors === 0 && sp.count === 5 && sp.log.some(e => e.kind === "note" && /^SPEED works in the game's Talk box/.test(e.msg)), "SPEED gets a note and the program still runs");
+  const old = runProgram("to square\nrepeat 4 [fd 10 rt 90]\nend\nsquare");
+  ok(old.log.some(e => e.msg === "I learned SQUARE. Say SQUARE and watch."), "a word with no inputs reads as before");
+}
+
+// 6d. Cache: logo-core.js and logo-run.js are imported under one ?v= everywhere, so a new runner never pairs with an old cached core.
+{
+  const files = ["public/logo/logo-run.js", "public/logo/logo.js", "public/logo/logo-view.js", "public/assets/turtle-home.js", "public/builds/builds-core.js"];
+  const vs = { core: new Set(), run: new Set() };
+  for (const f of files) {
+    const src = readFileSync(path.join(ROOT, f), "utf8");
+    for (const m of src.matchAll(/from "[^"]*\/?logo-(core|run)\.js(\?v=[^"]*)?"/g)) vs[m[1]].add(m[2] || "none");
+  }
+  ok(vs.core.size === 1 && !vs.core.has("none"), `logo-core.js has one ?v= everywhere (${[...vs.core]})`);
+  ok(vs.run.size === 1 && !vs.run.has("none"), `logo-run.js has one ?v= everywhere (${[...vs.run]})`);
+}
 
 // 7. The core is the pack's own code, word for word (when the world repo sits beside this one).
 const pack = path.resolve(ROOT, "../turtleblockai-world/packs/turtle_bp/scripts/main.js");

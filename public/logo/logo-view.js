@@ -1,6 +1,6 @@
 // Turtle Logo views, shared by /logo/ and the home page: the 2D trail from above and the Minecraft block view.
 // Both draw what runProgram() (logo-run.js) returns, so the blocks match the world pack.
-import { START } from "./logo-run.js?v=20261225-2";
+import { START } from "./logo-run.js?v=20261231-088";
 
 const COLORS = { white: "#e9ecec", red: "#a12722", blue: "#35399d", green: "#546d1b", lime: "#70b919", yellow: "#f8c627", orange: "#f07613", pink: "#ed8dac",
   purple: "#792aac", black: "#141519", gray: "#3e4447", cyan: "#158991", brown: "#724728", magenta: "#bd44b3", light_gray: "#8e8e86", light_blue: "#3aafd9",

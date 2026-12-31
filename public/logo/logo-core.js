@@ -1,4 +1,4 @@
-// Turtle Logo (draft) core: copied word for word from the TurtleBlock AI world pack 0.8.6-polish
+// Turtle Logo (draft) core: copied word for word from the TurtleBlock AI world pack 0.8.8-speed
 // (turtleblockai-world, packs/turtle_bp/scripts/main.js, between "--- logo start ---" and startLogo).
 // Same tokenizer, parser, caps, and block walk the in-game Turtle uses, so the page shows what the Turtle lays.
 // Do not edit by hand: copy it again from the pack when the pack changes.
@@ -11,7 +11,7 @@ const PEN_OK = new Set(["stone", "cobblestone", "dirt", "grass_block", "sand", "
 const PEN_FAMILY = /^[a-z_]*(wool|concrete|terracotta|stained_glass|planks)$/;
 const COLORS = new Set(["white", "red", "blue", "green", "lime", "yellow", "orange", "pink", "purple", "black", "gray", "cyan", "brown", "magenta"]);
 const BASE_WORDS = new Set(["fd", "forward", "bk", "back", "backward", "rt", "right", "lt", "left", "pu", "penup", "pd", "pendown",
-  "setpen", "setpc", "up", "down", "repeat", "to", "end", "home", "cs", "clearscreen", "undo", "help", "stack", "list", "del", "run", "clear", "turtle", "here", "cancel", "read"]);
+  "setpen", "setpc", "up", "down", "repeat", "to", "end", "home", "cs", "clearscreen", "undo", "help", "stack", "list", "del", "run", "clear", "turtle", "here", "cancel", "read", "speed"]);
 // Words that walk or turn: on their own, with no number, they read like chat ("up", "back"), so they get a hint instead of acting.
 const MOVE_WORDS = { fd: "FD 5", forward: "FD 5", bk: "BK 5", back: "BK 5", backward: "BK 5", rt: "RT 90", right: "RT 90", lt: "LT 90", left: "LT 90", up: "UP 2", down: "DOWN 2" };
 
@@ -31,7 +31,7 @@ function penBlock(word) {
 // A word the learner taught stays whole, so TO SQ2 then SQ2 calls SQ2 (not SQ and 2).
 function tokenize(text, procs = {}) {
   const out = [];
-  for (const raw of String(text).toLowerCase().replace(/[\[\]]/g, m => ` ${m} `).split(/[\s,;]+/)) {
+  for (const raw of String(text).toLowerCase().replace(/[\[\]()*\/+]/g, m => ` ${m} `).split(/[\s,;]+/)) {
     if (!raw) continue;
     if (Object.prototype.hasOwnProperty.call(procs, raw)) out.push(raw);
     else if (/^([a-z]+-?\d+(\.\d+)?)+$/.test(raw)) out.push(...raw.match(/[a-z]+|-?\d+(\.\d+)?/g));
@@ -40,15 +40,96 @@ function tokenize(text, procs = {}) {
   return out;
 }
 
-// Parse a line into commands. procs: words this learner already taught me.
-function parse(text, procs = {}) {
+// Words with inputs (0.8.7, Bryan yes 12-31-2026): TO POLY :SIDES :SIZE, then REPEAT :SIDES [FD :SIZE RT 360 / :SIDES], then END,
+// then POLY 6 5. Up to 3 inputs a word, letters only. A number can be a sum: + - * / and ( ), with :NAME for an input.
+// A call with its numbers is filled in when the line is read (each input gets its number, then the word's lines are read again),
+// so the walk itself stays the same as before, and old words without inputs are read and walked exactly as they were.
+const INPUTS = { most: 3, fills: 2000, examples: [6, 5, 4] };
+const IS_NUM = t => t !== undefined && /^-?\d+(\.\d+)?$/.test(t);
+const IS_VAR = t => t !== undefined && /^:[a-z][a-z0-9_]*$/.test(t);
+const STARTS_NUM = t => IS_NUM(t) || IS_VAR(t) || t === "(" || t === "-";
+const MATH_MARKS = new Set(["(", ")", "+", "-", "*", "/"]);
+const roundNum = v => Math.round(v * 1e12) / 1e12 + 0; // like the step direction: last-bit noise never survives
+// A word's inputs ride at the front of its saved lines: ":sides :size repeat :sides [...]". Returns { params, body }.
+function splitParams(src) {
+  const toks = String(src || "").trim().split(/\s+/), params = [];
+  while (toks.length && /^:/.test(toks[0])) params.push(toks.shift().toLowerCase());
+  return { params: params.map(v => v.slice(1)), body: toks.join(" ") };
+}
+function paramProblem(params) {
+  if (params.length > INPUTS.most) return `A word takes up to ${INPUTS.most} inputs, like ${viaLine("TO POLY :SIDES :SIZE")}.`;
+  for (const v of params) if (!/^[a-z]+$/.test(v) || v.length > LOGO_CAPS.name) return `Name each input with letters after a colon, like :SIDES.`;
+  if (new Set(params).size !== params.length) return "Each input needs its own name.";
+  return null;
+}
+const sampleCall = (name, params) => [String(name).toUpperCase(), ...params.map((_, k) => INPUTS.examples[k])].join(" ");
+// A Logo example as this learner types it (0.8.7): by /logo a line with a number or a ":" goes in quotes, since the game's
+// own parser refuses a bare number and a bare ":" word before the Turtle ever hears it (preview, 12-31-2026: a bare
+// /logo to poly :sides :size never arrived). The Talk box and a book keep plain Logo: TO POLY :SIDES.
+const viaLine = code => REPLY_VIA === "slash" ? (/[\d:]/.test(code) ? `/logo "${String(code).toLowerCase()}"` : `/logo ${String(code).toLowerCase()}`) : String(code).toUpperCase();
+const paramHead = params => (params || []).map(v => `:${v}`).join(" ");
+const withHead = (params, body) => [paramHead(params), body].filter(Boolean).join(" ");
+// Placeholder numbers while a word with inputs is taught: 1 for each input (only checks that the lines read as Logo).
+const sampleEnv = params => Object.fromEntries(params.map(v => [v, 1]));
+// A taught word, read from its saved lines (inputs first). The result is its commands, with .params and .body kept on it.
+function parseWord(src, procs = {}, name) {
+  const { params, body } = splitParams(src);
+  const bad = paramProblem(params); if (bad) logoErr(bad);
+  const self = name ? { [name]: Object.assign([], { params, body: "" }) } : {};
+  const list = parse(body, { ...procs, ...self }, params.length ? sampleEnv(params) : null);
+  return Object.assign(list, { params, body });
+}
+
+// Parse a line into commands. procs: words this learner already taught me. env: a word's inputs and their numbers (inside a word).
+function parse(text, procs = {}, env = null, ctx = { depth: 0, fills: 0 }) {
   const toks = tokenize(text, procs);
   let i = 0;
+  const factor = () => {
+    const t = toks[i];
+    if (IS_NUM(t)) { i++; return Number(t); }
+    if (IS_VAR(t)) {
+      i++; const v = t.slice(1);
+      if (env && Object.prototype.hasOwnProperty.call(env, v)) return env[v];
+      const names = env ? Object.keys(env) : [];
+      logoErr(names.length ? `I don't know :${v.toUpperCase()}. This word's inputs are ${names.map(n => ":" + n.toUpperCase()).join(" and ")}.`
+        : `:${v.toUpperCase()} works inside a word with inputs, like ${viaLine("TO POLY :SIDES")}.`);
+    }
+    if (t === "(") { i++; const v = sum(); if (toks[i++] !== ")") logoErr("I'm missing a ) in that number."); return v; }
+    if (t === "-") { i++; return -factor(); }
+    logoErr(t === undefined || t === ")" || MATH_MARKS.has(t) ? "Put a number after + - * or /, like RT 360 / 5." : `Put a number after + - * or /, like RT 360 / 5, not ${t.toUpperCase()}.`);
+  };
+  const product = () => {
+    let v = factor();
+    while (toks[i] === "*" || toks[i] === "/") {
+      const op = toks[i++], r = factor();
+      if (op === "/" && r === 0) logoErr("I can't divide by 0. Check the numbers you gave.");
+      v = op === "*" ? v * r : v / r;
+    }
+    return v;
+  };
+  const sum = () => {
+    let v = product();
+    while (toks[i] === "+" || toks[i] === "-") { const op = toks[i++], r = product(); v = op === "+" ? v + r : v - r; }
+    return v;
+  };
   const num = (cmd, dflt) => {
     const t = toks[i];
-    if (t !== undefined && /^-?\d+(\.\d+)?$/.test(t)) { i++; return Number(t); }
+    if (IS_NUM(t) && !MATH_MARKS.has(toks[i + 1])) { i++; return Number(t); }
+    if (STARTS_NUM(t)) return roundNum(sum());
     if (dflt !== undefined) return dflt;
     logoErr(`${cmd.toUpperCase()} needs a number, like ${cmd.toUpperCase()} 5.`);
+  };
+  // A call to a word with inputs: one number for each, then its lines read again with those numbers.
+  const callWith = (t, w) => {
+    const ps = w.params, need = `${t.toUpperCase()} needs ${ps.length} number${ps.length === 1 ? "" : "s"}, like ${viaLine(sampleCall(t, ps))}.`;
+    const args = ps.map(() => { if (!STARTS_NUM(toks[i])) logoErr(need); return roundNum(sum()); });
+    if (IS_NUM(toks[i]) || IS_VAR(toks[i])) logoErr(need);
+    if (ctx.depth >= LOGO_CAPS.depth) logoErr("Your words call each other too deep for me. Try fewer layers.");
+    const root = ctx.root || ctx; if (++root.fills > INPUTS.fills) logoErr("That program is too long for me to walk. Try a smaller REPEAT.");
+    let body;
+    try { body = parse(w.body || "", procs, Object.fromEntries(ps.map((v, k) => [v, args[k]])), { depth: ctx.depth + 1, fills: ctx.fills, root: ctx.root || ctx }); }
+    catch (e) { if (e instanceof LogoError && !/^Inside |too deep|too long/.test(e.message)) logoErr(`Inside ${t.toUpperCase()}: ${e.message}`); throw e; }
+    return { op: "call", name: t, args, body };
   };
   const block = stopAt => {
     const list = [];
@@ -74,7 +155,9 @@ function parse(text, procs = {}) {
         if (toks[i++] !== "]") logoErr("I'm missing a ] to close the REPEAT.");
         list.push({ op: "repeat", n, body });
       } else if (t === "[" || t === "]") logoErr("Square brackets go after REPEAT, like REPEAT 4 [FD 5 RT 90].");
-      else if (Object.prototype.hasOwnProperty.call(procs, t)) list.push({ op: "call", name: t });
+      else if (Object.prototype.hasOwnProperty.call(procs, t)) list.push(procs[t]?.params?.length ? callWith(t, procs[t]) : { op: "call", name: t });
+      else if (IS_VAR(t)) { if (!env || !Object.prototype.hasOwnProperty.call(env, t.slice(1))) { i--; factor(); } logoErr(`What should I do with ${t.toUpperCase()}? Put a word first, like FD ${t.toUpperCase()}.`); }
+      else if (MATH_MARKS.has(t)) logoErr("+ - * / and ( ) go in a number, like RT 360 / 5.");
       else if (BASE_WORDS.has(t)) logoErr(`${viaSay(t)} on its own line.`);
       else if (/^-?\d/.test(t)) { const num = t.replace(/[?!.,;:]+$/, ""); logoErr(`What should I do with ${num}? Put a word first, like FD ${num}.`); }
       // By /logo, a door's name (/logo words) points at its own command (0.8.6, Bryan's live try 12-31-2026).
@@ -120,7 +203,7 @@ const viaWord = (w, via = REPLY_VIA) => via === "slash" ? `/logo ${String(w).toL
 const viaVerb = (via = REPLY_VIA) => via === "slash" ? "Type" : "Say";
 const viaSay = (w, via = REPLY_VIA) => `${viaVerb(via)} ${viaWord(w, via)}`;
 // A Logo line to try: by /logo it goes in quotes when it has a number, since the game refuses a bare number.
-const viaTry = (code, via = REPLY_VIA) => via === "slash" ? (/\d/.test(code) ? `/logo "${code.toLowerCase()}"` : `/logo ${code.toLowerCase()}`) : code.toUpperCase();
+const viaTry = (code, via = REPLY_VIA) => via === "slash" ? (/[\d:]/.test(code) ? `/logo "${code.toLowerCase()}"` : `/logo ${code.toLowerCase()}`) : code.toUpperCase();
 
 // --- Logo lines (0.8.4) ---
 // A program read top to bottom: one move a line, and a REPEAT's moves indented under it, with its ] on a line of its own.
@@ -129,17 +212,30 @@ const viaTry = (code, via = REPLY_VIA) => via === "slash" ? (/\d/.test(code) ? `
 const LOGO_LINES = { chat: 30, box: 30, teach: 12, page: 12, indent: "  " };
 const ONE_NUMBER = new Set(["fd", "forward", "bk", "back", "backward", "rt", "right", "lt", "left", "up", "down"]);
 // text: one Logo program. procs: the words it may call. Returns [{ d, text }] (d is how deep in REPEATs), or throws LogoError.
-function logoLines(text, procs = {}) {
-  parse(text, procs);
+function logoLines(text, procs = {}, env = null) {
+  parse(text, procs, env);
   const toks = tokenize(text, procs), out = [];
-  const isNum = t => t !== undefined && /^-?\d+(\.\d+)?$/.test(t);
   let i = 0;
+  // One number as written: 5, or a sum like 360 / :SIDES (0.8.7). Returns "" when no number is there.
+  const numText = () => {
+    const got = []; let want = true, depth = 0;
+    while (i < toks.length) {
+      const t = toks[i];
+      if (want && (t === "(" || t === "-")) { if (t === "(") depth++; got.push(t); i++; continue; }
+      if (want && (IS_NUM(t) || IS_VAR(t))) { got.push(IS_VAR(t) ? t.toUpperCase() : t); i++; want = false; continue; }
+      if (!want && t === ")" && depth > 0) { depth--; got.push(t); i++; continue; }
+      if (!want && ["+", "-", "*", "/"].includes(t)) { got.push(t); i++; want = true; continue; }
+      break;
+    }
+    return got.join(" ").replace(/\( /g, "(").replace(/ \)/g, ")");
+  };
   const lay = (d, stop) => {
     while (i < toks.length && toks[i] !== stop) {
       const t = toks[i++];
-      if (ONE_NUMBER.has(t)) out.push({ d, text: isNum(toks[i]) ? `${t.toUpperCase()} ${toks[i++]}` : t.toUpperCase() });
+      if (ONE_NUMBER.has(t)) { const n = numText(); out.push({ d, text: n ? `${t.toUpperCase()} ${n}` : t.toUpperCase() }); }
       else if (t === "setpen" || t === "setpc") out.push({ d, text: `${t.toUpperCase()} ${toks[i++]}` });
-      else if (t === "repeat") { const n = toks[i++]; i++; out.push({ d, text: `REPEAT ${n} [` }); lay(d + 1, "]"); i++; out.push({ d, text: "]" }); }
+      else if (t === "repeat") { const n = numText(); i++; out.push({ d, text: `REPEAT ${n} [` }); lay(d + 1, "]"); i++; out.push({ d, text: "]" }); }
+      else if (procs[t]?.params?.length) out.push({ d, text: [t.toUpperCase(), ...procs[t].params.map(() => numText())].join(" ") });
       else out.push({ d, text: t.toUpperCase() });
     }
   };
@@ -148,8 +244,9 @@ function logoLines(text, procs = {}) {
 }
 // A taught word as lines: TO NAME, its moves one level in, then END.
 function wordLines(name, src, procs = {}) {
-  const ps = { ...procs, [name]: [] };
-  return [{ d: 0, text: `TO ${String(name).toUpperCase()}` }, ...logoLines(src, ps).map(l => ({ d: l.d + 1, text: l.text })), { d: 0, text: "END" }];
+  const { params, body } = splitParams(src), ps = { ...procs, [name]: Object.assign([], { params, body: "" }) };
+  const head = [`TO ${String(name).toUpperCase()}`, ...params.map(v => `:${v.toUpperCase()}`)].join(" ");
+  return [{ d: 0, text: head }, ...logoLines(body, ps, params.length ? sampleEnv(params) : null).map(l => ({ d: l.d + 1, text: l.text })), { d: 0, text: "END" }];
 }
 const lineText = l => `${LOGO_LINES.indent.repeat(l.d)}${l.text}`;
 // Numbered for reading, like LIST: "1: TO SQUARE". most: lines shown before "and N more lines".
@@ -180,12 +277,19 @@ const stepDir = (h, sign = 1) => { const r = h * Math.PI / 180, q = v => Math.ro
 // a beat, and a long one speeds up to finish in about 30 seconds (watch beats). A build that climbs (it lays blocks on two or more
 // levels) gives each layer about 4.5 seconds (layer beats), so you can watch the wall rise, never slower than one step a beat,
 // and the whole build stays under 2 minutes (most beats): a taller one goes faster.
-function paceOf(path) {
+// SPEED (0.8.8, Bryan's idea 12-25-2026, yes 12-31-2026): a learner sets how fast their Turtle builds, SPEED 1 to 5, kept for
+// this session only. 3 is the pace above. 1 is twice as slow (to watch it), 5 is three times as quick. Whatever the speed, a build
+// never takes more than 3 times the steps a beat it takes at 3, and never more than 2 minutes in all.
+const SPEEDS = { 1: 0.5, 2: 0.75, 3: 1, 4: 2, 5: 3 }, SPEED_USUAL = 3;
+function paceOf(path, speed = SPEED_USUAL) {
   const n = path.length; if (!n) return 1;
   const ys = new Set(); for (const c of path) if (c.draw) ys.add(c.y);
-  if (ys.size < 2) return Math.max(1, Math.ceil(n / LOGO_CAPS.watch));
-  return Math.max(1, n / Math.min(ys.size * LOGO_CAPS.layer, LOGO_CAPS.most));
+  const base = ys.size < 2 ? Math.max(1, Math.ceil(n / LOGO_CAPS.watch)) : Math.max(1, n / Math.min(ys.size * LOGO_CAPS.layer, LOGO_CAPS.most));
+  const f = SPEEDS[speed] ?? 1;
+  if (f === 1) return base;
+  return Math.min(base * 3, Math.max(base * f, n / LOGO_CAPS.most));
 }
+// "speed" alone, or "speed 4" (also "speed five"?): { cmd: "speed", n } with n a number or NaN when it isn't 1 to 5.
 
 // Walks commands from state s0. Returns { path, cells, state, clipped }: path is every cell the Turtle steps on, in order
 // ({ x, y, z, draw, block, h }); cells are the ones it draws. Throws LogoError on caps. center: the player, for the reach limit.
@@ -251,7 +355,7 @@ function runLogo(prog, s0, procs = {}, center = null) {
       } else if (c.op === "pen") s.pen = c.on;
       else if (c.op === "setpen") s.block = c.block;
       else if (c.op === "repeat") for (let k = 0; k < c.n; k++) exec(c.body, depth + 1);
-      else if (c.op === "call") exec(procs[c.name] || [], depth + 1);
+      else if (c.op === "call") exec(c.body || procs[c.name] || [], depth + 1);
     }
   };
   exec(prog, 0);
@@ -269,6 +373,7 @@ const HINTS = [
   [/\btriangle\b/, "A triangle turns three times to come home. 360 divided by 3 is what? Try REPEAT 3 [FD 8 RT ?]."],
   [/\b(stack|list|del|run|record)\b/, "Say STACK, then one line at a time. I number each one. LIST shows them, DEL 2 drops line 2, END stops, RUN plays them all."],
   [/\b(procedure|teach|define|word)\b|^to\b/, "Teach me a word: TO SQUARE, then REPEAT 4 [FD 5 RT 90], then END. Now just say SQUARE."],
+  [/\b(speed|faster|slower|quick|quicker|slow)\b/, "SPEED 1 to 5 sets how fast I build. 3 is my usual. Try SPEED 5, then build."],
   [/\brepeat\b/, "REPEAT 4 [FD 5 RT 90] does the part in brackets 4 times. Change the 4. What happens?"],
   [/\b(pen|setpen|pu|pd|penup|pendown|colou?r)\b/, "PU lifts my pen so I walk without drawing. PD puts it down. SETPEN red changes the block."],
   [/\b(angle|degrees?|360)\b/, "A full turn is 360. RT 90 is a quarter. RT 180 turns me around. What's RT 45?"],
@@ -283,13 +388,14 @@ const HINTS = [
   [/\blogo\b/, "Logo is how you talk to me: hold a scute, use it, and type FD 5 RT 90. What shape do you see in your head?"],
 ];
 const HINT_UNKNOWN = "Try it and watch my trail. Change one number.";
-const LOGO_HELP = "Hold a scute, use it, and type Logo in the box. I walk it.\nFD 5 and BK 5 walk. RT 90 and LT 90 turn. UP 2 and DOWN 2 climb.\nPU lifts my pen, PD puts it down, and SETPEN stone picks my block.\nREPEAT 4 [FD 5 RT 90] does the part in brackets 4 times.\nTO SQUARE, your lines, then END teaches me a word.\nIn chat: /logo to square, then /logo \"fd 5 rt 90\" a line at a time, then /logo end.\nSTACK records lines: LIST, DEL 2, CLEAR, END, then RUN.\nWrite a whole program in a Book and Quill, then crouch and use it, or say READ.\nUNDO, HOME, CS, and TURTLE HERE help too. Ask me with TURTLE ... or end with a ?";
+const LOGO_HELP = "Hold a scute, use it, and type Logo in the box. I walk it.\nFD 5 and BK 5 walk. RT 90 and LT 90 turn. UP 2 and DOWN 2 climb.\nPU lifts my pen, PD puts it down, and SETPEN stone picks my block.\nREPEAT 4 [FD 5 RT 90] does the part in brackets 4 times.\nTO SQUARE, your lines, then END teaches me a word.\nWords take numbers: TO POLY :SIDES, REPEAT :SIDES [FD 5 RT 360 / :SIDES], END, POLY 6.\nSPEED 1 to 5 sets how fast I build. 3 is my usual.\nIn chat: /logo to square, then /logo \"fd 5 rt 90\" a line at a time, then /logo end.\nSTACK records lines: LIST, DEL 2, CLEAR, END, then RUN.\nWrite a whole program in a Book and Quill, then crouch and use it, or say READ.\nUNDO, HOME, CS, and TURTLE HERE help too. Ask me with TURTLE ... or end with a ?";
 // /logo help (0.8.6): the chat bar's own words, every one a line a learner can type as it stands.
 const LOGO_HELP_SLASH = [
   '/logo "repeat 4 [fd 5 rt 90]" walks it now. Numbers go in quotes.',
   "/logo to square starts a word. Send each line with /logo, then /logo end saves it.",
   "/logo list shows the word so far, and /logo cancel drops it.",
   "/logo square walks your word. /words square shows it.",
+  '/logo "to poly :sides" starts a word with an input. A line with a : goes in quotes.',
 ].join("\n");
 
 function hint(text) {
@@ -305,6 +411,8 @@ function control(raw) {
   const l = String(raw || "").trim().toLowerCase().replace(/\s+/g, " ");
   if (/^turtle here[.!]?$/.test(l)) return { cmd: "here" };
   if (/^read( (my|the|your|this))?( book)?[.!]?$/.test(l)) return { cmd: "read" };
+  const sp = l.match(/^speed(?: (\S+))?[.!]?$/);
+  if (sp) return { cmd: "speed", n: sp[1] === undefined ? undefined : (/^[1-5]$/.test(sp[1]) ? Number(sp[1]) : NaN) };
   const m = l.match(/^(stack|list|run|clear|end|home|cs|clearscreen|undo|cancel)$/) || l.match(/^(del|delete) (\d+)$/);
   if (!m) return null;
   return { cmd: m[1] === "clearscreen" ? "cs" : m[1] === "delete" ? "del" : m[1], n: m[2] ? Number(m[2]) : undefined };
@@ -330,7 +438,9 @@ function route(raw, quest = {}) {
     const bad = nameProblem(to.name);
     if (bad) return { kind: "hint", text: bad };
     // A first line after the name has to be Logo, or it's chat ("to the nether"): a hint, and nothing starts recording.
-    if (to.body && !to.done) { const open = Math.max(0, openBrackets(to.body)); try { parse(to.body + " ]".repeat(open), { ...(quest.procs || {}), [to.name]: [] }); } catch { return { kind: "hint", text: TO_HELP }; } }
+    const sp = splitParams(to.body), pbad = paramProblem(sp.params);
+    if (pbad) return { kind: "hint", text: pbad };
+    if (sp.body && !to.done) { const open = Math.max(0, openBrackets(sp.body)); try { parse(sp.body + " ]".repeat(open), { ...(quest.procs || {}), [to.name]: Object.assign([], { params: sp.params, body: "" }) }, sp.params.length ? sampleEnv(sp.params) : null); } catch { return { kind: "hint", text: TO_HELP }; } }
     return { kind: "to", text: t };
   }
   const move = bareMove(l);
@@ -421,8 +531,9 @@ function bookProgram(pages, known = {}) {
       const to = parseTo(ln.text);
       if (!to) return fail(ln, "TO needs a one-word name, like TO SQUARE.");
       const bad = nameProblem(to.name); if (bad) return fail(ln, bad);
-      const NAME = to.name.toUpperCase(), body = [];
-      if (to.body) body.push({ ...ln, text: to.body });
+      const NAME = to.name.toUpperCase(), body = [], sp = splitParams(to.body), pbad = paramProblem(sp.params);
+      if (pbad) return fail(ln, pbad);
+      if (sp.body) body.push({ ...ln, text: sp.body });
       if (!to.done) {
         let closed = false;
         while (++i < lines.length) {
@@ -434,29 +545,30 @@ function bookProgram(pages, known = {}) {
         }
         if (!closed) return fail(ln, `TO ${NAME} never reached its END. Write END after its last line.`);
       }
-      words.push({ name: to.name, body });
+      words.push({ name: to.name, params: sp.params, body });
     } else if (l === "end") return fail(ln, "This END has no TO before it.");
     else if (control(ln.text)) return fail(ln, `Say ${ln.text.toUpperCase()} in the Talk box. A book holds moves and the words you teach me, like FD 5 RT 90.`);
     else top.push(ln);
   }
   // Every word in the book is known before any is read, so a word can use one written later.
-  const names = { ...known }; for (const w of words) names[w.name] = [];
+  const names = { ...known }; for (const w of words) names[w.name] = Object.assign([], { params: w.params, body: w.body.map(b => b.text).join(" ") });
   const procs = { ...known }, src = {}, order = [];
   // A REPEAT over many lines that can't be read: the problem is named at the line that holds it (0.8.4), found as the
   // first run of its lines that fails the same way once its open brackets are closed. Bracket problems stay on the REPEAT.
-  const where = (b, msg) => {
+  const where = (b, msg, env = null) => {
     const ps = b.parts || [];
     for (let k = 1; k < ps.length; k++) {
       let t = ps.slice(0, k).map(x => x.text).join(" "); const open = openBrackets(t); if (open > 0) t += " ]".repeat(open);
-      try { parse(t, names); } catch (e) { if (e instanceof LogoError && e.message === msg) return ps[k - 1]; }
+      try { parse(t, names, env); } catch (e) { if (e instanceof LogoError && e.message === msg) return ps[k - 1]; }
     }
     return b;
   };
-  const check = (b, text, inner) => { try { parse(text, names); return null; } catch (e) { if (e instanceof LogoError) return fail(where(b, e.message), inner ? `Inside ${inner}: ${e.message}` : e.message); throw e; } };
+  const check = (b, text, inner, env = null) => { try { parse(text, names, env); return null; } catch (e) { if (e instanceof LogoError) return fail(where(b, e.message, env), inner ? `Inside ${inner}: ${e.message}` : e.message); throw e; } };
   for (const w of words) {
-    for (const b of w.body) { const bad = check(b, b.text, w.name.toUpperCase()); if (bad) return bad; }
-    const text = w.body.map(b => b.text).join(" ");
-    procs[w.name] = parse(text, names); src[w.name] = text;
+    const env = w.params.length ? sampleEnv(w.params) : null;
+    for (const b of w.body) { const bad = check(b, b.text, w.name.toUpperCase(), env); if (bad) return bad; }
+    const text = withHead(w.params, w.body.map(b => b.text).join(" "));
+    procs[w.name] = parseWord(text, names, w.name); src[w.name] = text;
     if (!order.includes(w.name)) order.push(w.name);
   }
   for (const t of top) { const bad = check(t, t.text); if (bad) return bad; }
@@ -600,7 +712,7 @@ function turnOf(list, procs = {}, depth = 0) {
   for (const c of list || []) {
     if (c.op === "rt") t += c.n;
     else if (c.op === "repeat") t += c.n * turnOf(c.body, procs, depth + 1);
-    else if (c.op === "call") t += turnOf(procs[c.name], procs, depth + 1);
+    else if (c.op === "call") t += turnOf(c.body || procs[c.name], procs, depth + 1);
   }
   return t;
 }
@@ -620,4 +732,4 @@ function polyJudge({ n, total, start, end }) {
   return { found: false, dist, text: d < 1 ? "I stopped less than a block from my start. Should I turn more, or less?" : `I stopped ${d} block${d === 1 ? "" : "s"} from my start. Should I turn more, or less?` };
 }
 // --- polygon end ---
-export { LOGO_CAPS, PEN_DEFAULT, BASE_WORDS, LogoError, penBlock, tokenize, parse, parseTo, nameProblem, TO_HELP, snapHeading, stepDir, paceOf, runLogo, hint, HINT_UNKNOWN, LOGO_HELP, control, route, bareMove };
+export { LOGO_CAPS, PEN_DEFAULT, BASE_WORDS, LogoError, penBlock, tokenize, parse, parseTo, nameProblem, TO_HELP, snapHeading, stepDir, paceOf, runLogo, hint, HINT_UNKNOWN, LOGO_HELP, control, route, bareMove, splitParams, paramProblem, parseWord, withHead, sampleEnv, sampleCall };
