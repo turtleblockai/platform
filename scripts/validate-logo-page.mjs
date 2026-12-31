@@ -3,10 +3,11 @@
 // Talk box lines the page hands out rebuild the same blocks. Run: npm run validate:logo-page
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const core = await import(path.join(ROOT, "public/logo/logo-core.js"));
+// The same URL logo-run.js imports (with its ?v=), so these checks and the runner share one copy of the core, as the browser does.
+const core = await import(pathToFileURL(path.join(ROOT, "public/logo/logo-core.js")).href + ((readFileSync(path.join(ROOT, "public/logo/logo-run.js"), "utf8").match(/logo-core\.js(\?v=[^"]*)"/) || [])[1] || ""));
 const { runProgram, START, logoLink, programFromHash, PROGRAM_MAX } = await import(path.join(ROOT, "public/logo/logo-run.js"));
 const errs = []; let n = 0;
 const ok = (c, what) => { n++; if (!c) errs.push(what); };
