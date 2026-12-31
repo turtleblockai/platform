@@ -31,6 +31,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-31-answers-in-your-words",
+    date: "Dec 31, 2026",
+    title: "The Turtle answers in your words",
+    body: "On 12-31-2026 the Turtle learned to answer in the words you just typed. Version 0.8.6 brings three changes: the hints match what you type, /logo help is new, and new books open on a page that shows how to teach a word.\n\nSend Logo with /logo, and the tips come back as /logo lines, with numbers in quotes, like /logo \"fd 5\". After /logo end, the Turtle says \"I learned THING. Type /logo thing and watch.\" A word it does not know yet comes with a way to teach it: \"Teach me with /logo to jump.\" Type /logo words, and the Turtle points you to /words, which is a command of its own. The Talk to the Turtle box keeps its own words, so it still asks you to say END.\n\nType /logo help for four short lines, each one a line you can type. A new Book and Quill from /book opens on How to teach me a word, and your Logo starts on page 2. The Turtle skips its own page when it reads the book. The change was tested offline and on the preview server, and it went live on the world before noon.",
+    done: true
+  },
+  {
     id: "2026-12-31-teach-from-chat-bar",
     date: "Dec 31, 2026",
     title: "Teach the Turtle from the chat bar",
