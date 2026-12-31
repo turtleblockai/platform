@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = path.join(ROOT, "public");
 const MENU = ["/try/", "/logo/", "/builds/", "/toolkit/", "/today/", "/terraria/", "/about/", "/worldspec/", "/charter/", "/research/",
-  "/research/library/", "/build/", "/steamhamlet/", "/reeducation/", "/privacy/", "/terms/", "/disclaimer/"];
+  "/research/library/", "/build/", "/times/", "/steamhamlet/", "/reeducation/", "/privacy/", "/terms/", "/disclaimer/"];
 const TOOLS = new Set(["/today/", "/toolkit/", "/logo/", "/builds/"]);
 const UNDER13 = "The Playground is for people 13 and up, or younger learners working with a teacher or parent, who sets up and submits their work.";
 const CONTACT = 'Questions or requests about your data: <a href="mailto:privacy@turtleblockai.com">privacy@turtleblockai.com</a>';
@@ -85,7 +85,7 @@ check(/<a class="tk-cam" href="\/terraria\/"/.test(tryPage), "/try/: Turtle Cam 
 // Home leads with Turtle Logo (12-27-2026): a typed Logo line first, the drawing and the Minecraft blocks side by side,
 // run by /logo/'s own engine and views, and one next step into Minecraft. The full-screen Draw room is retired.
 const lh = (home.match(/<section id="logo-home"[\s\S]*?<\/section>/) || [""])[0];
-check(lh && home.indexOf('id="logo-home"') < home.indexOf("<h1>"), "/: Turtle Logo section leads the page, before the title");
+check(lh && home.indexOf('id="logo-home"') < home.indexOf("<h1"), "/: Turtle Logo section leads the page, before the title");
 check(/<textarea id="lh-in"[^>]*>repeat 4 \[fd 70 rt 90\]<\/textarea>/.test(lh), "/: typed Logo line starts with repeat 4 [fd 70 rt 90]");
 check(/<label class="lh-label" for="lh-in">/.test(lh), "/: the Logo line has a visible, inviting label");
 check(/id="lh-flat"/.test(lh) && /id="lh-iso"/.test(lh), "/: Logo drawing and Minecraft blocks panes");

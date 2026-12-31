@@ -17,6 +17,7 @@ GROUPS = [
     ("Read", [("/about/", "About", "The story"), ("/worldspec/", "WorldSpec", "Idea blueprints"),
               ("/charter/", "Turtle Charter", "Turtle's rules"), ("/research/", "Research", "Papers + lineage"),
               ("/research/library/", "Research Library", "The bookshelf"), ("/build/", "Build Log", "What changed"),
+              ("/times/", "The Times", "Our newsletter"),
               ("/steamhamlet/", "STEAMHAMLET", "Earlier work"), ("/reeducation/", "RE/EDUCATION", "Classroom practice")]),
     ("Fine print", [("/privacy/", "Privacy", "Your data"), ("/terms/", "Terms", "Rules of use"),
                     ("/disclaimer/", "Disclaimer", "Fine print")]),
@@ -27,7 +28,9 @@ CREDIT = ('A <a href="https://culvercitystudioworks.com/" target="_blank" rel="n
           '<a href="https://github.com/turtleblockai" target="_blank" rel="noopener noreferrer">GitHub</a> · '
           '<a href="https://orcid.org/0000-0001-6866-7280" target="_blank" rel="me noopener noreferrer">ORCID</a> · '
           '<a href="https://www.linkedin.com/in/nayrbgo/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>')
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+# Brand pass (12-31-2026): IBM Plex is self-hosted in /assets/brand.css; shell pages load no web-font service.
+# Tool pages that still name Fraunces or VT323 in their own styles keep their Google Fonts link (scripts in work/brand-1231).
+FONTS_OLD = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">')
 E = html.escape
 
@@ -84,8 +87,8 @@ def page(path, h, body, scripts="", extra_head=""):
 {head_tags(h, path=path)}
 <meta name="theme-color" content="#faf6ee">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{FONTS}
 <link rel="stylesheet" href="/assets/site.css?v={V}">
+<link rel="stylesheet" href="/assets/brand.css?v=times-1">
 {extra_head}<script src="/assets/site.js?v={V}" defer></script>
 {scripts}</head>
 <body>
