@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>The TurtleBlockAI Times, Volume 1 Number 1, Winter 2027 (draft)</title>
+<style>
+@media print { .webbar { display: none; } }
+@page {
+  size: letter;
+  margin: 0.6in 0.6in 0.7in 0.6in;
+  @bottom-left { content: "The TurtleBlockAI Times \00B7  Winter 2027"; font: italic 8pt "URW Bookman", serif; color: #444; }
+  @bottom-right { content: counter(page); font: bold 10pt "Nimbus Sans", sans-serif; }
+}
+html { font-family: "URW Bookman", "Bookman Old Style", Georgia, serif; font-size: 9.4pt; line-height: 1.32; color: #111; }
+body { margin: 0; }
+.page { break-after: page; }
+.page:last-child { break-after: auto; }
+.cols { columns: 2; column-gap: 0.32in; column-rule: 0.6pt solid #111; }
+h1, h2, h3, h4 { font-family: "Nimbus Sans", Helvetica, Arial, sans-serif; margin: 0; break-after: avoid; }
+h2 { font-size: 21pt; text-align: center; margin: 6pt 0 2pt; letter-spacing: -0.2pt; }
+h2.col { font-size: 14pt; text-align: left; margin: 0 0 5pt; column-span: none; }
+h3 { font-size: 10.6pt; margin: 9pt 0 3pt; }
+h4 { font-size: 9.4pt; margin: 7pt 0 2pt; font-style: italic; }
+p { margin: 0 0 6pt; text-align: left; hyphens: manual; orphans: 3; widows: 3; }
+.byline { text-align: center; font-family: "Nimbus Sans", sans-serif; font-style: italic; font-size: 11pt; margin: 0 0 8pt; }
+.span { column-span: all; }
+.draft { display: block; border: 1.4pt solid #111; font-family: "Nimbus Sans", sans-serif; font-weight: bold; font-size: 8.4pt; letter-spacing: 1.2pt; text-align: center; padding: 3pt 4pt; margin: 0 0 8pt; }
+.draft small { display: block; font-weight: normal; letter-spacing: 0; font-size: 7.6pt; margin-top: 1pt; }
+/* nameplate: Terrapin Times bars and nameplate, Connexion folio line */
+.nameplate { text-align: left; }
+.season { text-align: right; font-family: "Nimbus Sans", sans-serif; font-weight: bold; font-size: 9pt; margin: 0 0 2pt; }
+.bar { height: 5pt; background: #2f7d3a; }
+.np { display: flex; align-items: center; justify-content: center; gap: 12pt; padding: 4pt 0 2pt; }
+.np .w { font-family: "Nimbus Sans", sans-serif; font-weight: bold; font-style: italic; font-size: 40pt; letter-spacing: -1.4pt; line-height: 1; }
+.np img { width: 70pt; }
+.tag { font-family: "Nimbus Sans", sans-serif; font-weight: bold; font-size: 9pt; letter-spacing: 1.6pt; text-align: center; margin: 3pt 0 0; }
+.folio { display: flex; justify-content: space-between; border-top: 0.8pt solid #111; border-bottom: 0.8pt solid #111; margin: 5pt 0 4pt; padding: 2pt 0; font-size: 9.4pt; }
+/* boxes */
+.shade { background: #e4e4e4; border: 0.8pt solid #111; padding: 6pt 8pt; margin: 6pt 0 8pt; break-inside: avoid; }
+.shade h3 { margin-top: 0; }
+.box { border: 0.8pt solid #111; padding: 6pt 8pt; margin: 6pt 0 8pt; break-inside: avoid; }
+.inside table { width: 100%; border-collapse: collapse; font-size: 9.4pt; }
+.inside td { padding: 1.4pt 0; vertical-align: top; }
+.inside td.pg { text-align: right; width: 30pt; }
+.new { text-align: center; font-family: "Nimbus Sans", sans-serif; font-weight: bold; color: #2f7d3a; letter-spacing: 1pt; font-size: 8.6pt; margin: 2pt 0 1pt; }
+/* code exactly as kids type it */
+pre, code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; font-family: "Nimbus Mono PS", "Courier New", monospace; }
+pre { font-size: 8.3pt; font-weight: bold; line-height: 1.34; margin: 4pt 0 7pt 4pt; white-space: pre; break-inside: avoid; }
+code { font-weight: bold; font-size: 9.2pt; white-space: nowrap; }
+pre .note { font-family: "Nimbus Sans", sans-serif; font-weight: normal; font-size: 7.8pt; }
+.fig { text-align: center; margin: 4pt 0 8pt; break-inside: avoid; }
+.fig img { max-width: 100%; }
+.cap { font-family: "Nimbus Sans", sans-serif; font-size: 8pt; text-align: center; margin-top: 2pt; }
+.figrow { display: flex; justify-content: space-around; align-items: flex-end; gap: 6pt; }
+.figrow .fig { margin: 2pt 0 6pt; }
+ol, ul { margin: 0 0 6pt 0; padding-left: 15pt; }
+li { margin: 0 0 3pt; }
+.bio { font-style: italic; font-size: 8.6pt; }
+.log p { margin-bottom: 5pt; }
+.log b.d { font-family: "Nimbus Sans", sans-serif; }
+.cal p { margin-bottom: 6pt; }
+.cal .src { font-size: 7.8pt; word-break: break-all; }
+.colophon { background: #e4e4e4; border: 0.8pt solid #111; padding: 6pt 9pt; font-size: 8.4pt; margin-top: 8pt; column-span: all; }
+.colophon p { margin: 0 0 3pt; }
+.center { text-align: center; }
+.small { font-size: 8.4pt; }
+.footline { column-span: all; text-align: center; font-family: "Nimbus Sans", sans-serif; font-size: 8pt; color: #2f7d3a; border-top: 1pt solid #2f7d3a; margin-top: 6pt; padding-top: 2pt; }
+.ask { background:#ffe98a; font-family:'Nimbus Sans',sans-serif; font-size:8.4pt; }
+.cont { font-style: italic; font-size: 8.4pt; text-align: right; margin-top: -2pt; }
+
+@media screen {
+  html { background: #8a8a8a; font-size: 15px; }
+  body { padding: 16px 0 40px; }
+  .page { background: #fff; max-width: 8.5in; margin: 0 auto 18px; padding: 0.55in 0.6in; box-sizing: border-box; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+  .webbar { max-width: 8.5in; margin: 0 auto 12px; background: #fff3b0; border: 1px solid #111; padding: 8px 12px; font-family: "Nimbus Sans", Helvetica, Arial, sans-serif; font-size: 14px; box-sizing: border-box; }
+  .webbar a { color: #111; font-weight: bold; }
+  img { max-width: 100%; height: auto; }
+}
+@media screen and (max-width: 720px) {
+  .cols { columns: 1; column-rule: none; }
+  .page { padding: 22px 16px; }
+  .np .w { font-size: 27px; letter-spacing: -0.5px; }
+  .np img { width: 44px; }
+  .np { gap: 6px; }
+  .tag { font-size: 10px; letter-spacing: 1px; }
+  .folio { flex-direction: column; align-items: center; gap: 2px; }
+  h2 { font-size: 24px; }
+  pre { font-size: 12.5px; overflow-x: auto; }
+  code { white-space: normal; }
+  .figrow { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+<div class="webbar">DRAFT PREVIEW of Volume 1 Number 1, for review only. <a href="turtleblockai-times-v1n1.pdf">Download the print PDF</a></div>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page">
+  <div class="nameplate">
+    <div class="season">Winter 2027</div>
+    <div class="bar"></div>
+    <div class="np"><span class="w">TurtleBlockAI</span><img src="art/turtle.svg" alt="A small turtle drawn in square blocks"><span class="w">Times</span></div>
+    <div class="bar"></div>
+    <div class="tag">THE NEWSLETTER FOR LOGO PEOPLE WHO BUILD IN BLOCKS</div>
+    <div class="folio"><span>Volume 1 Number 1</span><span>A Newsletter for TurtleBlockAI Logo Users</span><span>Winter 2027</span></div>
+  </div>
+
+  <h2>The Turtle Moved Into the Blocks</h2>
+  <div class="byline">by Bryan Sanders</div>
+
+  <div class="cols">
+    <span class="draft">DRAFT FOR BRYAN<small>A draft in your voice, for you to edit before anything prints.</small></span>
+
+    <p>In 1983 I was nine years old, and a small turtle on a computer screen did exactly what I told it to do, which made it the most reasonable creature in my life; I typed FD 50, it walked fifty steps, I typed RT 90, it turned, and when the square closed on the first try I felt the way a kid feels when a magic trick works and he knows how it works, which is better than&nbsp;magic.</p>
+
+    <p>I have been teaching since 1995, long enough to see the turtle come and go and come back again in new clothes, and long enough to write a whole book asking <i>Could Minecraft Be a School?</i> (Springer, 2021). My answer then, and my answer for most schools I know, was sort of, on a good day. The good days were always the ones where kids built something, broke it, argued about why, and built it again for an audience of each&nbsp;other.</p>
+
+    <p>So here is a confession from the editor's desk: two old newsletters sit beside my keyboard as I write this. One is LEGO Dacta's <i>Connexion</i>, Volume 1 Number 2, Fall 1989, a newsletter for LEGO TC logo users, full of map measurers, steam locomotives with optosensors, and procedures you could type straight off the page. The other is the <i>Terrapin Times</i> from Fall 1991, the Logo people's newsletter out of Portland, Maine, with a teacher interview on the front, a new version announced in the right-hand column, and a page of real student survey data in the middle. Both of them treat teachers as builders and kids as people with ideas worth printing. This newsletter borrows that attitude, and its name, with&nbsp;gratitude.</p>
+
+    <p>Here is what is new. TurtleBlockAI puts a Logo turtle inside a Minecraft world, and the turtle lays real blocks wherever it walks. A kid types a Logo line, the turtle walks it, and the drawing becomes a thing you can stand inside, climb onto, and show a friend; the shape on the screen and the shape under your feet are the same shape. When it goes wrong, and it goes wrong often, the mistake is right there in the world, a wall that does not meet, a corner that overshoots, a hexagon that comes home one block late, waiting to be debugged by someone who can walk around&nbsp;it.</p>
+
+
+
+    <p class="cont">(continued on page&nbsp;2)</p>
+
+    <div class="new">NEW &#183; NEW &#183; NEW &#183; NEW</div>
+    <h3 style="text-align:center;margin-top:0">Announcing Turtle 0.8.8:<br>Words That Take Numbers, and a Speed You Pick</h3>
+    <p>On 12-31-2026 the Turtle in the world learned two things. A word can now take inputs, like <code>:SIDES</code> and <code>:SIZE</code>, so one word makes a whole family of shapes. And SPEED is a Turtle word: SPEED 1 to watch every block land, SPEED 5 for a quick build, and 3 for the usual pace. Your speed lasts for your&nbsp;session.</p>
+
+
+    <div class="shade inside">
+      <h3 class="center">Inside this issue</h3>
+      <table>
+        <tr><td>Connexions and In the World</td><td class="pg">3</td></tr>
+        <tr><td>Project: One Word, Every Polygon</td><td class="pg">4-5</td></tr>
+        <tr><td>Tinkerings: <i>A Flower Made of Polygons</i></td><td class="pg">6</td></tr>
+        <tr><td>Setup Corner</td><td class="pg">7</td></tr>
+        <tr><td>Build Log Digest</td><td class="pg">7-8</td></tr>
+        <tr><td>Calendar Connexions</td><td class="pg">8</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+  <div class="cols">
+    <p class="small"><i>(The Turtle Moved Into the Blocks, continued from page&nbsp;1)</i></p>
+    <p>This week the turtle learned the next big idea in Logo, the one that made my nine-year-old head spin: a word that takes numbers. Teach it POLY once, and POLY makes every polygon you ask for, from a triangle to a circle that is really thirty-six little sides pretending. Page 4 has the whole thing, typed the way kids type it in the chat bar, with the quotes the game insists&nbsp;on.</p>
+
+    <p>Those quotes deserve a word, because they are the most honest lesson in this issue. Minecraft reads a chat line before the turtle ever hears it, and the game's own parser trips on a bare number or a word with a colon in it, so <code>/logo&nbsp;"poly&nbsp;6&nbsp;5"</code> goes in quotes and arrives whole. Every medium has a grain, the way wood does, and kids learn more from working with the grain than from pretending it is not there; the quotes are the grain of this&nbsp;one.</p>
+
+    <h3>What the turtle is for</h3>
+    <p>Seymour Papert gave kids a turtle so they could think about thinking, by playing turtle with their own bodies before they ever typed a line. I got kids out of their chairs for Hamlet for the same reason, because a play you only read stays on the page and a play you act gets into your muscles, and a turtle that builds in a world you can walk through gets into your muscles too: you walk the hexagon, count its sides with your feet, and stand at the corner where it went wrong until you see why RT 60 is the turn that brings it&nbsp;home.</p>
+
+    <p>The Turtle in our world follows a handful of rules we hold to as firmly as any classroom rule. A kid's block always wins over the Turtle's. The Turtle answers in the words you just typed, so the tool meets the child in the language the child chose. A slash command opens a door to think through, and none of them builds for you. And what a kid makes in the world stays in the world; names, words, and books live where they were&nbsp;made.</p>
+
+    <h3>Write, read, revise, run</h3>
+    <p>The loop that made Logo matter is the loop of writing a procedure, reading it back, changing a line, and running it again, and that whole loop now lives inside the world. You can teach a word in the chat bar one line at a time, read it back one move a line with <code>/words</code>, write it into a Book and Quill, change a line there, and watch the Turtle learn the new version. It reads top to bottom, the way procedure listings looked in 1983, and the way they looked on page 4 of that 1989 <i>Connexion</i>, where a map measurer was six lines long and every one of them did something you could point&nbsp;at.</p>
+
+    <h3>Why a newsletter, in 2027</h3>
+    <p>Because the best part of those old newsletters was the mail. Teachers wrote in about what their kids built, and other teachers stole it, and the stealing was the point. A Build Log on a website tells you what changed; a newsletter tells you what happened in a room full of kids when it did. So consider this Volume 1 Number 1 an open invitation, the same one Connexion and the Times made thirty-some years ago: send us your notes, your projects, your favorite bug, and your best question, and we will print the ones that teach the rest of us&nbsp;something.</p>
+
+    <p>I am still a teacher first. I still believe a kid who can say why two different outlines land on the same blocks understands more geometry than a kid who can fill in a worksheet about it. And I still get the same jolt I got at nine, every time a square closes on the first try, except now the square is made of blocks and I can stand in the middle of&nbsp;it.</p>
+
+    <p class="bio">Bryan Sanders, Ed.D., has taught since 1995 and met the Logo turtle in 1983. He is the author of <i>Could Minecraft Be a School?</i> (Springer, 2021) and the editor of this&nbsp;newsletter.</p>
+    <div class="fig" style="margin-top:10pt"><img src="art/poly-6-5.svg" style="width:58%" alt="A hexagon of 29 black squares on a light grid, the blocks POLY 6 5 lays"><div class="cap">POLY 6 5, as the Turtle lays it: twenty-nine blocks.<br>Page 4 shows how to teach&nbsp;it.</div></div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 3 ============================== -->
+<section class="page">
+  <div class="cols">
+    <h2 class="col">Local Connexions</h2>
+    <p>This is where your classroom goes. In the old newsletters, Local Connexions carried short notes from teachers: a project, what the kids made, what surprised the teacher, and how to try it. Volume 1 Number 1 arrives before the mail does, so this first column is an open page with one note from the editor's own&nbsp;desk.</p>
+
+    <h3>From the editor's desk: a word named BOX</h3>
+    <p>On 12-30-2026 the editor sat down at a real Minecraft client on the live world and taught the Turtle a word named BOX in the Talk to the Turtle box. He opened it again with <code>/words box</code>, changed a line, and ran it, and the Turtle built the new version. Then a one-line tower word stacked squares into level lime walls straight across a river, and one CS, Logo's clear screen, took back the whole trail in a single go. Write it, read it, change it, run it again: that is the loop, and it works inside the&nbsp;world.</p>
+
+    <h3>Send us your notes</h3>
+    <p>We print short, practical notes about TurtleBlockAI in a classroom, a club, a library, or a kitchen table. A good note tells&nbsp;us:</p>
+    <ul>
+      <li>the grade or age range and the&nbsp;setting,</li>
+      <li>the Logo you typed, exactly as you typed&nbsp;it,</li>
+      <li>what the kids built, broke, and&nbsp;fixed,</li>
+      <li>and one thing you would tell the next&nbsp;teacher.</li>
+    </ul>
+    <p>Describe the work and leave the people out: we print no student names, player names, or photos of kids, and we credit teachers only with their written OK. Photos of builds are welcome. Send notes to the editor at <span class="ask">[address for Bryan to choose]</span>.</p>
+
+    <div class="shade">
+      <h3>Wanted: Logo Educator Spotlight</h3>
+      <p style="margin:0">The <i>Terrapin Times</i> opened each issue with a long conversation with one teacher about how kids used Logo in that teacher's room. We would like to do the same. If you teach with Logo in any form, turtle graphics, robots, or blocks, and would like to talk about it for a future issue, tell the editor at the address above. The interview is yours to read and change before it&nbsp;prints.</p>
+    </div>
+
+    <h2 class="col" style="margin-top:8pt">In the World</h2>
+    <p>Two new lessons are in preview now, each adapted from a LEGO Dacta lesson and credited to it by&nbsp;name:</p>
+    <p><b>At The Supermarket</b>, adapted from LEGO Dacta's <i>At The Supermarket</i>, the bar code reading activity that Connexion promised for its January&nbsp;issue.</p>
+    <p><b>What's Your Best Guess?</b>, adapted from LEGO Dacta's <i>What's Your Best&nbsp;Guess?</i></p>
+    <p>Both are in preview. We will describe them in full here once they are ready for your&nbsp;room.</p>
+
+    <div class="box">
+      <h3>Global Connexions</h3>
+      <p style="margin:0">Connexion had a Global Connexions column for Logo news from other countries. If your school uses TurtleBlockAI outside the United States, or teaches it in a language other than English, we would love a note about it for this&nbsp;column.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 4 ============================== -->
+<section class="page">
+  <h2>One Word, Every Polygon</h2>
+  <div class="byline">A hands-on project for Turtle 0.8.8</div>
+  <div class="cols">
+    <p>You can teach the Turtle one word that makes every polygon. First, a square the long way, so you can see what changes and what stays the same. Type this in the chat&nbsp;bar:</p>
+<pre>/logo "repeat 4 [fd 10 rt 90]"</pre>
+    <p>Now a hexagon. Six sides, and each turn is 360 divided by 6, which is&nbsp;60:</p>
+<pre>/logo "repeat 6 [fd 5 rt 60]"</pre>
+    <p>Look at those two lines side by side. The number of sides changes, the length of each side changes, and the turn always works out to 360 divided by the number of sides. When the same pattern shows up again and again, Logo lets you give it a name and some&nbsp;inputs.</p>
+
+    <h3>Teach POLY</h3>
+    <p>Type these four lines into the chat bar, one at a time, exactly as they look here, quotes and&nbsp;all:</p>
+<pre>/logo "to poly :sides :size"
+/logo "repeat :sides [fd :size rt 360 / :sides]"
+/logo end
+/logo "poly 6 5"</pre>
+    <p>After the first line the Turtle says it is listening for POLY with <code>:SIDES</code> and <code>:SIZE</code>. After the second it shows you POLY so far. After <code>/logo end</code> it says it learned POLY and reads the word back to you one move a line. The last line builds a hexagon: six sides, five blocks&nbsp;long.</p>
+
+    <div class="box">
+      <h3 style="margin-top:0">Why the quotes?</h3>
+      <p style="margin:0">Minecraft reads your chat line before the Turtle hears it, and the game stops at a bare number or a word with a colon. So any /logo line with a number or a <code>:</code> goes inside quotes. Letters-only lines, like <code>/logo&nbsp;end</code>, need none. Typed without quotes, <code>/logo to poly :sides :size</code> gets the game's syntax error, and the Turtle never hears&nbsp;it.</p>
+    </div>
+
+    <div class="figrow">
+      <div class="fig"><img src="art/poly-6-5.svg" style="width:120pt" alt="Hexagon of 29 blocks"><div class="cap">POLY 6 5<br>29&nbsp;blocks</div></div>
+      <div class="fig"><img src="art/poly-5-8.svg" style="width:120pt" alt="Pentagon of 36 blocks"><div class="cap">POLY 5 8<br>36&nbsp;blocks</div></div>
+    </div>
+
+    <h3>Change one number</h3>
+    <p>Now POLY is yours. Try a pentagon with longer&nbsp;sides:</p>
+<pre>/logo "poly 5 8"</pre>
+    <p>Then a triangle, a square, and something with so many sides it starts to look round. Before each one, guess how many blocks it will take, then count. Your guess and the count will not always agree, and the reason is the good part: a slanted side in blocks is a staircase, and staircases have more steps than you&nbsp;expect.</p>
+
+    <p>When you want to see the word again, type <code>/words poly</code>. The Turtle shows it one move a line, numbered, starting with <code>1: TO POLY :SIDES :SIZE</code>.</p>
+    <p class="cont">(Challenges and Teacher Notes on page&nbsp;5)</p>
+  </div>
+</section>
+
+<!-- ============================== PAGE 5 ============================== -->
+<section class="page">
+  <div class="cols">
+    <h3 style="margin-top:0">Challenges</h3>
+    <ol>
+      <li>Build POLY 3 12, a triangle. How many blocks did it take? Is it the same as three sides of&nbsp;12?</li>
+      <li>Find a POLY that comes out looking like a circle. How many sides did it take before your eyes stopped seeing&nbsp;corners?</li>
+      <li>Give POLY only one number, like <code>/logo&nbsp;"poly&nbsp;6"</code>. What does the Turtle tell you? Why does it need&nbsp;two?</li>
+      <li>The turn in POLY is <code>360 / :sides</code>. What happens with POLY 0 5? Read what the Turtle says and explain it to a&nbsp;partner.</li>
+      <li>Walk your hexagon in the world. Stand on each corner. Which way does the Turtle face when it finishes, and&nbsp;why?</li>
+    </ol>
+
+    <div class="fig"><img src="art/poly-3-12.svg" style="width:62%" alt="Triangle of 34 blocks"><div class="cap">POLY 3 12: three sides of twelve, thirty-four blocks. Count the&nbsp;corners.</div></div>
+
+    <div class="shade">
+      <h3>Teacher Notes</h3>
+      <p><b>What POLY teaches.</b> A procedure with inputs is the step after TO SQUARE: one idea, named once, used for a whole family. The big idea under it is the Total Turtle Trip, Papert's name for the fact that a closed shape turns 360 degrees in all, so each turn is 360 divided by the number of&nbsp;sides.</p>
+      <p><b>The rules POLY follows.</b> A word takes up to 3 inputs, each with a colon and letters only, like <code>:SIDES</code>. A number can be a sum: <code>+ - * /</code> and brackets work, so <code>RT 360 / :SIDES</code> is fine on any line. A call gives each input one number, in&nbsp;order.</p>
+      <p><b>What the Turtle says when it goes wrong.</b> Give POLY one number and it answers that POLY needs 2 numbers, and nothing is built. POLY 0 5 answers that it can't divide by 0 and asks you to check the numbers. A side longer than 200 gets "200 is my longest side. Try FD 200 or less." Every one of these is a chance to ask a kid to read the message out loud and say what it&nbsp;means.</p>
+      <p><b>Other ways in.</b> The same word works in the Talk to the Turtle box (hold a scute and use it) and in a Book and Quill, where <code>TO POLY :SIDES :SIZE</code> needs no quotes. Some kids like the chat bar; some like a whole program on a&nbsp;page.</p>
+      <p style="margin:0"><b>Checked against the world.</b> Every line on pages 4 to 6 was run through the Turtle's own script at version 0.8.8 and through a model of the game's chat parser, and each build was counted block by block. POLY 6 5 lays 29 blocks, POLY 5 8 lays 36, POLY 3 12 lays 34, and FLOWER 3 on page 6 lays&nbsp;41.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 6 ============================== -->
+<section class="page">
+  <h2>Tinkerings</h2>
+  <div class="byline">A Flower Made of Polygons</div>
+  <div class="cols">
+    <p>Have your students ever asked whether one word can call another? Here is a way to find out. Once the Turtle knows POLY, teach it FLOWER, a word that uses POLY over and over while it&nbsp;turns:</p>
+<pre>/logo "to flower :n"
+/logo "repeat :n [poly 6 :n rt 360 / :n]"
+/logo end
+/logo "flower 3"</pre>
+    <p>FLOWER 3 makes three hexagons, each with sides 3 long, turning a third of the way around between each one. The petals overlap, so some blocks are shared. Before you count, guess: three hexagons of 3, how many&nbsp;blocks?</p>
+
+    <div class="fig"><img src="art/flower-3.svg" style="width:70%" alt="Three overlapping hexagons of blocks, 41 in all"><div class="cap">FLOWER 3: three POLY 6 3 petals, 41 blocks once the shared ones count&nbsp;once.</div></div>
+
+    <p>Here is a question worth a whole class period. FLOWER uses POLY, so what happens to FLOWER when you teach POLY again with a new line? Try it. Teach POLY with an extra <code>fd 1</code> before <code>end</code>, then run FLOWER 3 again. The Turtle reads every word again in the order you taught them, so FLOWER always uses the newest&nbsp;POLY.</p>
+
+    <h3>Slow it down, speed it up</h3>
+    <p>Now that you have a little experience with words that call words, try changing how fast the Turtle builds.&nbsp;Type:</p>
+<pre>/logo "speed 1"
+/logo "flower 3"</pre>
+    <p>Watch every block land.&nbsp;Then:</p>
+<pre>/logo "speed 5"
+/logo "flower 3"</pre>
+    <p>Same flower, much quicker. When you are done, put it back to the usual&nbsp;pace:</p>
+<pre>/logo "speed 3"</pre>
+    <p>Some things to try with&nbsp;SPEED:</p>
+    <ul>
+      <li>At SPEED 1, can you call out the order the petals get built before the Turtle gets&nbsp;there?</li>
+      <li>Two friends at different speeds, building the same FLOWER side by side: who finishes first, and by how&nbsp;much?</li>
+      <li>Change the speed in the middle of a build. When does the new speed&nbsp;start?</li>
+    </ul>
+
+    <div class="shade">
+      <h3>Background information: what SPEED does</h3>
+      <p>SPEED takes a number from 1 to 5. Speed 3 is the usual pace. Speed 1 is twice as slow, 2 a bit slower, 4 twice as quick, and 5 three times as&nbsp;quick.</p>
+      <p>Your speed is yours alone, for this session; nothing is saved. A change waits for the next build, so a build already walking keeps the pace it started with. Type SPEED with no number and the Turtle tells you where you are. Say SPEED on a line of its&nbsp;own.</p>
+      <p style="margin:0">At any speed, a build stays gentle on the world: the Turtle never takes more than 3 times its usual steps a beat, and no build runs longer than 2 minutes in&nbsp;all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 7 ============================== -->
+<section class="page">
+  <div class="cols">
+    <h2 class="col">Setup Corner</h2>
+    <h3 style="margin-top:0">Joining the world</h3>
+    <p>TurtleBlockAI runs on a shared Minecraft world. Your teacher, club leader, or the world's host gives you the join details; this newsletter keeps them out of print, and you keep them private too. Once you are in, the Turtle works for everyone, cheats on or&nbsp;off.</p>
+
+    <h3>Your first five lines</h3>
+<pre>/turtle
+/logo help
+/logo "repeat 4 [fd 5 rt 90]"
+/words
+/book</pre>
+    <p><code>/turtle</code> shows the Turtle's doors and the version that is running. <code>/logo help</code> gives you short lines you can type. The third line walks a square. <code>/words</code> lists the words you have taught. <code>/book</code> hands you a Book and Quill to write Logo in, one a day if you don't have&nbsp;one.</p>
+
+    <h3>Teaching a word with /logo</h3>
+    <p>Start with <code>/logo to</code> and a name, send each line with <code>/logo</code>, and finish with <code>/logo end</code>. Any line with a number or a colon goes in quotes. The Turtle shows you the word so far after every line, and <code>/logo cancel</code> stops without&nbsp;saving.</p>
+
+    <h3>Reading it back with /words</h3>
+    <p><code>/words poly</code> shows one word, one move a line, numbered. Hold a Book and Quill and type <code>/words poly book</code>, and the Turtle writes the word into the book on a page of its&nbsp;own.</p>
+
+    <h3>Writing in a Book and Quill</h3>
+    <p>A new book from <code>/book</code> opens on a page called How to teach me a word, and your Logo starts on page 2. Write a whole program, or change a line of a word the Turtle wrote for you, then crouch and use the book, and the Turtle reads every page and learns the new&nbsp;version.</p>
+
+    <h2 class="col" style="margin-top:10pt">Build Log Digest</h2>
+    <p class="small"><i>Every change to TurtleBlockAI gets an entry on the Build Log at turtleblockai.com/build/. Here are the entries from 12-27-2026 to 12-31-2026, newest&nbsp;last.</i></p>
+    <div class="log">
+      <p><b class="d">12-27-2026.</b> <b>The Looby and the hall light up on the practice copy.</b> One Logo word a kid can read, EDGELIGHTS, in 23 REPEAT runs, places 364 lights, and a block check found one in every planned spot. The same check caught 5 hanging lamps over floor-edge lights, and a one-block shift fixes&nbsp;it.</p>
+      <p><b class="d">12-27-2026.</b> <b>The classroom list goes into motion.</b> The first question after every build, "What happened when you tried it?", now comes from Bryan's own teaching notebooks. Bryan made two teaching calls: enough prisms means a learner explains why two outlines land on the same blocks and invents a new pair, and the next build family is a maze you change after a friend walks&nbsp;it.</p>
+      <p><b class="d">12-27-2026.</b> <b>CLEAN: one word to wipe your Turtle's slate.</b> The spec brings back Logo's loop of try, clear, and try again. CLEAN takes back only your own Turtle's trail, and your line is its own&nbsp;undo.</p>
+      <p><b class="d">12-27-2026.</b> <b>ROAM: the Turtle wanders its own studio, and a kid's block always wins.</b> On the practice copy the Turtle roams a studio of its own, works around what players build, and hands any cell back to a kid the moment the kid breaks or places a block&nbsp;there.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PAGE 8 ============================== -->
+<section class="page">
+  <div class="cols">
+    <div class="log">
+      <p class="small"><i>(Build Log Digest,&nbsp;continued)</i></p>
+      <p><b class="d">12-27-2026.</b> <b>Turtle Cam: first footage from the practice copy.</b> Ten frames of the Turtle at work in its studio, drawn from the Turtle's own state; a kid's Logo sketch shows only as soft tiles, and the cam rests whenever a kid is&nbsp;near.</p>
+      <p><b class="d">12-27-2026.</b> <b>Type Logo. Watch it build.</b> The home page now opens on a Logo line, with the Logo drawing and the same shape in Minecraft blocks side by side, redrawn with every&nbsp;keystroke.</p>
+      <p><b class="d">12-28-2026.</b> <b>A new Next Edge.</b> The open question: can kids' cleaning, undoing, and trying again help pick what the Turtle builds and asks next? Only counts would ever leave the&nbsp;server.</p>
+      <p><b class="d">12-28-2026.</b> <b>Every page now shares a card,</b> and <b>the Turtle Cam gets a pause button</b> that says what it does, plus a still frame for anyone who asks for less&nbsp;motion.</p>
+      <p><b class="d">12-30-2026.</b> <b>Write it, open it, change it, run it again.</b> On the live world, a word named BOX was written, opened with <code>/words box</code>, changed, and run&nbsp;again.</p>
+      <p><b class="d">12-30-2026.</b> <b>The Turtle wakes up when you ask.</b> In 0.8.3 the Turtle says when it is resting, and a <code>/roam</code> during the rest wakes it at&nbsp;once.</p>
+      <p><b class="d">12-30-2026.</b> <b>Logo you can read line by line.</b> In 0.8.4, <code>/words</code> shows a word one move a line, and a Book and Quill can hold&nbsp;it.</p>
+      <p><b class="d">12-31-2026.</b> <b>Teach the Turtle from the chat bar.</b> In 0.8.5, <code>/logo</code> opens to every player, one line at a&nbsp;time.</p>
+      <p><b class="d">12-31-2026.</b> <b>The Turtle answers in your words.</b> In 0.8.6, tips come back as lines you can type, and <code>/logo help</code> is&nbsp;new.</p>
+      <p><b class="d">12-31-2026.</b> <b>Words that take numbers, and a speed you pick.</b> In 0.8.8, POLY and SPEED, the subject of pages 4 to&nbsp;6.</p>
+    </div>
+
+    <h2 class="col" style="margin-top:8pt">Calendar Connexions</h2>
+    <p class="small"><i>Here is a selection of events we knew about at press time, each checked against its organizer's own page on&nbsp;12-31-2026.</i></p>
+    <div class="cal">
+      <p><b>03-15-2027.</b> Submission deadline for Constructionism 2027: full papers, short papers, posters, workshops, and symposia, including practitioner reports. <span class="src">cyprusconferences.org/constructionism2027/call-for-abstracts</span></p>
+      <p><b>03-17-2027 to 03-20-2027.</b> Spring Forward 2027, CALIE's annual conference (formerly Spring CUE), Palm Springs Convention Center, Palm Springs, CA. Pre-conference workshops 03-17; conference 03-18 to 03-20. Opening keynote by Mitch Resnick of the MIT Media Lab. <span class="src">joincalie.org/events/forward/</span></p>
+      <p><b>06-27-2027 to 06-30-2027.</b> ISTELive 27, Thomas M. Menino Convention and Exhibition Center, Boston, MA, and online. <span class="src">conference.iste.org/2027/about/faq.php</span></p>
+      <p><b>11-10-2027 to 11-13-2027.</b> Constructionism 2027, "Constructionism Without Borders," Limassol, Cyprus. <span class="src">cyprusconferences.org/constructionism2027/call-for-abstracts</span></p>
+    </div>
+    <h3>Ongoing</h3>
+    <p>The Build Log at turtleblockai.com/build/ gets a new entry with every change to the Turtle, so the next issue's digest is already being&nbsp;written.</p>
+  </div>
+
+  <div class="colophon">
+    <p><b>The TurtleBlockAI Times</b> is a newsletter for TurtleBlockAI Logo users. Editor: Bryan Sanders,&nbsp;Ed.D.</p>
+    <p>Send editorial contributions, questions, and suggestions to the editor at <span class="ask">[address for Bryan to choose]</span>. Permission is granted to photocopy newsletter pages for non-profit educational use. Opinions expressed are those of the&nbsp;authors.</p>
+    <p style="margin:0">With thanks to two newsletters that showed the way: LEGO Dacta's <i>Connexion</i>, A Newsletter for LEGO TC logo Users (Fall 1989), and Terrapin Software's <i>Terrapin Times</i>, The Logo People's Newsletter (Fall 1991). LEGO is a trademark of the LEGO Group; Minecraft is a trademark of Mojang Synergies AB. Volume 1 Number 1, Winter&nbsp;2027.</p>
+  </div>
+</section>
+
+</body>
+</html>
