@@ -1,4 +1,4 @@
-// Turtle Logo (draft) core: copied word for word from the TurtleBlock AI world pack 0.8.5-chain
+// Turtle Logo (draft) core: copied word for word from the TurtleBlock AI world pack 0.8.6-polish
 // (turtleblockai-world, packs/turtle_bp/scripts/main.js, between "--- logo start ---" and startLogo).
 // Same tokenizer, parser, caps, and block walk the in-game Turtle uses, so the page shows what the Turtle lays.
 // Do not edit by hand: copy it again from the pack when the pack changes.
@@ -75,9 +75,11 @@ function parse(text, procs = {}) {
         list.push({ op: "repeat", n, body });
       } else if (t === "[" || t === "]") logoErr("Square brackets go after REPEAT, like REPEAT 4 [FD 5 RT 90].");
       else if (Object.prototype.hasOwnProperty.call(procs, t)) list.push({ op: "call", name: t });
-      else if (BASE_WORDS.has(t)) logoErr(`Say ${t.toUpperCase()} on its own line.`);
+      else if (BASE_WORDS.has(t)) logoErr(`${viaSay(t)} on its own line.`);
       else if (/^-?\d/.test(t)) { const num = t.replace(/[?!.,;:]+$/, ""); logoErr(`What should I do with ${num}? Put a word first, like FD ${num}.`); }
-      else logoErr(`I don't know ${t.toUpperCase()} yet. Teach me with TO ${t.toUpperCase()}, or try FD 5 RT 90.`);
+      // By /logo, a door's name (/logo words) points at its own command (0.8.6, Bryan's live try 12-31-2026).
+      else if (REPLY_VIA === "slash" && SLASH_DOORS.has(t)) logoErr(`${t.toUpperCase()} is a command of its own. Type /${t}, without /logo.`);
+      else logoErr(`I don't know ${t.toUpperCase()} yet. Teach me with ${viaWord(`to ${t}`)}, or try ${viaTry("fd 5 rt 90")}.`);
     }
     return list;
   };
@@ -109,6 +111,16 @@ function nameProblem(name) {
 const TO_HELP = "Like this: TO SQUARE, then your lines, then END.";
 // /logo TO with no name (0.8.5): one example line, nothing to fix.
 const TO_HELP_SLASH = "Like this: /logo to square";
+// 0.8.6: an instruction names what this learner types. A line that came by /logo gets "Type /logo end"; the Talk box keeps "Say END".
+// REPLY_VIA is the route of the line being answered (set by talk()); a recording's own route wins while it is open.
+let REPLY_VIA;
+// The slash commands that are doors of their own, so "/logo words" means /words.
+const SLASH_DOORS = new Set(["polygon", "words", "book", "blocks", "roam"]);
+const viaWord = (w, via = REPLY_VIA) => via === "slash" ? `/logo ${String(w).toLowerCase()}` : String(w).toUpperCase();
+const viaVerb = (via = REPLY_VIA) => via === "slash" ? "Type" : "Say";
+const viaSay = (w, via = REPLY_VIA) => `${viaVerb(via)} ${viaWord(w, via)}`;
+// A Logo line to try: by /logo it goes in quotes when it has a number, since the game refuses a bare number.
+const viaTry = (code, via = REPLY_VIA) => via === "slash" ? (/\d/.test(code) ? `/logo "${code.toLowerCase()}"` : `/logo ${code.toLowerCase()}`) : code.toUpperCase();
 
 // --- Logo lines (0.8.4) ---
 // A program read top to bottom: one move a line, and a REPEAT's moves indented under it, with its ] on a line of its own.
@@ -271,7 +283,14 @@ const HINTS = [
   [/\blogo\b/, "Logo is how you talk to me: hold a scute, use it, and type FD 5 RT 90. What shape do you see in your head?"],
 ];
 const HINT_UNKNOWN = "Try it and watch my trail. Change one number.";
-const LOGO_HELP = "Hold a scute, use it, and type Logo in the box. I walk it.\nFD 5 and BK 5 walk. RT 90 and LT 90 turn. UP 2 and DOWN 2 climb.\nPU lifts my pen, PD puts it down, and SETPEN stone picks my block.\nREPEAT 4 [FD 5 RT 90] does the part in brackets 4 times.\nTO SQUARE, your lines, then END teaches me a word.\nSTACK records lines: LIST, DEL 2, CLEAR, END, then RUN.\nWrite a whole program in a Book and Quill, then crouch and use it, or say READ.\nUNDO, HOME, CS, and TURTLE HERE help too. Ask me with TURTLE ... or end with a ?";
+const LOGO_HELP = "Hold a scute, use it, and type Logo in the box. I walk it.\nFD 5 and BK 5 walk. RT 90 and LT 90 turn. UP 2 and DOWN 2 climb.\nPU lifts my pen, PD puts it down, and SETPEN stone picks my block.\nREPEAT 4 [FD 5 RT 90] does the part in brackets 4 times.\nTO SQUARE, your lines, then END teaches me a word.\nIn chat: /logo to square, then /logo \"fd 5 rt 90\" a line at a time, then /logo end.\nSTACK records lines: LIST, DEL 2, CLEAR, END, then RUN.\nWrite a whole program in a Book and Quill, then crouch and use it, or say READ.\nUNDO, HOME, CS, and TURTLE HERE help too. Ask me with TURTLE ... or end with a ?";
+// /logo help (0.8.6): the chat bar's own words, every one a line a learner can type as it stands.
+const LOGO_HELP_SLASH = [
+  '/logo "repeat 4 [fd 5 rt 90]" walks it now. Numbers go in quotes.',
+  "/logo to square starts a word. Send each line with /logo, then /logo end saves it.",
+  "/logo list shows the word so far, and /logo cancel drops it.",
+  "/logo square walks your word. /words square shows it.",
+].join("\n");
 
 function hint(text) {
   const t = String(text).toLowerCase().replace(/^turtle[\s,:!]*/, "");
@@ -368,6 +387,16 @@ const BOOK_CAPS = { pages: 50, page: 256 };
 const WORDS_TITLE = "Words I know";
 const BOOK_IDS = new Set(["minecraft:writable_book", "minecraft:written_book"]);
 const isWordsPage = s => String(s || "").split(/\r?\n/)[0].trim().toLowerCase() === WORDS_TITLE.toLowerCase();
+// The TO and END page (0.8.6): page 1 of a book from /book. I never read its own lines as Logo, but a line a
+// learner adds on that page is read like any other. Under 256 characters, one page.
+const GUIDE_TITLE = "How to teach me a word";
+const GUIDE_PAGE = [GUIDE_TITLE, "TO SQUARE starts a word.", "Each line is a step. Nothing walks yet.", "END saves it. SQUARE walks it.",
+  "In chat, start each line with /logo.", "Numbers go in quotes:", "/logo to square", '/logo "repeat 4 [fd 5 rt 90]"', "/logo end", "I number your lines."].join("\n");
+const GUIDE_LINES = new Set(GUIDE_PAGE.split("\n").map(t => t.trim().toLowerCase()));
+const isGuidePage = s => (String(s || "").split(/\r?\n/).find(t => t.trim()) || "").trim().toLowerCase() === GUIDE_TITLE.toLowerCase();
+const isGuideLine = t => GUIDE_LINES.has(String(t).trim().toLowerCase());
+// The guide and nothing a learner wrote: a page I may keep, the same as a blank one.
+const guideOnly = s => isGuidePage(s) && String(s).split(/\r?\n/).every(t => !t.trim() || isGuideLine(t));
 const andList = names => { const a = names.map(n => n.toUpperCase()); return a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")}, and ${a.at(-1)}`; };
 const openBrackets = s => (s.match(/\[/g) || []).length - (s.match(/\]/g) || []).length;
 
@@ -375,7 +404,8 @@ const openBrackets = s => (s.match(/\[/g) || []).length - (s.match(/\]/g) || [])
 // { order, src, procs, top, topText } or { error: { page, line, msg } }, with page and line counted from 1.
 function bookProgram(pages, known = {}) {
   const raw = [];
-  (pages || []).forEach((pg, pi) => { if (isWordsPage(pg)) return; String(pg ?? "").split(/\r?\n/).forEach((t, li) => raw.push({ text: t.trim(), page: pi + 1, line: li + 1 })); });
+  (pages || []).forEach((pg, pi) => { if (isWordsPage(pg)) return; const guide = isGuidePage(pg);
+    String(pg ?? "").split(/\r?\n/).forEach((t, li) => { if (!(guide && isGuideLine(t))) raw.push({ text: t.trim(), page: pi + 1, line: li + 1 }); }); });
   const lines = [];
   for (let i = 0; i < raw.length; i++) {
     if (!raw[i].text) continue;
@@ -481,7 +511,8 @@ function putWordPages(item, name, pages) {
   const b = bookOf(item), have = bookPages(item);
   if (!b || !have) return { wrote: "nobook" };
   const n = String(name).toLowerCase();
-  const list = have.every(t => !String(t).trim()) ? [] : [...have];
+  // A blank book (or one holding only my TO and END page, kept first) is used from its first free page.
+  const list = have.every(t => !String(t).trim() || guideOnly(t)) ? have.filter(guideOnly) : [...have];
   const firstLine = t => (String(t).split(/\r?\n/).find(x => x.trim()) || "").trim().toLowerCase().replace(/\s+/g, " ");
   // The last TO NAME page wins when a book is read, so that's the one to write over.
   let at = -1, upto = -1;
@@ -535,7 +566,7 @@ function wordsAsk(pages, procs = {}) {
   const list = [...(pages || [])].map(t => String(t ?? ""));
   if (Object.prototype.hasOwnProperty.call(procs, "words")) return { pages: list, ask: false };
   for (let i = list.length - 1; i >= 0; i--) {
-    if (isWordsPage(list[i])) continue;
+    if (isWordsPage(list[i]) || guideOnly(list[i])) continue;
     const lines = list[i].split(/\r?\n/);
     let k = lines.length - 1; while (k >= 0 && !lines[k].trim()) k--;
     if (k < 0) continue;
