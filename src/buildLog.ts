@@ -31,6 +31,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-30-turtle-wakes-up",
+    date: "Dec 30, 2026",
+    title: "The Turtle wakes up when you ask",
+    body: "On 12-30-2026 Bryan walked ROAM on the live world with a real Minecraft client. The Turtle roamed its studio and built a sketch, then went still. A second /roam only answered that it was already roaming.\n\nHere is why. After each sketch, the Turtle rests for two minutes, and it rested quietly, so the pause looked like a stop.\n\nNow, in 0.8.3, the Turtle says when it is resting. A /roam during the rest wakes it at once with \"Back to roaming. I'm looking for my next idea.\" The rest also ends on time, even when nobody is nearby. The fix was tested offline and on the preview server, and it went live on the world the same afternoon.",
+    done: true
+  },
+  {
     id: "2026-12-30-write-open-change-run",
     date: "Dec 30, 2026",
     title: "Write it, open it, change it, run it again",
