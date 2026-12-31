@@ -31,6 +31,20 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2026-12-31-teach-from-chat-bar",
+    date: "Dec 31, 2026",
+    title: "Teach the Turtle from the chat bar",
+    body: "On 12-31-2026 the Turtle learned to listen in the chat bar. Version 0.8.5 opens /logo to every player, so you can teach a word one line at a time, the way Logo first taught it: /logo to thing, then /logo \"repeat 4 [fd 10 rt 90]\", then /logo end, and then /logo thing to run it.\n\nEach line brings back the word so far, stacked one line each, and a cue above the hotbar shows the Turtle is listening. END saves the word and reads it back one move a line. A line with a number goes in quotes, because the game reads a bare number first and stops the line. A whole chain runs at once in quotes too, like /logo \"repeat 4 [fd 10 rt 90] pu fd 5 pd\". Every /logo line follows the same rules as the Talk to the Turtle box.\n\nAnd /turtle now tells you which version is running. The change was tested offline and on the preview server, and it went live on the world just after midnight.",
+    done: true
+  },
+  {
+    id: "2026-12-30-logo-line-by-line",
+    date: "Dec 30, 2026",
+    title: "Logo you can read line by line",
+    body: "On 12-30-2026 Bryan asked to read Logo the way it was first written, top to bottom. Version 0.8.4 does that. Type /words and a word's name, like /words square, and the Turtle shows the word one move a line, numbered: TO SQUARE, then REPEAT 4, then FD 5 and RT 90 on lines of their own, then END. The Talk to the Turtle box opens with the same numbered lines above its field.\n\nHold a Book and Quill and type /words square book, and the Turtle writes the word into the book, one move a line, on a page of its own. Change a line in the book, crouch, and use it, and the Turtle learns the new version. Every word the Turtle learns now reads back the same way. The change was tested offline and on the preview server, and it went live on the world that night.",
+    done: true
+  },
+  {
     id: "2026-12-30-turtle-wakes-up",
     date: "Dec 30, 2026",
     title: "The Turtle wakes up when you ask",
