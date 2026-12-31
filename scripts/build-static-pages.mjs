@@ -67,12 +67,12 @@ function headFor(route, title) {
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="600">
   <meta property="og:image:height" content="315">
-  <meta property="og:image:alt" content="TurtleBlock AI — Building, exploring, and thinking together.">
+  <meta property="og:image:alt" content="A block-shelled turtle beside the TurtleBlock AI logo and the words Building, exploring, and thinking together.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(ogTitle)}">
   <meta name="twitter:description" content="${esc(desc)}">
   <meta name="twitter:image" content="${SHARE_IMAGE}">
-  <meta name="twitter:image:alt" content="TurtleBlock AI — Building, exploring, and thinking together.">
+  <meta name="twitter:image:alt" content="A block-shelled turtle beside the TurtleBlock AI logo and the words Building, exploring, and thinking together.">
   <meta itemprop="name" content="${esc(ogTitle)}">
   <meta itemprop="description" content="${esc(desc)}">
   <meta itemprop="image" content="${SHARE_IMAGE}">
