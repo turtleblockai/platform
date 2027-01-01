@@ -1,106 +1,178 @@
-                                                                                                                                     Winter 2027
+Winter 2027
 
+TurtleBlockAI
+THE
 
+NEWSLETTER
 
+Volume 1 Number 1
 
-                  TurtleBlockAI                                                                          Times
-                             THE      NEWSLETTER             FOR         LOGO   PEOPLE   WHO   BUILD     IN   BLOCKS
+FOR
 
-Volume 1 Number 1                                          A Newsletter for TurtleBlockAI Logo Users                                Winter 2027
+LOGO
 
+Times
 
-                                   The Turtle Moved Into the Blocks
-                                                                     by Bryan Sanders
+PEOPLE
 
-                        D R A F T F O R B R YA N                                  Here is what is new. TurtleBlockAI puts a Logo turtle inside
-        A draft in your voice, for you to edit before anything prints.            a Minecraft world, and the Turtle lays real blocks wherever
-                                                                                  it walks. A kid types a Logo line, the Turtle walks it, and the
-In 1983 I was nine years old, and a small turtle on a                             drawing becomes a thing you can stand inside, climb onto,
-computer screen did exactly what I told it to do, which                           and show a friend; the shape on the screen and the shape
-made it the most reasonable creature in my life; I typed FD                       under your feet are the same shape. When it goes wrong,
-50, it walked fifty steps, I typed RT 90, it turned, and when                     and it goes wrong often, the mistake is right there in the
-the square closed on the first try I felt the way a kid feels                     world, a wall that stops one block shy, a corner that
-when a magic trick works and he knows how it works,                               overshoots, a hexagon that comes home one block late,
-which is better than magic.                                                       waiting to be debugged by someone who can walk
-                                                                                  around it.
+WHO
+
+BUILD
+
+IN
+
+BLOCKS
+
+A Newsletter for TurtleBlockAI Logo Users
+
+Winter 2027
+
+The Turtle Moved Into the Blocks
+by Bryan Sanders
+D R A F T F O R B R YA N
+A draft in your voice, for you to edit before anything prints.
+
+In 1983 I was nine years old, and a small turtle on a
+computer screen did exactly what I told it to do, which
+made it the most reasonable creature in my life; I typed FD
+50, it walked fifty steps, I typed RT 90, it turned, and when
+the square closed on the first try I felt the way a kid feels
+when a magic trick works and he knows how it works,
+which is better than magic.
 I have been teaching since 1995, long enough to see the
-                                                                                                                              (continued on page 2)
 turtle come and go and come back again in new clothes,
-and long enough to write a whole book asking Could                                               NEW · NEW · NEW · NEW
-Minecraft Be a School? (Springer, 2021). My answer then, and                                   Announcing Turtle 0.8.8:
-my answer for most schools I know, was sort of, on a good                           Words That Take Numbers, and a Speed You Pick
-day. [HOLD: confirm page] The good days were always the ones
-                                                                                  On 12-31-2026 the Turtle in the world learned two things.
-where kids built something, broke it, argued about why,
-                                                                                  A word can now take inputs, like :SIDES and :SIZE, so one
-and built it again for an audience of each other.
-                                                                                  word makes a whole family of shapes. And SPEED is a
-So here is a confession from the editor's desk: two old                           Turtle word: SPEED 1 to watch every block land, SPEED 5
-newsletters sit beside my keyboard as I write this. One is                        for a quick build, and 3 for the usual pace. Your speed lasts
-LEGO Dacta's Connexion, Volume 1 Number 2, Fall 1989, a                           for your session.
+and long enough to write a whole book asking Could
+Minecraft Be a School? (Springer, 2021). The best days in
+school were always the ones where kids built something,
+broke it, argued about why, and built it again for an
+audience of each other.
+So here is a confession from the editor's desk: two old
+newsletters sit beside my keyboard as I write this. One is
+LEGO Dacta's Connexion, Volume 1 Number 2, Fall 1989, a
 newsletter for LEGO TC logo users, full of map measurers,
-trains built from bricks, a car that followed lines with an                                            Inside this issue
+trains built from bricks, a car that followed lines with an
 optosensor, and procedures you could type straight off the
-page. The other is the Terrapin Times from Fall 1991, the                           Connexions and In the World                                3
-Logo people's newsletter out of Portland, Maine, with a                             Project: One Word, Every Polygon                        4-5
-teacher interview and a new version of Logo announced on                            Tinkerings: A Flower Made of Polygons                      6
+page. The other is the Terrapin Times from Fall 1991, the
+Logo people's newsletter out of Portland, Maine, with a
+teacher interview and a new version of Logo announced on
 the front, and a page of fifth graders' UFO survey charts
-                                                                                    Setup Corner                                               7
 inside. Both of them treat teachers as builders and kids as
-people with ideas worth printing. This newsletter borrows                           Build Log Digest                                        7-8
-that attitude, and its name, with gratitude.                                        Calendar Connexions                                        8
+people with ideas worth printing. This newsletter borrows
+that attitude, and its name, with gratitude.
 
+Here is what is new. TurtleBlockAI puts a Logo turtle inside
+a Minecraft world, and the Turtle lays real blocks wherever
+it walks. A kid types a Logo line, the Turtle walks it, and the
+drawing becomes a thing you can stand inside, climb onto,
+and show a friend; the shape on the screen and the shape
+under your feet are the same shape. When it goes wrong,
+and it goes wrong often, the mistake is right there in the
+world, a wall that stops one block shy, a corner that
+overshoots, a hexagon that comes home one block late,
+waiting to be debugged by someone who can walk
+around it.
+(continued on page 2)
+NEW · NEW · NEW · NEW
 
+Announcing Turtle 0.8.8:
+Words That Take Numbers, and a Speed You Pick
+On 12-31-2026 the Turtle in the world learned two things.
+A word can now take inputs, like :SIDES and :SIZE, so one
+word makes a whole family of shapes. And SPEED is a
+Turtle word: SPEED 1 to watch every block land, SPEED 5
+for a quick build, and 3 for the usual pace. Your speed lasts
+for your session.
 
+Inside this issue
+Connexions and In the World
+Project: One Word, Every Polygon
 
-The TurtleBlockAI Times · Winter 2027                                                                                                              1
-(The Turtle Moved Into the Blocks, continued from page 1)         can teach a word in the chat bar one line at a time, read it
-                                                                  back one move a line with /words, teach it again with one
+4-5
+
+Tinkerings: A Flower Made of Polygons
+
+6
+
+Setup Corner
+
+7
+
+Build Log Digest
+
+7-8
+
+Calendar Connexions
+
+The TurtleBlockAI Times · Winter 2027
+
+3
+
+8
+
+1
+
+(The Turtle Moved Into the Blocks, continued from page 1)
+
 This week the Turtle learned the next big idea in Logo, the
-                                                                  line changed, and watch the Turtle learn the new version. It
 one that made my nine-year-old head spin: a word that
-                                                                  reads top to bottom, the way procedure listings looked in
 takes numbers. Teach it POLY once, and POLY makes every
-                                                                  1983, and the way they looked on page 4 of that 1989
 polygon you ask for, from a triangle to a circle that is really
-                                                                  Connexion, where a map measurer was six lines long and
 thirty-six little sides pretending. Page 4 has the whole
-                                                                  every one of them did something you could point at.
 thing, typed the way kids type it in the chat bar, with the
 quotes the game insists on.
-                                                                  Why a newsletter, in 2027
-Those quotes deserve a word, because they are the most            Because the best part of those old newsletters was the mail.
-honest lesson in this issue. Minecraft reads a chat line          Teachers wrote in about what their kids built, and other
-before the Turtle ever hears it, and the game's own parser        teachers stole it, and the stealing was the point. A Build Log
-trips on a bare number or a word with a colon in it, so           on a website tells you what changed; a newsletter tells you
-/logo "poly 6 5" goes in quotes and arrives whole. Every          what happened in a room full of kids when it did. So
-medium has a grain, the way wood does, and kids learn             consider this Volume 1 Number 1 an open invitation, the
-more from working with the grain than from fighting it; the       same one Connexion and the Times made thirty-some
-quotes are the grain of this one.                                 years ago: send us your notes, your projects, your favorite
-                                                                  bug, and your best question, and we will print the ones that
+Those quotes deserve a word, because they are the most
+honest lesson in this issue. Minecraft reads a chat line
+before the Turtle ever hears it, and the game's own parser
+trips on a bare number or a word with a colon in it, so
+/logo "poly 6 5" goes in quotes and arrives whole. Every
+medium has a grain, the way wood does, and kids learn
+more from working with the grain than from fighting it; the
+quotes are the grain of this one.
+
 What the turtle is for
-                                                                  teach the rest of us something.
 In the book I wrote that a school in Minecraft, done well,
-                                                                  I am still a teacher first. I still believe a kid who can say why
 “ought to begin through exploratory play from the start,”
-                                                                  two different outlines land on the same blocks understands
 and in the same breath that “No teacher would explain
-                                                                  more geometry than a kid who can fill in a worksheet about
 every rock, twig, or animal in the forest before going on a
-                                                                  it. And I still get the same jolt I got at nine, every time a
 hike.” The Turtle is the best trailhead I know. Seymour
-                                                                  square closes on the first try, except now the square is
 Papert gave kids a turtle so they could think about thinking,
-                                                                  made of blocks and I can stand in the middle of it.
 by playing turtle with their own bodies before they ever
-typed a line. I got kids out of their chairs for Hamlet for the   Bryan Sanders, Ed.D., has taught since 1995 and met the Logo turtle in
-same reason [HOLD: Bryan confirms the Hamlet story], because a    1983. He is the author of Could Minecraft Be a School? (Springer,
-play you only read stays on the page and a play you act gets      2021) and the editor of this newsletter.
-into your muscles, and a turtle that builds in a world you
-can walk through gets into your muscles too: you walk the
-hexagon, count its sides with your feet, and stand at the
-corner where it went wrong until you see why RT 60 is the
-turn that brings it home.
+typed a line. I got kids out of their chairs for Hamlet for the
+same reason, because a play you only read stays on the
+page and a play you act gets into your muscles, and a turtle
+that builds in a world you can walk through gets into your
+muscles too: you walk the hexagon, count its sides with
+your feet, and stand at the corner where it went wrong until
+you see why RT 60 is the turn that brings it home.
+
+back one move a line with /words, teach it again with one
+line changed, and watch the Turtle learn the new version. It
+reads top to bottom, the way procedure listings looked in
+1983, and the way they looked on page 4 of that 1989
+Connexion, where a map measurer was six lines long and
+every one of them did something you could point at.
+
+Why a newsletter, in 2027
+Because the best part of those old newsletters was the mail.
+Teachers wrote in about what their kids built, and other
+teachers stole it, and the stealing was the point. A Build Log
+on a website tells you what changed; a newsletter tells you
+what happened in a room full of kids when it did. So
+consider this Volume 1 Number 1 an open invitation, the
+same one Connexion and the Times made thirty-some
+years ago: send us your notes, your projects, your favorite
+bug, and your best question, and we will print the ones that
+teach the rest of us something.
+I am still a teacher first. I still believe a kid who can say why
+two different outlines land on the same blocks understands
+more geometry than a kid who can fill in a worksheet about
+it. And I still get the same jolt I got at nine, every time a
+square closes on the first try, except now the square is
+made of blocks and I can stand in the middle of it.
+Bryan Sanders, Ed.D., has taught since 1995 and met the Logo turtle in
+1983. He is the author of Could Minecraft Be a School? (Springer,
+2021) and the editor of this newsletter.
+
 The Turtle in our world follows a handful of rules we hold to
 as firmly as any classroom rule. A kid's block always wins
 over the Turtle's. The Turtle answers in the words you just
@@ -110,312 +182,434 @@ and the kid does the building. And what a kid makes in the
 world stays in the world; names, words, and books live
 where they were made.
 
-                                                                             POLY 6 5, as the Turtle lays it: twenty-nine blocks.
 Write, read, revise, run
-                                                                                       Page 4 shows how to teach it.
 The loop that made Logo matter is the loop of writing a
 procedure, reading it back, changing a line, and running it
 again, and that whole loop now lives inside the world. You
+can teach a word in the chat bar one line at a time, read it
 
+The TurtleBlockAI Times · Winter 2027
 
+POLY 6 5, as the Turtle lays it: twenty-nine blocks.
+Page 4 shows how to teach it.
 
+2
 
-The TurtleBlockAI Times · Winter 2027                                                                                                 2
 Local Connexions
-                                                                   Wanted: Logo Educator Spotlight
-This is where your classroom goes. In the old newsletters,         The Terrapin Times opened each issue with a long
-Local Connexions carried short notes from teachers: a              conversation with one teacher about how kids used
-project, what the kids made, what surprised the teacher,           Logo in that teacher's room. We would like to do the
-and how to try it. Volume 1 Number 1 arrives before the            same. If you teach with Logo in any form, turtle
-mail does, so this first column is an open page with one           graphics, robots, or blocks, and would like to talk about
-note from the editor's own desk.                                   it for a future issue, tell the editor at the address above.
-                                                                   The interview is yours to read and change before it
+This is where your classroom goes. In the old newsletters,
+Local Connexions carried short notes from teachers: a
+project, what the kids made, what surprised the teacher,
+and how to try it. Volume 1 Number 1 arrives before the
+mail does, so this first column is an open page with one
+note from the editor's own desk.
+
 From the editor's desk: a word named BOX
-                                                                   prints. We print a teacher's name only with written
-On 12-30-2026 the editor sat down at a real Minecraft              permission, and never a student's.
+On 12-30-2026 the editor sat down at a real Minecraft
 client on the live world and taught the Turtle a word named
 BOX. He opened it again with /words box, changed a line,
-and ran it, and the Turtle built the new version. Then a one-    In the World
-line tower word stacked squares into level lime walls
-                                                                 Two new lessons are in preview now, each inspired by a
+and ran it, and the Turtle built the new version. Then a oneline tower word stacked squares into level lime walls
 straight across a river, and one CS, Logo's clear screen, took
-                                                                 LEGO Dacta lesson and credited to it by name:
 back the whole trail in a single go. Write it, read it, change
-it, run it again: that is the loop, and it works inside          At the Supermarket, inspired by LEGO Dacta's At the
-the world.                                                       Supermarket, the bar code reading activity that Connexion
-                                                                 promised for its January issue.
+it, run it again: that is the loop, and it works inside
+the world.
+
 Send us your notes
-                                                                 What's Your Best Guess?, inspired by LEGO Dacta's What's
-We print short, practical notes about TurtleBlockAI in a         Your Best Guess?
+We print short, practical notes about TurtleBlockAI in a
 classroom, a club, a library, or a kitchen table. A good note
-tells us:                                                        Both are in preview. We will describe them in full here once
-                                                                 they are ready for your room.
-  • the grade or age range and the setting,
-  • the Logo you typed, exactly as you typed it,
-  • what the kids built, broke, and fixed,                         Global Connexions
-  • and one thing you would tell the next teacher.                 Connexion had a Global Connexions column for Logo
-                                                                   news from other countries. If your school uses
-Describe the work and leave the people out: we print no            TurtleBlockAI outside the United States, or teaches it in
-player names or photos of kids. Photos of builds are               a language other than English, we would love a note
-welcome. Send notes to the editor at [address for Bryan to         about it for this column.
-choose].
+tells us:
+• the grade or age range and the setting,
+• the Logo you typed, exactly as you typed it,
+• what the kids built, broke, and fixed,
+• and one thing you would tell the next teacher.
+Describe the work and leave the people out: we print no
+player names or photos of kids. Photos of builds are
+welcome. Follow the Build Log at turtleblockai.com/build/
+for how to send a note.
 
+The TurtleBlockAI Times · Winter 2027
 
+Wanted: Logo Educator Spotlight
+The Terrapin Times opened each issue with a long
+conversation with one teacher about how kids used
+Logo in that teacher's room. We would like to do the
+same. If you teach with Logo in any form, turtle
+graphics, robots, or blocks, and would like to talk about
+it for a future issue, follow the Build Log for how to
+reach the editor. The interview is yours to read and
+change before it prints. We print a teacher's name only
+with written permission, and never a student's.
 
+In the World
+Two new lessons are in preview now, each inspired by a
+LEGO Dacta lesson and credited to it by name:
+At the Supermarket, inspired by LEGO Dacta's At the
+Supermarket, the bar code reading activity that Connexion
+promised for its January issue.
+What's Your Best Guess?, inspired by LEGO Dacta's What's
+Your Best Guess?
+Both are in preview. We will describe them in full here once
+they are ready for your room.
 
-The TurtleBlockAI Times · Winter 2027                                                                                             3
-  One Word, Every Polygon                                                                                        TurtleBlockAI Logo
-                                                                                                                    ACTIVITY CARD
+Global Connexions
+Connexion had a Global Connexions column for Logo
+news from other countries. If your school uses
+TurtleBlockAI outside the United States, or teaches it in
+a language other than English, we would love a note
+about it for this column.
 
+3
 
+One Word, Every Polygon
 
+TurtleBlockAI Logo
+ACTIVITY CARD
 
-                                                  A hands-on project for Turtle 0.8.8
-    You can teach the Turtle one word that makes every
-    polygon. First, a square the long way, so you can see what
-    changes and what stays the same. Type this in the
-    chat bar:
+A hands-on project for Turtle 0.8.8
+You can teach the Turtle one word that makes every
+polygon. First, a square the long way, so you can see what
+changes and what stays the same. Type this in the
+chat bar:
+/logo "repeat 4 [fd 10 rt 90]"
 
-      /logo "repeat 4 [fd 10 rt 90]"
+Now a hexagon. Six sides, and each turn is 360 divided by
+6, which is 60:
+/logo "repeat 6 [fd 5 rt 60]"
 
-    Now a hexagon. Six sides, and each turn is 360 divided by
-    6, which is 60:
+Look at those two lines side by side. The number of sides
+changes, the length of each side changes, and the turn
+always works out to 360 divided by the number of sides.
+When the same pattern shows up again and again, Logo
+lets you give it a name and some inputs.
 
-      /logo "repeat 6 [fd 5 rt 60]"
+Teach POLY
+Type these four lines into the chat bar, one at a time,
+exactly as they look here, quotes and all:
+/logo "to poly :sides :size"
+/logo "repeat :sides [fd :size rt 360 / :sides]"
+/logo end
+/logo "poly 6 5"
 
-    Look at those two lines side by side. The number of sides                  POLY 6 5                         POLY 5 8
-    changes, the length of each side changes, and the turn                     29 blocks                        36 blocks
-    always works out to 360 divided by the number of sides.
-    When the same pattern shows up again and again, Logo
-                                                                     Change one number
-    lets you give it a name and some inputs.
-                                                                     Now POLY is yours. Try a pentagon with longer sides:
-    Teach POLY
-                                                                      /logo "poly 5 8"
-    Type these four lines into the chat bar, one at a time,
-    exactly as they look here, quotes and all:                       Then a triangle, a square, and something with so many
-                                                                     sides it starts to look round. Before each one, guess how
-      /logo "to poly :sides :size"
-                                                                     many blocks it will take, then count. Your guess and the
-      /logo "repeat :sides [fd :size rt 360 / :sides]"
-                                                                     count will not always agree, and the reason is the good
-      /logo end
-      /logo "poly 6 5"
-                                                                     part: a slanted side in blocks is a staircase, and staircases
-                                                                     have more steps than you expect.
-    After the first line the Turtle says it is listening for POLY    When you want to see the word again, type /words poly.
-    with :SIDES and :SIZE. After the second it shows you             The Turtle shows it one move a line, numbered, starting
-    POLY so far. After /logo end it says it learned POLY and         with 1: TO POLY :SIDES :SIZE.
-    reads the word back to you one move a line. The last line
-                                                                                             (Challenges and Teacher Notes on page 5)
-    builds a hexagon: six sides, five blocks long.
+After the first line the Turtle says it is listening for POLY
+with :SIDES and :SIZE. After the second it shows you
+POLY so far. After /logo end it says it learned POLY and
+reads the word back to you one move a line. The last line
+builds a hexagon: six sides, five blocks long.
 
-       Why the quotes?
-       Minecraft reads your chat line before the Turtle hears
-       it, and the game stops at a bare number or a word
-       with a colon. So any /logo line with a number or a :
-       goes inside quotes. Letters-only lines, like
-       /logo end, need none. Typed without the quotes, the
-       TO POLY line gets the game's syntax error, and the
-       Turtle never hears it.
+POLY 6 5
+29 blocks
 
+POLY 5 8
+36 blocks
 
+Change one number
+Now POLY is yours. Try a pentagon with longer sides:
+/logo "poly 5 8"
 
+Then a triangle, a square, and something with so many
+sides it starts to look round. Before each one, guess how
+many blocks it will take, then count. Your guess and the
+count will not always agree, and the reason is the good
+part: a slanted side in blocks is a staircase, and staircases
+have more steps than you expect.
+When you want to see the word again, type /words poly.
+The Turtle shows it one move a line, numbered, starting
+with 1: TO POLY :SIDES :SIZE.
+(Challenges and Teacher Notes on page 5)
 
-The TurtleBlockAI Times · Winter 2027                                                                                                   4
-  One Word, Every Polygon, continued                                                                            TurtleBlockAI Logo
-                                                                                                                  ACTIVITY CARD
+Why the quotes?
+Minecraft reads your chat line before the Turtle hears
+it, and the game stops at a bare number or a word
+with a colon. So any /logo line with a number or a :
+goes inside quotes. Letters-only lines, like
+/logo end, need none. Typed without the quotes, the
+TO POLY line gets the game's syntax error, and the
+Turtle never hears it.
 
+The TurtleBlockAI Times · Winter 2027
 
+4
 
+One Word, Every Polygon, continued
+Challenges
+1. Build POLY 3 12, a triangle. How many blocks did it
+take? Is it the same as three sides of 12?
+2. Find a POLY that comes out looking like a circle. How
+many sides did it take before your eyes stopped
+seeing corners?
+3. Give POLY only one number, like /logo "poly 6".
+What does the Turtle tell you? Why does it need two?
+4. The turn in POLY is 360 / :sides. What happens
+with POLY 0 5? Read what the Turtle says and explain
+it to a partner.
+5. Walk your hexagon in the world. Stand on each corner.
+Which way does the Turtle face when it finishes,
+and why?
 
-    Challenges
-      1. Build POLY 3 12, a triangle. How many blocks did it            Teacher Notes
-         take? Is it the same as three sides of 12?                     What POLY teaches. A procedure with inputs is the
-      2. Find a POLY that comes out looking like a circle. How          step after TO SQUARE: one idea, named once, used for
-         many sides did it take before your eyes stopped                a whole family. The big idea under it is the Total
-         seeing corners?                                                Turtle Trip, Papert's name for the fact that a closed
-                                                                        shape turns 360 degrees in all, so each turn is 360
-      3. Give POLY only one number, like /logo "poly 6".
-                                                                        divided by the number of sides.
-         What does the Turtle tell you? Why does it need two?
-      4. The turn in POLY is 360 / :sides. What happens                 The rules POLY follows. A word takes up to 3 inputs,
-         with POLY 0 5? Read what the Turtle says and explain           each with a colon and letters only, like :SIDES. A
-         it to a partner.                                               number can be a sum: + - * / and brackets work, so
-                                                                        RT 360 / :SIDES is fine on any line. A call gives
-      5. Walk your hexagon in the world. Stand on each corner.
-                                                                        each input one number, in order.
-         Which way does the Turtle face when it finishes,
-         and why?                                                       What the Turtle says when it goes wrong. Give POLY
-                                                                        one number and it answers that POLY needs 2
-                                                                        numbers, and nothing is built. POLY 0 5 answers that
-                                                                        it can't divide by 0 and asks you to check the
-                                                                        numbers. A side longer than 200 gets "200 is my
-                                                                        longest side. Try FD 200 or less." Every one of these is
-                                                                        a chance to ask a kid to read the message out loud and
-                                                                        say what it means.
-                                                                        Checked against the world. Every line on pages 4 to
-                                                                        6 was run through the Turtle's own script at version
-                                                                        0.8.8 and through a model of the game's chat parser,
-                                                                        and each build was counted block by block. POLY 6 5
-                                                                        lays 29 blocks, POLY 5 8 lays 36, POLY 3 12 lays 34,
-                                                                        and FLOWER 3 on page 6 lays 41.
+TurtleBlockAI Logo
+ACTIVITY CARD
 
+Teacher Notes
+What POLY teaches. A procedure with inputs is the
+step after TO SQUARE: one idea, named once, used for
+a whole family. The big idea under it is the Total
+Turtle Trip, Papert's name for the fact that a closed
+shape turns 360 degrees in all, so each turn is 360
+divided by the number of sides.
+The rules POLY follows. A word takes up to 3 inputs,
+each with a colon and letters only, like :SIDES. A
+number can be a sum: + - * / and brackets work, so
+RT 360 / :SIDES is fine on any line. A call gives
+each input one number, in order.
+What the Turtle says when it goes wrong. Give POLY
+one number and it answers that POLY needs 2
+numbers, and nothing is built. POLY 0 5 answers that
+it can't divide by 0 and asks you to check the
+numbers. A side longer than 200 gets "200 is my
+longest side. Try FD 200 or less." Every one of these is
+a chance to ask a kid to read the message out loud and
+say what it means.
+Checked against the world. Every line on pages 4 to
+6 was run through the Turtle's own script at version
+0.8.8 and through a model of the game's chat parser,
+and each build was counted block by block. POLY 6 5
+lays 29 blocks, POLY 5 8 lays 36, POLY 3 12 lays 34,
+and FLOWER 3 on page 6 lays 41.
 
-          POLY 3 12: three sides of twelve, thirty-four blocks. Count
-                                 the corners.
+POLY 3 12: three sides of twelve, thirty-four blocks. Count
+the corners.
 
+The TurtleBlockAI Times · Winter 2027
 
+5
 
-
-The TurtleBlockAI Times · Winter 2027                                                                                                5
-                                                            Tinkerings
-                                                        A Flower Made of Polygons
+Tinkerings
+A Flower Made of Polygons
 Have your students ever asked whether one word can call
-another? Here is a way to find out. Once the Turtle knows             Slow it down, speed it up
-POLY, teach it FLOWER, a word that uses POLY over and                 Now that you have a little experience with words that call
-over while it turns:                                                  words, try changing how fast the Turtle builds. Type:
+another? Here is a way to find out. Once the Turtle knows
+POLY, teach it FLOWER, a word that uses POLY over and
+over while it turns:
+/logo "to flower :n"
+/logo "repeat :n [poly 6 :n rt 360 / :n]"
+/logo end
+/logo "flower 3"
 
- /logo "to flower :n"                                                  /logo "speed 1"
- /logo "repeat :n [poly 6 :n rt 360 / :n]"                             /logo "flower 3"
- /logo end
- /logo "flower 3"                                                     Watch every block land. Then:
-
-FLOWER 3 makes three hexagons, each with sides 3 long,                 /logo "speed 5"
-turning a third of the way around between each one. The                /logo "flower 3"
+FLOWER 3 makes three hexagons, each with sides 3 long,
+turning a third of the way around between each one. The
 petals overlap, so some blocks are shared. Before you
-count, guess: three hexagons of 3, how many blocks?                   Same flower, much quicker. When you are done, put it back
-                                                                      to the usual pace:
+count, guess: three hexagons of 3, how many blocks?
 
-                                                                       /logo "speed 3"
+Slow it down, speed it up
+Now that you have a little experience with words that call
+words, try changing how fast the Turtle builds. Type:
+/logo "speed 1"
+/logo "flower 3"
 
-                                                                      Some things to try with SPEED:
-                                                                        • At SPEED 1, can you call out the order the petals get
-                                                                          built before the Turtle gets there?
-                                                                        • Two friends at different speeds, building the same
-                                                                          FLOWER side by side: who finishes first, and by
-                                                                          how much?
-                                                                        • Change the speed in the middle of a build. When does
-                                                                          the new speed start?
+Watch every block land. Then:
+/logo "speed 5"
+/logo "flower 3"
 
-                                                                        Background information: what SPEED does
-                                                                        SPEED takes a number from 1 to 5. Speed 3 is the usual
-    FLOWER 3: three POLY 6 3 petals, 41 blocks once the shared ones
-                                                                        pace. Speed 1 is twice as slow, 2 a bit slower, 4 twice as
-                             count once.
-                                                                        quick, and 5 three times as quick.
-Here is a question worth a whole class period. FLOWER                   Your speed is yours alone, for this session; nothing is
-uses POLY, so what happens to FLOWER when you teach                     saved. A change waits for the next build, so a build
-POLY again with a new line? Try it. Teach POLY with an                  already walking keeps the pace it started with. Type
-extra fd 1 before end, then run FLOWER 3 again. The                     SPEED with no number and the Turtle tells you where
-Turtle reads every word again in the order you taught them,             you are. Say SPEED on a line of its own.
+Same flower, much quicker. When you are done, put it back
+to the usual pace:
+/logo "speed 3"
+
+Some things to try with SPEED:
+• At SPEED 1, can you call out the order the petals get
+built before the Turtle gets there?
+• Two friends at different speeds, building the same
+FLOWER side by side: who finishes first, and by
+how much?
+• Change the speed in the middle of a build. When does
+the new speed start?
+
+Background information: what SPEED does
+FLOWER 3: three POLY 6 3 petals, 41 blocks once the shared ones
+count once.
+
+SPEED takes a number from 1 to 5. Speed 3 is the usual
+pace. Speed 1 is twice as slow, 2 a bit slower, 4 twice as
+quick, and 5 three times as quick.
+
+Here is a question worth a whole class period. FLOWER
+uses POLY, so what happens to FLOWER when you teach
+POLY again with a new line? Try it. Teach POLY with an
+extra fd 1 before end, then run FLOWER 3 again. The
+Turtle reads every word again in the order you taught them,
 so FLOWER always uses the newest POLY.
-                                                                        At any speed, a build stays gentle on the world: the
-                                                                        Turtle never takes more than 3 times its usual steps a
-                                                                        beat, and no build runs longer than 2 minutes in all.
 
+Your speed is yours alone, for this session; nothing is
+saved. A change waits for the next build, so a build
+already walking keeps the pace it started with. Type
+SPEED with no number and the Turtle tells you where
+you are. Say SPEED on a line of its own.
 
+The TurtleBlockAI Times · Winter 2027
 
+At any speed, a build stays gentle on the world: the
+Turtle never takes more than 3 times its usual steps a
+beat, and no build runs longer than 2 minutes in all.
 
-The TurtleBlockAI Times · Winter 2027                                                                                                6
+6
+
 Setup Corner
-                                                               Build Log Digest
 Joining the world
-                                                               Every change to TurtleBlockAI gets an entry on the Build Log at
-TurtleBlockAI runs on a shared Minecraft world. Your           turtleblockai.com/build/. Here are the entries from 12-27-2026 to
-teacher, club leader, or the world's host gives you the join   12-31-2026, newest last.
+TurtleBlockAI runs on a shared Minecraft world. Your
+teacher, club leader, or the world's host gives you the join
 details; this newsletter keeps them out of print, and you
-keep them private too. Once you are in, the Turtle works for   12-27-2026. The Looby and the hall light up on the
-everyone, cheats on or off.                                    practice copy. One Logo word a kid can read,
-                                                               EDGELIGHTS, in 23 REPEAT runs, places 364 lights, and a
-Your first four lines                                          block check found one in every planned spot. The same
-                                                               check caught 5 hanging lamps over floor-edge lights, and a
- /turtle                                                       one-block shift fixes it.
- /logo help
- /logo "repeat 4 [fd 5 rt 90]"                                 12-27-2026. The classroom list goes into motion. The
- /words                                                        first question after every build, "What happened when you
-                                                               tried it?", now comes from Bryan's own teaching notebooks.
-/turtle shows the Turtle's doors and the version that is       Bryan made two teaching calls: enough prisms means a
-running. /logo help gives you short lines you can type.        learner explains why two outlines land on the same blocks
-The third line walks a square. /words lists the words you      and invents a new pair, and the next build family is a maze
-have taught.                                                   you change after a friend walks it.
-                                                               12-27-2026. CLEAN: one word to wipe your Turtle's
+keep them private too. Once you are in, the Turtle works for
+everyone, cheats on or off.
+
+Your first four lines
+/turtle
+/logo help
+/logo "repeat 4 [fd 5 rt 90]"
+/words
+
+/turtle shows the Turtle's doors and the version that is
+running. /logo help gives you short lines you can type.
+The third line walks a square. /words lists the words you
+have taught.
+
 Teaching a word with /logo
-                                                               slate. The spec brings back Logo's loop of try, clear, and try
-Start with /logo to and a name, send each line with            again. CLEAN takes back only your own Turtle's trail, and
-/logo, and finish with /logo end. Any line with a number       your line is its own undo.
+Start with /logo to and a name, send each line with
+/logo, and finish with /logo end. Any line with a number
 or a colon goes in quotes. The Turtle shows you the word so
-far after every line, and /logo cancel stops                   12-27-2026. ROAM: the Turtle wanders its own studio,
-without saving.                                                and a kid's block always wins. On the practice copy the
-                                                               Turtle roams a studio of its own, works around what
-Reading it back with /words                                    players build, and hands any cell back to a kid the moment
-                                                               the kid breaks or places a block there.
+far after every line, and /logo cancel stops
+without saving.
+
+Reading it back with /words
 /words poly shows one word, one move a line, numbered.
 To change a word, teach it again with the same name, and
 the Turtle learns the new version.
 
+The TurtleBlockAI Times · Winter 2027
 
+Build Log Digest
+Every change to TurtleBlockAI gets an entry on the Build Log at
+turtleblockai.com/build/. Here are the entries from 12-27-2026 to
+12-31-2026, newest last.
 
+12-27-2026. The Looby and the hall light up on the
+practice copy. One Logo word a kid can read,
+EDGELIGHTS, in 23 REPEAT runs, places 364 lights, and a
+block check found one in every planned spot. The same
+check caught 5 hanging lamps over floor-edge lights, and a
+one-block shift fixes it.
+12-27-2026. The classroom list goes into motion. The
+first question after every build, "What happened when you
+tried it?", now comes from Bryan's own teaching notebooks.
+Bryan made two teaching calls: enough prisms means a
+learner explains why two outlines land on the same blocks
+and invents a new pair, and the next build family is a maze
+you change after a friend walks it.
+12-27-2026. CLEAN: one word to wipe your Turtle's
+slate. The spec brings back Logo's loop of try, clear, and try
+again. CLEAN takes back only your own Turtle's trail, and
+your line is its own undo.
+12-27-2026. ROAM: the Turtle wanders its own studio,
+and a kid's block always wins. On the practice copy the
+Turtle roams a studio of its own, works around what
+players build, and hands any cell back to a kid the moment
+the kid breaks or places a block there.
 
-The TurtleBlockAI Times · Winter 2027                                                                                              7
-(Build Log Digest, continued)                   12-30-2026. The Turtle wakes up                    03-17-2027 to 03-20-2027. Spring
-                                                when you ask. In 0.8.3 the Turtle says             Forward 2027, CALIE's annual
+7
+
+(Build Log Digest, continued)
+
 12-27-2026. Turtle Cam: first footage
-                                                when it is resting, and a /roam during the         conference (formerly Spring CUE), Palm
 from the practice copy. Ten frames of
-                                                rest wakes it at once.                             Springs Convention Center, Palm Springs,
 the Turtle at work in its studio, drawn
-                                                                                                   CA. Pre-conference workshops
-from the Turtle's own state; a kid's Logo       12-30-2026. Logo you can read line by
-                                                                                                   03-17-2027; conference 03-18-2027 to
-sketch shows only as soft tiles, and the        line. In 0.8.4, /words shows a word one
-                                                                                                   03-20-2027. Opening keynote by Mitch
-cam rests whenever a kid is near.               move a line, and a Book and Quill can
-                                                                                                   Resnick of the MIT Media Lab.
-12-27-2026. Type Logo. Watch it build.          hold it.
-                                                                                                   joincalie.org/events/forward/
-The home page now opens on a Logo line,         12-31-2026. Teach the Turtle from the
-with the Logo drawing and the same                                                                 06-27-2027 to 06-30-2027. ISTELive
-                                                chat bar. In 0.8.5, /logo opens to every
-shape in Minecraft blocks side by side,                                                            27, Thomas M. Menino Convention and
-                                                player, one line at a time.
-redrawn with every keystroke.                                                                      Exhibition Center, Boston, MA, and
-                                                12-31-2026. The Turtle answers in                  online. conference.iste.org/2027/about/
-12-28-2026. A new Next Edge. The                your words. In 0.8.6, tips come back as            faq.php
-open question: can kids' cleaning,              lines you can type, and /logo help
-undoing, and trying again help pick what        is new.                                            11-10-2027 to 11-13-2027.
-the Turtle builds and asks next? Only                                                              Constructionism 2027, "Constructionism
-                                                12-31-2026. Words that take numbers,               Without Borders," Limassol, Cyprus.
+from the Turtle's own state; a kid's Logo
+sketch shows only as soft tiles, and the
+cam rests whenever a kid is near.
+12-27-2026. Type Logo. Watch it build.
+The home page now opens on a Logo line,
+with the Logo drawing and the same
+shape in Minecraft blocks side by side,
+redrawn with every keystroke.
+12-28-2026. A new Next Edge. The
+open question: can kids' cleaning,
+undoing, and trying again help pick what
+the Turtle builds and asks next? Only
 counts would ever leave the server.
-                                                and a speed you pick. In 0.8.8, POLY and           cyprusconferences.org/
-12-28-2026. Every page now shares a             SPEED, the subject of pages 4 to 6.                constructionism2027/call-for-abstracts
+12-28-2026. Every page now shares a
 card, and the Turtle Cam gets a pause
-button that says what it does, plus a still     Calendar Connexions                                Ongoing
+button that says what it does, plus a still
 frame for anyone who asks for
-                                                                                                   The Build Log at turtleblockai.com/build/
-less motion.                                    Here is a selection of events we knew about at
-                                                                                                   gets a new entry with every change to the
-                                                press time, each checked against its organizer's
-12-30-2026. Write it, open it, change                                                              Turtle, so the next issue's digest is
-                                                own page on 12-31-2026.
-it, run it again. On the live world, a word                                                        already being written.
-named BOX was written, opened with              03-15-2027. Submission deadline for
-/words box, changed, and run again.             Constructionism 2027: full papers, short
-                                                papers, posters, workshops, and
-                                                symposia. cyprusconferences.org/
-                                                constructionism2027/call-for-abstracts
+less motion.
+12-30-2026. Write it, open it, change
+it, run it again. On the live world, a word
+named BOX was written, opened with
+/words box, changed, and run again.
 
+12-30-2026. The Turtle wakes up
+when you ask. In 0.8.3 the Turtle says
+when it is resting, and a /roam during the
+rest wakes it at once.
+12-30-2026. Logo you can read line by
+line. In 0.8.4, /words shows a word one
+move a line, and a Book and Quill can
+hold it.
+12-31-2026. Teach the Turtle from the
+chat bar. In 0.8.5, /logo opens to every
+player, one line at a time.
+12-31-2026. The Turtle answers in
+your words. In 0.8.6, tips come back as
+lines you can type, and /logo help
+is new.
+12-31-2026. Words that take numbers,
+and a speed you pick. In 0.8.8, POLY and
+SPEED, the subject of pages 4 to 6.
 
+03-17-2027 to 03-20-2027. Spring
+Forward 2027, CALIE's annual
+conference (formerly Spring CUE), Palm
+Springs Convention Center, Palm Springs,
+CA. Pre-conference workshops
+03-17-2027; conference 03-18-2027 to
+03-20-2027. Opening keynote by Mitch
+Resnick of the MIT Media Lab.
+joincalie.org/events/forward/
 
-  The TurtleBlockAI Times is a newsletter for TurtleBlockAI Logo users. Editor: Bryan Sanders, Ed.D.
-  Send editorial contributions, questions, and suggestions to the editor at [address for Bryan to choose]. Permission is granted to
-  photocopy newsletter pages for non-profit educational use. Opinions expressed are those of the authors.
-  With thanks to two newsletters that showed the way: LEGO Dacta's Connexion, A Newsletter for LEGO TC logo Users (Fall 1989), and the
-  Terrapin Times, The Logo People's Newsletter (Fall 1991), Terrapin Software, Inc. LEGO is a trademark of the LEGO Group; Minecraft is a
-  trademark of Mojang Synergies AB. Volume 1 Number 1, Winter 2027.
+06-27-2027 to 06-30-2027. ISTELive
+27, Thomas M. Menino Convention and
+Exhibition Center, Boston, MA, and
+online. conference.iste.org/2027/about/
+faq.php
 
+11-10-2027 to 11-13-2027.
+Constructionism 2027, "Constructionism
+Without Borders," Limassol, Cyprus.
+cyprusconferences.org/
+constructionism2027/call-for-abstracts
 
+Calendar Connexions
 
+Ongoing
 
-The TurtleBlockAI Times · Winter 2027                                                                                                       8
+Here is a selection of events we knew about at
+press time, each checked against its organizer's
+own page on 12-31-2026.
+
+The Build Log at turtleblockai.com/build/
+gets a new entry with every change to the
+Turtle, so the next issue's digest is
+already being written.
+
+03-15-2027. Submission deadline for
+Constructionism 2027: full papers, short
+papers, posters, workshops, and
+symposia. cyprusconferences.org/
+constructionism2027/call-for-abstracts
+
+The TurtleBlockAI Times is a newsletter for TurtleBlockAI Logo users. Editor: Bryan Sanders, Ed.D.
+For news, contributions, and questions, follow the Build Log at turtleblockai.com/build/. Permission is granted to photocopy newsletter
+pages for non-profit educational use. Opinions expressed are those of the authors.
+With thanks to two newsletters that showed the way: LEGO Dacta's Connexion, A Newsletter for LEGO TC logo Users (Fall 1989), and the
+Terrapin Times, The Logo People's Newsletter (Fall 1991), Terrapin Software, Inc. LEGO is a trademark of the LEGO Group; Minecraft is a
+trademark of Mojang Synergies AB. Volume 1 Number 1, Winter 2027.
+
+The TurtleBlockAI Times · Winter 2027
+
+8
+
 
