@@ -1,4 +1,4 @@
-                                                                                                                                    Winter 2027
+                                                                                                                                     Winter 2027
 
 
 
@@ -13,42 +13,42 @@ Volume 1 Number 1                                          A Newsletter for Turt
                                                                      by Bryan Sanders
 
                         D R A F T F O R B R YA N                                  Here is what is new. TurtleBlockAI puts a Logo turtle inside
-        A draft in your voice, for you to edit before anything prints.            a Minecraft world, and the turtle lays real blocks wherever
-                                                                                  it walks. A kid types a Logo line, the turtle walks it, and the
+        A draft in your voice, for you to edit before anything prints.            a Minecraft world, and the Turtle lays real blocks wherever
+                                                                                  it walks. A kid types a Logo line, the Turtle walks it, and the
 In 1983 I was nine years old, and a small turtle on a                             drawing becomes a thing you can stand inside, climb onto,
 computer screen did exactly what I told it to do, which                           and show a friend; the shape on the screen and the shape
 made it the most reasonable creature in my life; I typed FD                       under your feet are the same shape. When it goes wrong,
 50, it walked fifty steps, I typed RT 90, it turned, and when                     and it goes wrong often, the mistake is right there in the
-the square closed on the first try I felt the way a kid feels                     world, a wall that does not meet, a corner that overshoots, a
-when a magic trick works and he knows how it works,                               hexagon that comes home one block late, waiting to be
-which is better than magic.                                                       debugged by someone who can walk around it.
-                                                                                                                              (continued on page 2)
+the square closed on the first try I felt the way a kid feels                     world, a wall that stops one block shy, a corner that
+when a magic trick works and he knows how it works,                               overshoots, a hexagon that comes home one block late,
+which is better than magic.                                                       waiting to be debugged by someone who can walk
+                                                                                  around it.
 I have been teaching since 1995, long enough to see the
-turtle come and go and come back again in new clothes,                                           NEW · NEW · NEW · NEW
-and long enough to write a whole book asking Could                                             Announcing Turtle 0.8.8:
-Minecraft Be a School? (Springer, 2021). My answer then, and                        Words That Take Numbers, and a Speed You Pick
-my answer for most schools I know, was sort of, on a good
-                                                                                  On 12-31-2026 the Turtle in the world learned two things.
+                                                                                                                              (continued on page 2)
+turtle come and go and come back again in new clothes,
+and long enough to write a whole book asking Could                                               NEW · NEW · NEW · NEW
+Minecraft Be a School? (Springer, 2021). My answer then, and                                   Announcing Turtle 0.8.8:
+my answer for most schools I know, was sort of, on a good                           Words That Take Numbers, and a Speed You Pick
 day. The good days were always the ones where kids built
-                                                                                  A word can now take inputs, like :SIDES and :SIZE, so one
+                                                                                  On 12-31-2026 the Turtle in the world learned two things.
 something, broke it, argued about why, and built it again for
-                                                                                  word makes a whole family of shapes. And SPEED is a
+                                                                                  A word can now take inputs, like :SIDES and :SIZE, so one
 an audience of each other.
-                                                                                  Turtle word: SPEED 1 to watch every block land, SPEED 5
-So here is a confession from the editor's desk: two old                           for a quick build, and 3 for the usual pace. Your speed lasts
-newsletters sit beside my keyboard as I write this. One is                        for your session.
-LEGO Dacta's Connexion, Volume 1 Number 2, Fall 1989, a
-newsletter for LEGO TC logo users, full of map measurers,                                              Inside this issue
-steam locomotives with optosensors, and procedures you
-could type straight off the page. The other is the Terrapin                         Connexions and In the World                                3
-Times from Fall 1991, the Logo people's newsletter out of                           Project: One Word, Every Polygon                        4-5
-Portland, Maine, with a teacher interview on the front, a                           Tinkerings: A Flower Made of Polygons                      6
-new version announced in the right-hand column, and a
+                                                                                  word makes a whole family of shapes. And SPEED is a
+So here is a confession from the editor's desk: two old                           Turtle word: SPEED 1 to watch every block land, SPEED 5
+newsletters sit beside my keyboard as I write this. One is                        for a quick build, and 3 for the usual pace. Your speed lasts
+LEGO Dacta's Connexion, Volume 1 Number 2, Fall 1989, a                           for your session.
+newsletter for LEGO TC logo users, full of map measurers,
+steam locomotives built from bricks with an optosensor on                                              Inside this issue
+board, and procedures you could type straight off the page.
+The other is the Terrapin Times from Fall 1991, the Logo                            Connexions and In the World                                3
+people's newsletter out of Portland, Maine, with a teacher                          Project: One Word, Every Polygon                        4-5
+interview and a new version of Logo announced on the                                Tinkerings: A Flower Made of Polygons                      6
+front, and a page of fifth graders' UFO survey charts inside.
                                                                                     Setup Corner                                               7
-page of real student survey data in the middle. Both of them
-treat teachers as builders and kids as people with ideas                            Build Log Digest                                        7-8
-worth printing. This newsletter borrows that attitude, and                          Calendar Connexions                                        8
-its name, with gratitude.
+Both of them treat teachers as builders and kids as people
+with ideas worth printing. This newsletter borrows that                             Build Log Digest                                        7-8
+attitude, and its name, with gratitude.                                             Calendar Connexions                                        8
 
 
 
@@ -56,7 +56,7 @@ its name, with gratitude.
 The TurtleBlockAI Times · Winter 2027                                                                                                              1
 (The Turtle Moved Into the Blocks, continued from page 1)         Quill, change a line there, and watch the Turtle learn the
                                                                   new version. It reads top to bottom, the way procedure
-This week the turtle learned the next big idea in Logo, the
+This week the Turtle learned the next big idea in Logo, the
                                                                   listings looked in 1983, and the way they looked on page 4
 one that made my nine-year-old head spin: a word that
                                                                   of that 1989 Connexion, where a map measurer was six lines
@@ -71,45 +71,50 @@ quotes the game insists on.
                                                                   Because the best part of those old newsletters was the mail.
 Those quotes deserve a word, because they are the most            Teachers wrote in about what their kids built, and other
 honest lesson in this issue. Minecraft reads a chat line          teachers stole it, and the stealing was the point. A Build Log
-before the turtle ever hears it, and the game's own parser        on a website tells you what changed; a newsletter tells you
+before the Turtle ever hears it, and the game's own parser        on a website tells you what changed; a newsletter tells you
 trips on a bare number or a word with a colon in it, so           what happened in a room full of kids when it did. So
 /logo "poly 6 5" goes in quotes and arrives whole. Every          consider this Volume 1 Number 1 an open invitation, the
 medium has a grain, the way wood does, and kids learn             same one Connexion and the Times made thirty-some
-more from working with the grain than from pretending it          years ago: send us your notes, your projects, your favorite
-is not there; the quotes are the grain of this one.               bug, and your best question, and we will print the ones that
+more from working with the grain than from fighting it; the       years ago: send us your notes, your projects, your favorite
+quotes are the grain of this one.                                 bug, and your best question, and we will print the ones that
                                                                   teach the rest of us something.
 What the turtle is for
                                                                   I am still a teacher first. I still believe a kid who can say why
-Seymour Papert gave kids a turtle so they could think about
+In the book I wrote that a school in Minecraft, done well,
                                                                   two different outlines land on the same blocks understands
-thinking, by playing turtle with their own bodies before
+“ought to begin through exploratory play from the start,”
                                                                   more geometry than a kid who can fill in a worksheet about
-they ever typed a line. I got kids out of their chairs for
+and in the same breath that “No teacher would explain
                                                                   it. And I still get the same jolt I got at nine, every time a
-Hamlet for the same reason, because a play you only read
+every rock, twig, or animal in the forest before going on a
                                                                   square closes on the first try, except now the square is
-stays on the page and a play you act gets into your muscles,
+hike.” The Turtle is the best trailhead I know. Seymour
                                                                   made of blocks and I can stand in the middle of it.
-and a turtle that builds in a world you can walk through
-gets into your muscles too: you walk the hexagon, count its       Bryan Sanders, Ed.D., has taught since 1995 and met the Logo turtle in
-sides with your feet, and stand at the corner where it went       1983. He is the author of Could Minecraft Be a School? (Springer,
-wrong until you see why RT 60 is the turn that brings             2021) and the editor of this newsletter.
-it home.
+Papert gave kids a turtle so they could think about thinking,
+by playing turtle with their own bodies before they ever          Bryan Sanders, Ed.D., has taught since 1995 and met the Logo turtle in
+typed a line. I got kids out of their chairs for Hamlet for the   1983. He is the author of Could Minecraft Be a School? (Springer,
+same reason, because a play you only read stays on the            2021) and the editor of this newsletter.
+page and a play you act gets into your muscles, and a turtle
+that builds in a world you can walk through gets into your
+muscles too: you walk the hexagon, count its sides with
+your feet, and stand at the corner where it went wrong until
+you see why RT 60 is the turn that brings it home.
 The Turtle in our world follows a handful of rules we hold to
 as firmly as any classroom rule. A kid's block always wins
 over the Turtle's. The Turtle answers in the words you just
 typed, so the tool meets the child in the language the child
 chose. A slash command opens a door to think through,
-and none of them builds for you. And what a kid makes in
-the world stays in the world; names, words, and books live
+and the kid does the building. And what a kid makes in the
+world stays in the world; names, words, and books live
 where they were made.
 
+                                                                             POLY 6 5, as the Turtle lays it: twenty-nine blocks.
 Write, read, revise, run
+                                                                                       Page 4 shows how to teach it.
 The loop that made Logo matter is the loop of writing a
 procedure, reading it back, changing a line, and running it
 again, and that whole loop now lives inside the world. You
-                                                                             POLY 6 5, as the Turtle lays it: twenty-nine blocks.
-can teach a word in the chat bar one line at a time, read it                           Page 4 shows how to teach it.
+can teach a word in the chat bar one line at a time, read it
 back one move a line with /words, write it into a Book and
 
 
@@ -363,48 +368,52 @@ Turtle writes the word into the book on a page of its own.     and a kid's block
 
 
 The TurtleBlockAI Times · Winter 2027                                                                                              7
-(Build Log Digest, continued)                   12-30-2026. The Turtle wakes up                    symposia, including practitioner reports.
-                                                when you ask. In 0.8.3 the Turtle says             cyprusconferences.org/constructionism202
+(Build Log Digest, continued)                   12-30-2026. The Turtle wakes up                    03-17-2027 to 03-20-2027. Spring
+                                                when you ask. In 0.8.3 the Turtle says             Forward 2027, CALIE's annual
 12-27-2026. Turtle Cam: first footage
-                                                when it is resting, and a /roam during the         7/call-for-abstracts
+                                                when it is resting, and a /roam during the         conference (formerly Spring CUE), Palm
 from the practice copy. Ten frames of
-                                                rest wakes it at once.
-the Turtle at work in its studio, drawn                                                            03-17-2027 to 03-20-2027. Spring
-from the Turtle's own state; a kid's Logo       12-30-2026. Logo you can read line by              Forward 2027, CALIE's annual
-sketch shows only as soft tiles, and the        line. In 0.8.4, /words shows a word one            conference (formerly Spring CUE), Palm
-cam rests whenever a kid is near.               move a line, and a Book and Quill can              Springs Convention Center, Palm Springs,
-12-27-2026. Type Logo. Watch it build.          hold it.                                           CA. Pre-conference workshops 03-17;
-The home page now opens on a Logo line,                                                            conference 03-18 to 03-20. Opening
-                                                12-31-2026. Teach the Turtle from the
-with the Logo drawing and the same                                                                 keynote by Mitch Resnick of the MIT
+                                                rest wakes it at once.                             Springs Convention Center, Palm Springs,
+the Turtle at work in its studio, drawn
+                                                                                                   CA. Pre-conference workshops
+from the Turtle's own state; a kid's Logo       12-30-2026. Logo you can read line by
+                                                                                                   03-17-2027; conference 03-18-2027 to
+sketch shows only as soft tiles, and the        line. In 0.8.4, /words shows a word one
+                                                                                                   03-20-2027. Opening keynote by Mitch
+cam rests whenever a kid is near.               move a line, and a Book and Quill can
+                                                                                                   Resnick of the MIT Media Lab.
+12-27-2026. Type Logo. Watch it build.          hold it.
+                                                                                                   joincalie.org/events/forward/
+The home page now opens on a Logo line,         12-31-2026. Teach the Turtle from the
+with the Logo drawing and the same                                                                 06-27-2027 to 06-30-2027. ISTELive
                                                 chat bar. In 0.8.5, /logo opens to every
-shape in Minecraft blocks side by side,                                                            Media Lab. joincalie.org/events/forward/
+shape in Minecraft blocks side by side,                                                            27, Thomas M. Menino Convention and
                                                 player, one line at a time.
-redrawn with every keystroke.                                                                      06-27-2027 to 06-30-2027. ISTELive
-                                                12-31-2026. The Turtle answers in
-12-28-2026. A new Next Edge. The                your words. In 0.8.6, tips come back as            27, Thomas M. Menino Convention and
-open question: can kids' cleaning,              lines you can type, and /logo help                 Exhibition Center, Boston, MA, and
-undoing, and trying again help pick what        is new.                                            online. conference.iste.org/2027/about/
-the Turtle builds and asks next? Only                                                              faq.php
-                                                12-31-2026. Words that take numbers,
-counts would ever leave the server.                                                                11-10-2027 to 11-13-2027.
-                                                and a speed you pick. In 0.8.8, POLY and
-12-28-2026. Every page now shares a             SPEED, the subject of pages 4 to 6.                Constructionism 2027, "Constructionism
-card, and the Turtle Cam gets a pause                                                              Without Borders," Limassol, Cyprus.
-button that says what it does, plus a still     Calendar Connexions                                cyprusconferences.org/constructionism202
-                                                                                                   7/call-for-abstracts
+redrawn with every keystroke.                                                                      Exhibition Center, Boston, MA, and
+                                                12-31-2026. The Turtle answers in                  online. conference.iste.org/2027/about/
+12-28-2026. A new Next Edge. The                your words. In 0.8.6, tips come back as            faq.php
+open question: can kids' cleaning,              lines you can type, and /logo help
+undoing, and trying again help pick what        is new.                                            11-10-2027 to 11-13-2027.
+the Turtle builds and asks next? Only                                                              Constructionism 2027, "Constructionism
+                                                12-31-2026. Words that take numbers,               Without Borders," Limassol, Cyprus.
+counts would ever leave the server.
+                                                and a speed you pick. In 0.8.8, POLY and           cyprusconferences.org/
+12-28-2026. Every page now shares a             SPEED, the subject of pages 4 to 6.                constructionism2027/call-for-abstracts
+card, and the Turtle Cam gets a pause
+button that says what it does, plus a still     Calendar Connexions                                Ongoing
 frame for anyone who asks for
+                                                                                                   The Build Log at turtleblockai.com/build/
 less motion.                                    Here is a selection of events we knew about at
-                                                press time, each checked against its organizer's   Ongoing
-12-30-2026. Write it, open it, change
-                                                own page on 12-31-2026.                            The Build Log at turtleblockai.com/build/
-it, run it again. On the live world, a word
-named BOX was written, opened with                                                                 gets a new entry with every change to the
-                                                03-15-2027. Submission deadline for
-/words box, changed, and run again.                                                                Turtle, so the next issue's digest is
-                                                Constructionism 2027: full papers, short
-                                                                                                   already being written.
+                                                                                                   gets a new entry with every change to the
+                                                press time, each checked against its organizer's
+12-30-2026. Write it, open it, change                                                              Turtle, so the next issue's digest is
+                                                own page on 12-31-2026.
+it, run it again. On the live world, a word                                                        already being written.
+named BOX was written, opened with              03-15-2027. Submission deadline for
+/words box, changed, and run again.             Constructionism 2027: full papers, short
                                                 papers, posters, workshops, and
+                                                symposia. cyprusconferences.org/
+                                                constructionism2027/call-for-abstracts
 
 
 
@@ -418,5 +427,5 @@ named BOX was written, opened with                                              
 
 
 
-The TurtleBlockAI Times · Winter 2027                                                                                                      8
+The TurtleBlockAI Times · Winter 2027                                                                                                       8
 
