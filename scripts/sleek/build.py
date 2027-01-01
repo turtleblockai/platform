@@ -29,7 +29,7 @@ CREDIT = ('A <a href="https://culvercitystudioworks.com/" target="_blank" rel="n
           '<a href="https://orcid.org/0000-0001-6866-7280" target="_blank" rel="me noopener noreferrer">ORCID</a> · '
           '<a href="https://www.linkedin.com/in/nayrbgo/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>')
 # Brand pass (12-31-2026): IBM Plex is self-hosted in /assets/brand.css; shell pages load no web-font service.
-# Tool pages that still name Fraunces or VT323 in their own styles keep their Google Fonts link (scripts in work/brand-1231).
+# Tool pages (/logo/, /toolkit/, /today/, /builds/) and /lab/ moved to Plex too (12-31-2026 polish), so no page calls a web-font service.
 FONTS_OLD = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">')
 E = html.escape

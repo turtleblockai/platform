@@ -30,7 +30,7 @@
 <style>
   :root{--bg:#faf6ee;--card:#fffaf0;--border:#c9bda6;--text:#121010;--muted:#3d3630;--accent:#00635f}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 "Fraunces",Georgia,serif}
+  body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 var(--serif)}
   main{max-width:640px;margin:0 auto;padding:40px 20px 60px}
   .kicker{font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
   h1{font-size:34px;line-height:1.15;margin:10px 0 6px}
@@ -50,6 +50,15 @@
   .fun{margin-top:30px}
   footer{margin-top:36px;font-size:15px;color:var(--muted)}
   footer a{color:var(--accent)}
+/* Brand polish 12-31-2026: IBM Plex, square quiet chrome, a full tap target for the Build Log link */
+  body{font-family:var(--serif)}
+  h1,h2{font-family:var(--sans)}
+  .kicker,.label,.code,.repeat{font-family:var(--mono)}
+  .card{border-color:var(--line2);border-radius:var(--radius)}
+  .code{border:2px solid var(--tb-sig);border-radius:var(--radius)}
+  .repeat{background:var(--tb-tint);border-radius:2px}
+  footer a{display:flex;align-items:center;width:max-content;min-height:44px}
+
 </style>
 </head>
 <body>

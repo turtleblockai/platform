@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/assets/brand.css?v=times-1">
 <script src="/assets/site.js?v=sleek-1" defer></script>
 <style>
-:root{color-scheme:light;--bg:#faf6ee;--panel:#f1e9da;--card:#fffaf0;--line:#c9bda6;--line2:#8f8370;--ink:#121010;--muted:#3d3630;--teal:#00635f;--teal2:#004946;--orange:#b5651d;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--serif:"Fraunces",Georgia,serif;--pix:"VT323",ui-monospace,Menlo,monospace}
+:root{color-scheme:light;--bg:#faf6ee;--panel:#f1e9da;--card:#fffaf0;--line:#c9bda6;--line2:#8f8370;--ink:#121010;--muted:#3d3630;--teal:#00635f;--teal2:#004946;--orange:#b5651d;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--serif:"IBM Plex Serif",Georgia,serif;--pix:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);-webkit-text-size-adjust:100%}
 body{padding:0 0 env(safe-area-inset-bottom)}
@@ -86,6 +86,22 @@ textarea{flex:1;min-width:0;min-height:230px;border:0;outline:0;resize:vertical;
 .note{font:500 .8rem/1.5 var(--mono);color:#6a6058;margin:.5rem 0 0}
 .foot{margin:1.2rem 0 0;font:500 .8rem/1.5 var(--mono);color:var(--muted);border-top:1px dashed var(--line);padding-top:.7rem}
 @media (max-width:600px){.top .links{gap:.55rem;font-size:.72rem}.top a.home{font-size:1.05rem}.top img{width:28px;height:23px}h1{font-size:2.1rem}.lede{font-size:.95rem}.card{padding:.7rem}textarea{min-height:190px}}
+/* Brand polish 12-31-2026: IBM Plex heads and buttons, square quiet chrome, solid hairlines, 44 px taps */
+h1,h2,h3,.btn,.tabs button,.top a.home{font-family:var(--sans)}
+.card,.pane{border:1px solid var(--line2);border-radius:var(--radius);box-shadow:none}
+.editor,.stage,.log,.words .w,.talk .t,.read,.list,.swatch,.qrbox,.gifout img{border-radius:var(--radius)}
+.btn,.tabs button{border-radius:var(--radius);border:1px solid var(--ink)}
+.btn.go{background:var(--tb-sig);border-color:var(--tb-sig);color:#fff}
+.btn.teal{background:#fff;border-color:var(--tb-sig);color:var(--tb-deep)}
+.tabs button[aria-selected=true]{background:var(--tb-deep);border-color:var(--tb-deep);color:#fff}
+.chip{min-height:44px;border:1px solid var(--line2);border-radius:var(--radius);background:#fff;color:var(--tb-deep)}
+.draft{border:1px solid var(--tb-deep);border-radius:2px;background:var(--tb-tint);color:var(--tb-deep)}
+.foot{border-top:1px solid var(--ink)}
+.talk .t .k,.read .o{color:var(--tb-deep)}
+label.tog{min-height:44px}
+.gutter{border:0;border-right:1px solid var(--line);background:#f6f0e4;background-image:none}
+.sl input{height:44px}
+
 </style>
 </head>
 <body>

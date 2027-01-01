@@ -17,7 +17,7 @@ const CSS = `
 .tt-read button.alt{background:#fffaf0;color:#7a4a17}
 .tt-card{position:absolute;left:3.6rem;right:.5rem;bottom:.5rem;z-index:6;max-width:420px;max-height:calc(100% - 1rem);overflow:auto;background:#fffaf0;border:1.5px solid #8f8370;border-radius:14px;padding:.6rem .7rem;box-shadow:0 6px 20px rgba(18,16,16,.16);font:500 .8rem/1.45 "IBM Plex Mono",ui-monospace,monospace;color:#121010;overscroll-behavior:contain}
 .tt-card[hidden]{display:none}
-.tt-card h3{margin:0 1.8rem .35rem 0;font:700 1rem/1.2 "Fraunces",Georgia,serif}
+.tt-card h3{margin:0 1.8rem .35rem 0;font:700 1rem/1.2 "IBM Plex Sans",system-ui,sans-serif}
 .tt-x{position:absolute;right:.35rem;top:.3rem;width:34px;height:34px;border:0;background:transparent;font-size:1.2rem;cursor:pointer;color:#3d3630}
 .tt-sl{display:grid;grid-template-columns:1.4em minmax(0,1fr) 2.6em;gap:.4rem;align-items:center;font-weight:700;margin:.1rem 0}
 .tt-sl input{width:100%;height:28px}

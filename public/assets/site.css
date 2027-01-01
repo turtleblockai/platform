@@ -5,7 +5,7 @@
   --bg:#faf6ee;--card:#fffaf0;--tint:#f1e9da;--line:#d9cdb6;--line2:#8f8370;
   --text:#1d1a17;--muted:#3d3630;--soft:#44524f;--dim:#5f574f;
   --accent:#00635f;--accent-deep:#004946;--accent-tint:#e2f5f3;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --radius:14px;--measure:44rem;--head-h:56px;
   color-scheme:light;
