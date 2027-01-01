@@ -31,6 +31,13 @@ export interface BuildLogImage {
 // through the Worker. Open inquiry belongs in Next Edge, not in completed entries.
 export const BUILD_LOG_ENTRIES: BuildLogEntry[] = [
   {
+    id: "2027-01-01-how-to-send-a-note",
+    date: "Jan 01, 2027",
+    title: "How to Send a Note",
+    body: "The TurtleBlockAI Times has a mailbox. Send your notes, contributions, and questions to times@turtleblockai.com, and they come straight to the editor's desk.\n\nTell us what you built, what the Turtle surprised you with, or what you want to learn next. Volume 1 Number 1 is on its way, and your note could help shape the issues that follow.",
+    done: true
+  },
+  {
     id: "2026-12-31-words-that-take-numbers",
     date: "Dec 31, 2026",
     title: "Words that take numbers, and a speed you pick",
