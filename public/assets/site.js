@@ -1,4 +1,4 @@
-// TurtleBlock AI site menu (sleek rebuild, 12-26-2026).
+// TurtleBlockAI site menu (sleek rebuild, 12-26-2026).
 // Every page is a real page, so links just load. This file only opens and
 // closes the one menu sheet. Any element with data-sx-menu toggles it,
 // including the Menu button inside the Turtle Room on / and /try/.

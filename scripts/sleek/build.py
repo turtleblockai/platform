@@ -22,7 +22,7 @@ GROUPS = [
     ("Fine print", [("/privacy/", "Privacy", "Your data"), ("/terms/", "Terms", "Rules of use"),
                     ("/disclaimer/", "Disclaimer", "Fine print")]),
 ]
-QUICK = [("/try/", "Try It"), ("/logo/", "Logo"), ("/today/", "Quests"), ("/build/", "Build Log"), ("/research/", "Research"), ("/about/", "About")]
+QUICK = [("/try/", "Try It"), ("/logo/", "Logo"), ("/today/", "Discovery Quests"), ("/build/", "Build Log"), ("/research/", "Research"), ("/about/", "About")]
 CREDIT = ('A <a href="https://culvercitystudioworks.com/" target="_blank" rel="noopener noreferrer">Culver City Studio Works</a> project, led by '
           '<a href="https://read.bryansanders.com" target="_blank" rel="noopener noreferrer">Dr. Bryan P. Sanders</a> · '
           '<a href="https://github.com/turtleblockai" target="_blank" rel="noopener noreferrer">GitHub</a> · '
@@ -46,7 +46,7 @@ def header(path):
     quick = "".join(f'<a href="{h}"{cur(h, path)}>{t}</a>' for h, t in QUICK)
     return (f'<a class="skip" href="#main">Skip to content</a>\n'
             f'<header class="sx-head"><div class="sx-bar">'
-            f'<a class="sx-brand" href="/"{cur("/", path)}><img src="/assets/turtleblock-mark.svg" alt="" width="34" height="34"><span>TurtleBlock AI</span></a>'
+            f'<a class="sx-brand" href="/"{cur("/", path)}><img src="/assets/turtleblock-mark.svg" alt="" width="34" height="34"><span>TurtleBlockAI</span></a>'
             f'<nav class="sx-quick" aria-label="Main">{quick}</nav>'
             f'<button class="sx-menubtn" type="button" aria-expanded="false" aria-controls="sx-menu" data-sx-menu>Menu</button>'
             f'</div></header>\n' + menu(path))
@@ -176,7 +176,7 @@ TALK_PANEL = (
     '<form class="tk-form" autocomplete="off"><label class="tk-label" for="tk-in">Describe a place to build in Minecraft</label>'
     '<textarea id="tk-in" class="tk-in" rows="1" enterkeyhint="send" placeholder="Describe a place to build in Minecraft…"></textarea>'
     '<button class="tk-send" type="submit" disabled>Send</button></form>'
-    '<label class="tk-consent"><input type="checkbox"><span>I understand that my submissions may be retained and used for TurtleBlock AI research, '
+    '<label class="tk-consent"><input type="checkbox"><span>I understand that my submissions may be retained and used for TurtleBlockAI research, '
     'evaluation, improvement, and future research or evaluation datasets under the <a href="/privacy/">Privacy Notice</a>. '
     f'I will not submit personal or sensitive information. {UNDER13}</span></label>'
     '<p class="tk-try">Try: <code>a library on a cliff where every floor holds a different season</code></p>'

@@ -11,6 +11,7 @@
     "validate:static-pages": "node scripts/validate-static-pages.mjs",
     "validate:menu": "node scripts/validate-menu.mjs",
     "validate:sleek": "node scripts/validate-sleek.mjs",
+    "validate:brand-name": "node scripts/validate-brand-name.mjs",
     "validate:next-edge": "node scripts/validate-next-edge.mjs",
     "validate:learner-verification": "node scripts/validate-learner-verification.mjs",
     "validate:world-evidence": "node scripts/validate-world-evidence-envelope.mjs",

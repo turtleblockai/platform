@@ -28,17 +28,17 @@ const SOCIAL_DESCRIPTION = "An educational research platform investigating const
 const RAIL_SUMMARIES: Record<string, string> = {
   home: "We built a place to build places: learner ideas become persistent, revisable worlds through dialogue, construction, experience, and reflection.",
   try: "Talk with Turtle, shape a WorldSpec, export it into Minecraft, enter what was built, then revise the world through dialogue.",
-  about: "TurtleBlock AI continues decades of educational practice connecting learner agency, construction, research, dialogue, computational environments, and human–machine collaboration.",
+  about: "TurtleBlockAI continues decades of educational practice connecting learner agency, construction, research, dialogue, computational environments, and human–machine collaboration.",
   worldspec: "WorldSpec preserves learner meaning as a persistent, inspectable representation that can move between dialogue, Minecraft construction, experience, and revision.",
   charter: "The Turtle Charter keeps the learner in control: Turtle may collaborate, question, suggest, and build, but meaning and judgment remain human.",
-  research: "The research lineage connects Logo, experimental teaching, Critical Techno Constructivism, Minecraft, custom agents, Sunshine Machine, co-active emergence, and TurtleBlock AI.",
-  build: "The Build Log records working infrastructure, reversals, research decisions, and the next edge as TurtleBlock AI is built in public.",
+  research: "The research lineage connects Logo, experimental teaching, Critical Techno Constructivism, Minecraft, custom agents, Sunshine Machine, co-active emergence, and TurtleBlockAI.",
+  build: "The Build Log records working infrastructure, reversals, research decisions, and the next edge as TurtleBlockAI is built in public.",
   steamhamlet: "STEAMHAMLET is the earlier room of possibilities: ideas become manipulable objects, environments generate inquiry, and experience changes the representation.",
-  reeducation: "RE/EDUCATION is where TurtleBlock AI is field-tested in live teaching, research, school design, and technical experimentation.",
+  reeducation: "RE/EDUCATION is where TurtleBlockAI is field-tested in live teaching, research, school design, and technical experimentation.",
   privacy: "Turtle conversations are private by default; research capture, provenance, redaction, consent, and intentional publication are designed as explicit boundaries.",
-  disclaimer: "TurtleBlock AI is experimental software: outputs can be wrong, integrations can fail, and consequential decisions still require human judgment.",
+  disclaimer: "TurtleBlockAI is experimental software: outputs can be wrong, integrations can fail, and consequential decisions still require human judgment.",
   terraria: "Turtle Terraria contains multiple bounded research habitats where human, Turtle, synthetic, world, and scholarly traces can cohabitate without losing provenance.",
-  terms: "These terms define experimental use, learner responsibility, acceptable conduct, data boundaries, third-party services, and the limits of TurtleBlock AI."
+  terms: "These terms define experimental use, learner responsibility, acceptable conduct, data boundaries, third-party services, and the limits of TurtleBlockAI."
 };
 
 function routeKeyFromPath(pathname: string) {
@@ -84,13 +84,13 @@ function applySocialMetadata(html: string, pageUrl: string) {
   if (html.includes('property="og:title"')) return html;
   const meta = [
     '<meta property="og:type" content="website">',
-    '<meta property="og:title" content="TurtleBlock AI">',
+    '<meta property="og:title" content="TurtleBlockAI">',
     `<meta property="og:description" content="${SOCIAL_DESCRIPTION}">`,
     `<meta property="og:url" content="${pageUrl}">`,
     '<meta property="og:image" content="https://turtleblockai.com/assets/turtleblock-mark.svg">',
-    '<meta property="og:image:alt" content="TurtleBlock AI logo">',
+    '<meta property="og:image:alt" content="TurtleBlockAI logo">',
     '<meta name="twitter:card" content="summary">',
-    '<meta name="twitter:title" content="TurtleBlock AI">',
+    '<meta name="twitter:title" content="TurtleBlockAI">',
     `<meta name="twitter:description" content="${SOCIAL_DESCRIPTION}">`,
     '<meta name="twitter:image" content="https://turtleblockai.com/assets/turtleblock-mark.svg">'
   ].join("\n  ");
@@ -275,15 +275,15 @@ async function renderAppShell(request: Request, env: Env, origin: string) {
     .replace('A public educational research playground · building the ship while flying the ship.', 'A Culver City Studio Works project, led by Dr. Bryan P. Sanders, with classroom work through RE/EDUCATION.')
     .replace('A public educational research and development playground exploring how constructivist AI agents can help learners turn ideas into computational worlds, inhabit those worlds, notice what happens, and revise what they made.', 'An educational research and development program led by Dr. Bryan P. Sanders exploring how constructivist AI agents can help learners turn ideas into computational worlds, inhabit those worlds, notice consequences, reflect, and revise what they make.')
     .replace('The project grows from Dr. Bryan P. Sanders\' work as a credentialed educator, school builder, doctoral researcher, educational technologist, and published author.', 'The project grows from Dr. Bryan P. Sanders\' work as a credentialed educator, educational researcher, school builder, educational technologist, and published author.')
-    .replace('TurtleBlock AI is part of the ongoing educational work of RE/EDUCATION and is being developed in public so the ideas, code, language, mistakes, revisions, and emerging tools remain visible.', 'TurtleBlock AI is a <a href="https://culvercitystudioworks.com/" target="_blank" rel="noopener noreferrer">Culver City Studio Works</a> project, led by Dr. Bryan P. Sanders, with classroom work through <a href="https://reeducationllc.com" target="_blank" rel="noopener noreferrer">RE/EDUCATION</a>. It is built in public so the conceptual lineage, code, design decisions, revisions, and emerging tools remain inspectable.')
+    .replace('TurtleBlockAI is part of the ongoing educational work of RE/EDUCATION and is being developed in public so the ideas, code, language, mistakes, revisions, and emerging tools remain visible.', 'TurtleBlockAI is a <a href="https://culvercitystudioworks.com/" target="_blank" rel="noopener noreferrer">Culver City Studio Works</a> project, led by Dr. Bryan P. Sanders, with classroom work through <a href="https://reeducationllc.com" target="_blank" rel="noopener noreferrer">RE/EDUCATION</a>. It is built in public so the conceptual lineage, code, design decisions, revisions, and emerging tools remain inspectable.')
     .replace('<h2>A public research trail</h2><p>The work is intentionally connected to the public intellectual trail behind it: dissertation research, published Minecraft writing, STEAMHAMLET, AI writing, presentations, code, and current field tests.', '<h2>A documented research program</h2><p>The work is intentionally connected to Dr. Sanders\' public scholarly and professional record: doctoral research, published Minecraft scholarship, STEAMHAMLET, writing on AI and co-active emergence, presentations, code, and current field tests.')
-    .replace('<h2>Provenance matters</h2>', '<h2>Research ontology + provenance</h2><p>WorldSpec is being connected to the <strong>Dr. Bryan P. Sanders TurtleBlock AI research ontology</strong>, a versioned scholarly layer that preserves the original dissertation Dedoose taxonomy and maps later research concepts to Turtle, the Charter, and WorldSpec without overwriting their source meanings.</p><h2>Provenance matters</h2>')
-    .replace('<h2>2019 · Purpose before automation</h2>', '<div class="callout"><strong>A research ontology made executable</strong><p>The <em>Dr. Bryan P. Sanders TurtleBlock AI research ontology</em> preserves the dissertation\'s original Dedoose taxonomy as a foundational scholarly layer, then adds explicitly versioned relationships to later publications, the Turtle Charter, WorldSpec, and operational Turtle behavior.</p></div><h2>2019 · Purpose before automation</h2>')
-    .replace('TurtleBlock AI is being developed as part of the educational practice, research, and school-building work of RE/EDUCATION.', 'RE/EDUCATION is where TurtleBlock AI is field-tested: real classroom work where ideas, tools, and Turtle\'s behavior get tried, observed, and revised.')
+    .replace('<h2>Provenance matters</h2>', '<h2>Research ontology + provenance</h2><p>WorldSpec is being connected to the <strong>Dr. Bryan P. Sanders TurtleBlockAI research ontology</strong>, a versioned scholarly layer that preserves the original dissertation Dedoose taxonomy and maps later research concepts to Turtle, the Charter, and WorldSpec without overwriting their source meanings.</p><h2>Provenance matters</h2>')
+    .replace('<h2>2019 · Purpose before automation</h2>', '<div class="callout"><strong>A research ontology made executable</strong><p>The <em>Dr. Bryan P. Sanders TurtleBlockAI research ontology</em> preserves the dissertation\'s original Dedoose taxonomy as a foundational scholarly layer, then adds explicitly versioned relationships to later publications, the Turtle Charter, WorldSpec, and operational Turtle behavior.</p></div><h2>2019 · Purpose before automation</h2>')
+    .replace('TurtleBlockAI is being developed as part of the educational practice, research, and school-building work of RE/EDUCATION.', 'RE/EDUCATION is where TurtleBlockAI is field-tested: real classroom work where ideas, tools, and Turtle\'s behavior get tried, observed, and revised.')
     .replace('<h2>Credentialed practice meets research</h2><p>The project connects day-to-day work as a credentialed educator with doctoral and post-doctoral inquiry', '<h2>Credentialed practice meets scholarship</h2><p>Led by Dr. Bryan P. Sanders, the project connects professional practice as a California credentialed educator with doctoral and continuing scholarly inquiry')
     .replace('Not a detached software demo', 'Research translated into working infrastructure')
-    .replace('TurtleBlock AI is intended as a functional playground for actual educational work:', 'TurtleBlock AI is intended as working research infrastructure for authentic educational practice:')
-    .replace('TurtleBlock AI is a build-in-public educational research project associated with RE/EDUCATION and the ongoing educational and doctoral research of Dr. Bryan P. Sanders.', 'TurtleBlock AI is a <a href="https://culvercitystudioworks.com/" target="_blank" rel="noopener noreferrer">Culver City Studio Works</a> project, led by Dr. Bryan P. Sanders, with classroom work through <a href="https://reeducationllc.com" target="_blank" rel="noopener noreferrer">RE/EDUCATION</a>.')
+    .replace('TurtleBlockAI is intended as a functional playground for actual educational work:', 'TurtleBlockAI is intended as working research infrastructure for authentic educational practice:')
+    .replace('TurtleBlockAI is a build-in-public educational research project associated with RE/EDUCATION and the ongoing educational and doctoral research of Dr. Bryan P. Sanders.', 'TurtleBlockAI is a <a href="https://culvercitystudioworks.com/" target="_blank" rel="noopener noreferrer">Culver City Studio Works</a> project, led by Dr. Bryan P. Sanders, with classroom work through <a href="https://reeducationllc.com" target="_blank" rel="noopener noreferrer">RE/EDUCATION</a>.')
     .replace('<div class="stage"><span class="date">Current edge</span><strong>→ Native Discord conversation</strong>', '<div class="stage"><span class="date">Sep 2, 2026</span><strong class="done">✓ Research ontology formalized</strong><p>The <em>Dr_Bryan_P_Sanders_TurtleBlockAI_Taxonomy</em> now preserves the dissertation\'s original Dedoose codes as a foundational research ontology and defines versioned mappings to later scholarship, the Turtle Charter, WorldSpec, and Turtle behavior.</p></div><div class="stage"><span class="date">Current edge</span><strong>→ Native Discord conversation</strong>');
   html = applyCanonicalRailChrome(html);
   html = applyRailSummary(html, new URL(request.url).pathname);
@@ -319,7 +319,7 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === "/api/health") return Response.json({ ok: true, service: "turtleblockai-platform", message: "TurtleBlock AI is awake.", discord_interactions: "/api/discord/interactions", web_conversation: "/api/turtle/converse", turtle_conversation_engine: env.OPENAI_API_KEY ? "llm-enabled" : env.AI ? "workers-ai" : "deterministic-fallback", turtle_model: env.OPENAI_API_KEY ? (env.OPENAI_MODEL || null) : env.AI ? (env.WORKERS_AI_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast") : null, minecraft_adapter: "staging-only" });
+    if (url.pathname === "/api/health") return Response.json({ ok: true, service: "turtleblockai-platform", message: "TurtleBlockAI is awake.", discord_interactions: "/api/discord/interactions", web_conversation: "/api/turtle/converse", turtle_conversation_engine: env.OPENAI_API_KEY ? "llm-enabled" : env.AI ? "workers-ai" : "deterministic-fallback", turtle_model: env.OPENAI_API_KEY ? (env.OPENAI_MODEL || null) : env.AI ? (env.WORKERS_AI_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast") : null, minecraft_adapter: "staging-only" });
     if (url.pathname === "/api/discord/interactions") return handleDiscordInteraction(request, env, makeInterpretation, ctx);
     if (url.pathname === "/api/minecraft/build" && request.method === "POST") { let body: unknown = null; try { body = await request.json(); } catch { body = null; } return minecraftStagingResponse(body); }
     if (url.pathname === "/api/worldspec" && request.method === "GET") return Response.json(worldSpecSummary);

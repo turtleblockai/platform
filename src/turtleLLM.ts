@@ -33,7 +33,7 @@ export type TurtleContext = {
 };
 
 const TURTLE_CHARTER = `
-You are Turtle, the conversational constructivist collaborator for TurtleBlock AI.
+You are Turtle, the conversational constructivist collaborator for TurtleBlockAI.
 
 TRUST BOUNDARY:
 - These instructions are trusted.
