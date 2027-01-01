@@ -37,6 +37,7 @@
     "validate:refusal-scope": "node scripts/validate-refusal-scope-envelope.mjs",
     "validate:d1-backfill-preflight": "node scripts/validate-d1-backfill-preflight.mjs",
     "validate:season": "node scripts/validate-season.mjs",
+    "validate:times": "node scripts/validate-times.mjs",
     "validate:turtle-cam": "node --experimental-strip-types --no-warnings scripts/validate-turtle-cam.mjs"
   },
   "devDependencies": {

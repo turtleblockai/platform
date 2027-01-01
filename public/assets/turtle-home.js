@@ -16,7 +16,7 @@ if (box && flat && iso) {
   const grow = () => { box.style.height = "auto"; box.style.height = Math.min(box.scrollHeight, 122) + "px"; };
   const lineWord = n => (n === 1 ? "this line" : `these ${n} lines`);
   function paint(r, animate) {
-    const id = ++anim, dur = animate ? Math.min(1400, Math.max(500, r.path.length * 6)) : 0, t0 = performance.now();
+    const id = ++anim, dur = animate && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ? Math.min(1400, Math.max(500, r.path.length * 6)) : 0, t0 = performance.now();
     const frame = now => { if (id !== anim) return; const p = dur ? Math.min(1, (now - t0) / dur) : 1; drawFlat(flat, r, p); drawIso(iso, r, p, view); if (p < 1) requestAnimationFrame(frame); };
     requestAnimationFrame(frame);
   }

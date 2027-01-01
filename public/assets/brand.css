@@ -176,3 +176,31 @@ summary{box-sizing:border-box;min-height:44px;padding-block:.55rem}
 .sx-main .special{border:1px solid var(--ink);background:var(--tb-tint)}
 .sx-main .empty,.sx-main .error{border-style:solid}
 .sx-main .provenance,.sx-main .stat,.sx-main .search,.sx-main .sort,.sx-main .book,.sx-main .year,.sx-main .contents,.sx-main .empty,.sx-main .error{border-radius:var(--radius)}
+/* Midnight polish 12-31-2026: column rhythm, the Times slot, contrast, focus, reduced motion */
+/* Home: masthead and front page line up with the Logo line above them (both 70rem) */
+@media(min-width:900px){
+  .sx-main>.mast,.sx-main>.front,.sx-main>.front+.foot{width:min(70rem,calc(100vw - 3rem));margin-left:calc(min(70rem,calc(100vw - 3rem)) / -2)}
+  .sx-main>.mast.mast-times,.sx-main>.artband,.sx-main>.issue,.sx-main>.activity{position:relative;width:min(60rem,calc(100vw - 3rem));left:50%;margin-left:calc(min(60rem,calc(100vw - 3rem)) / -2)}
+  .issue{grid-template-columns:minmax(0,1fr) 18rem;gap:2rem}
+  .issue-art img{max-width:none}
+}
+/* Times: tagline readable and balanced, the folio hides its middle only when it has three parts */
+.mast-tag{font-size:.74rem;text-wrap:balance}
+.folio span:nth-child(2){display:inline}
+.folio span:nth-child(2):nth-last-child(2){display:none}
+@media(min-width:640px){.folio span:nth-child(2):nth-last-child(2){display:inline}}
+.inside h3,.sx-main .inside h3{margin:0 0 .4rem;border:0;padding:0;text-align:center;font-size:1.05rem}
+.issue-when{margin:.2rem 0 0;font-family:var(--sans);font-weight:600;color:var(--tb-deep)}
+@media(max-width:699px){.issue-art img{max-width:16rem}}
+/* Contrast: line numbers and counts at 4.5:1 or better */
+body .gutter,body .log .n{color:#6b6259}
+body .chip small{opacity:1}
+/* Focus: the search and sort fields show the same ring as every other control */
+.sx-main input.search:focus-visible,.sx-main select.sort:focus-visible{outline:3px solid var(--tb-sig);outline-offset:2px}
+/* Type scale: the /builds/ title at the tool-page heading size */
+header:not(.sx-head)>h1{font:700 clamp(1.7rem,5.5vw,2.4rem)/1.05 var(--sans);letter-spacing:-.03em;margin:0 0 .35rem}
+@media(prefers-reduced-motion:reduce){.sx-menubtn::after{transition:none}}
+/* /terraria/ habitat cards: one readable column on phones instead of two 9rem slivers */
+.sx-main .gallery:has(>.project){grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.75rem}
+.sx-main .project{overflow-wrap:break-word}
+.issue-when{text-wrap:pretty}
