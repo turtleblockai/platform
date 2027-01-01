@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-labelledby="title desc">
-  <title id="title">TurtleBlock AI</title>
+  <title id="title">TurtleBlockAI</title>
   <desc id="desc">A friendly turtle and stacked bricks resting on a tilted AI chip.</desc>
   <defs>
     <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">

@@ -26,15 +26,15 @@ const SHARE_IMAGE = `${ORIGIN}/assets/turtleblock-share-card.jpg`;
 
 // route -> description (titles come from the page's own go() names map)
 export const ROUTES = {
-  home: "TurtleBlock AI helps learners turn ideas into worlds they can build, explore, question, and change, starting with Minecraft and keeping the learner in control.",
-  about: "TurtleBlock AI, from the Logo turtle in 1983 to a Minecraft world-building collaborator in 2026. A Culver City Studio Works project led by Dr. Bryan P. Sanders.",
+  home: "TurtleBlockAI helps learners turn ideas into worlds they can build, explore, question, and change, starting with Minecraft and keeping the learner in control.",
+  about: "TurtleBlockAI, from the Logo turtle in 1983 to a Minecraft world-building collaborator in 2026. A Culver City Studio Works project led by Dr. Bryan P. Sanders.",
   worldspec: "WorldSpec preserves learner meaning as a persistent, inspectable representation that moves between dialogue, Minecraft construction, experience, and revision.",
   charter: "The Turtle Charter keeps the learner in control: Turtle may collaborate, question, suggest, and build, but meaning and judgment remain human.",
-  build: "The TurtleBlock AI Build Log: working infrastructure, reversals, research decisions, and the next edge, built in public.",
-  steamhamlet: "STEAMHAMLET is the earlier room of possibilities behind TurtleBlock AI, where ideas become objects learners can move, combine, and rebuild.",
-  reeducation: "RE/EDUCATION is where TurtleBlock AI is field-tested in live teaching, research, school design, and technical experimentation.",
-  privacy: "How the TurtleBlock AI Playground handles conversations: private by default, with explicit consent, provenance, redaction, and intentional publication.",
-  disclaimer: "TurtleBlock AI is experimental software: outputs can be wrong, integrations can fail, and consequential decisions still require human judgment.",
+  build: "The TurtleBlockAI Build Log: working infrastructure, reversals, research decisions, and the next edge, built in public.",
+  steamhamlet: "STEAMHAMLET is the earlier room of possibilities behind TurtleBlockAI, where ideas become objects learners can move, combine, and rebuild.",
+  reeducation: "RE/EDUCATION is where TurtleBlockAI is field-tested in live teaching, research, school design, and technical experimentation.",
+  privacy: "How the TurtleBlockAI Playground handles conversations: private by default, with explicit consent, provenance, redaction, and intentional publication.",
+  disclaimer: "TurtleBlockAI is experimental software: outputs can be wrong, integrations can fail, and consequential decisions still require human judgment.",
   try: "Talk with Turtle: describe a place you want to make in Minecraft and shape it through conversation into a WorldSpec you can build, explore, and revise."
 };
 
@@ -51,13 +51,13 @@ function resetTemplate(html) {
 function headFor(route, title) {
   const url = routeUrl(route);
   const desc = ROUTES[route];
-  const ogTitle = route === "home" ? "TurtleBlock AI: Building, exploring, and thinking together." : title;
+  const ogTitle = route === "home" ? "TurtleBlockAI: Building, exploring, and thinking together." : title;
   return `  <!--route-head-->
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
   <link rel="canonical" href="${url}" data-turtleblock-social="v1">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="TurtleBlock AI">
+  <meta property="og:site_name" content="TurtleBlockAI">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="${esc(ogTitle)}">
   <meta property="og:description" content="${esc(desc)}">
@@ -67,12 +67,12 @@ function headFor(route, title) {
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="600">
   <meta property="og:image:height" content="315">
-  <meta property="og:image:alt" content="A block-shelled turtle beside the TurtleBlock AI logo and the words Building, exploring, and thinking together.">
+  <meta property="og:image:alt" content="A block-shelled turtle beside the TurtleBlockAI logo and the words Building, exploring, and thinking together.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(ogTitle)}">
   <meta name="twitter:description" content="${esc(desc)}">
   <meta name="twitter:image" content="${SHARE_IMAGE}">
-  <meta name="twitter:image:alt" content="A block-shelled turtle beside the TurtleBlock AI logo and the words Building, exploring, and thinking together.">
+  <meta name="twitter:image:alt" content="A block-shelled turtle beside the TurtleBlockAI logo and the words Building, exploring, and thinking together.">
   <meta itemprop="name" content="${esc(ogTitle)}">
   <meta itemprop="description" content="${esc(desc)}">
   <meta itemprop="image" content="${SHARE_IMAGE}">
@@ -108,7 +108,7 @@ async function render(template, route) {
   await new Promise((resolve) => setTimeout(resolve, 150));
   const doc = dom.window.document;
   const content = doc.getElementById("content").innerHTML.trim();
-  const title = doc.title || "TurtleBlock AI";
+  const title = doc.title || "TurtleBlockAI";
   const status = doc.querySelector(".railstatus,.status")?.textContent?.trim() || "";
   dom.window.close();
   if (!content || content.length < 200) throw new Error(`route ${route} rendered no content`);

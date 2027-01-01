@@ -1,4 +1,4 @@
-// Turtle Toolkit (TurtleBlock AI). Runs entirely in the browser: no network calls, no storage, no accounts.
+// Turtle Toolkit (TurtleBlockAI). Runs entirely in the browser: no network calls, no storage, no accounts.
 import qrcode from "./vendor/qrcode.js";
 import { GIFEncoder, quantize, applyPalette } from "./vendor/gifenc.js";
 

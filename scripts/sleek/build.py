@@ -17,17 +17,20 @@ GROUPS = [
     ("Read", [("/about/", "About", "The story"), ("/worldspec/", "WorldSpec", "Idea blueprints"),
               ("/charter/", "Turtle Charter", "Turtle's rules"), ("/research/", "Research", "Papers + lineage"),
               ("/research/library/", "Research Library", "The bookshelf"), ("/build/", "Build Log", "What changed"),
+              ("/times/", "The Times", "Our newsletter"),
               ("/steamhamlet/", "STEAMHAMLET", "Earlier work"), ("/reeducation/", "RE/EDUCATION", "Classroom practice")]),
     ("Fine print", [("/privacy/", "Privacy", "Your data"), ("/terms/", "Terms", "Rules of use"),
                     ("/disclaimer/", "Disclaimer", "Fine print")]),
 ]
-QUICK = [("/try/", "Try It"), ("/logo/", "Logo"), ("/today/", "Quests"), ("/build/", "Build Log"), ("/research/", "Research"), ("/about/", "About")]
+QUICK = [("/try/", "Try It"), ("/logo/", "Logo"), ("/today/", "Discovery Quests"), ("/build/", "Build Log"), ("/research/", "Research"), ("/about/", "About")]
 CREDIT = ('A <a href="https://culvercitystudioworks.com/" target="_blank" rel="noopener noreferrer">Culver City Studio Works</a> project, led by '
           '<a href="https://read.bryansanders.com" target="_blank" rel="noopener noreferrer">Dr. Bryan P. Sanders</a> · '
           '<a href="https://github.com/turtleblockai" target="_blank" rel="noopener noreferrer">GitHub</a> · '
           '<a href="https://orcid.org/0000-0001-6866-7280" target="_blank" rel="me noopener noreferrer">ORCID</a> · '
           '<a href="https://www.linkedin.com/in/nayrbgo/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>')
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+# Brand pass (12-31-2026): IBM Plex is self-hosted in /assets/brand.css; shell pages load no web-font service.
+# Tool pages (/logo/, /toolkit/, /today/, /builds/) and /lab/ moved to Plex too (12-31-2026 polish), so no page calls a web-font service.
+FONTS_OLD = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">')
 E = html.escape
 
@@ -43,7 +46,7 @@ def header(path):
     quick = "".join(f'<a href="{h}"{cur(h, path)}>{t}</a>' for h, t in QUICK)
     return (f'<a class="skip" href="#main">Skip to content</a>\n'
             f'<header class="sx-head"><div class="sx-bar">'
-            f'<a class="sx-brand" href="/"{cur("/", path)}><img src="/assets/turtleblock-mark.svg" alt="" width="34" height="34"><span>TurtleBlock AI</span></a>'
+            f'<a class="sx-brand" href="/"{cur("/", path)}><img src="/assets/turtleblock-mark.svg" alt="" width="34" height="34"><span>TurtleBlockAI</span></a>'
             f'<nav class="sx-quick" aria-label="Main">{quick}</nav>'
             f'<button class="sx-menubtn" type="button" aria-expanded="false" aria-controls="sx-menu" data-sx-menu>Menu</button>'
             f'</div></header>\n' + menu(path))
@@ -84,8 +87,8 @@ def page(path, h, body, scripts="", extra_head=""):
 {head_tags(h, path=path)}
 <meta name="theme-color" content="#faf6ee">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{FONTS}
 <link rel="stylesheet" href="/assets/site.css?v={V}">
+<link rel="stylesheet" href="/assets/brand.css?v=times-1">
 {extra_head}<script src="/assets/site.js?v={V}" defer></script>
 {scripts}</head>
 <body>
@@ -173,7 +176,7 @@ TALK_PANEL = (
     '<form class="tk-form" autocomplete="off"><label class="tk-label" for="tk-in">Describe a place to build in Minecraft</label>'
     '<textarea id="tk-in" class="tk-in" rows="1" enterkeyhint="send" placeholder="Describe a place to build in Minecraft…"></textarea>'
     '<button class="tk-send" type="submit" disabled>Send</button></form>'
-    '<label class="tk-consent"><input type="checkbox"><span>I understand that my submissions may be retained and used for TurtleBlock AI research, '
+    '<label class="tk-consent"><input type="checkbox"><span>I understand that my submissions may be retained and used for TurtleBlockAI research, '
     'evaluation, improvement, and future research or evaluation datasets under the <a href="/privacy/">Privacy Notice</a>. '
     f'I will not submit personal or sensitive information. {UNDER13}</span></label>'
     '<p class="tk-try">Try: <code>a library on a cliff where every floor holds a different season</code></p>'

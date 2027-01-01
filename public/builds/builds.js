@@ -35,7 +35,7 @@ function drawFlat(p, animate) {
   const cx = pts.reduce((t, q) => t + q[0], 0) / n, cz = pts.reduce((t, q) => t + q[1], 0) / n; pts = pts.map(q => [q[0] - cx, q[1] - cz, q[2]]);
   const sc = (W / 2 - 40) / R, X = v => W / 2 + v * sc, Z = v => W / 2 + v * sc;
   const id = ++anim; let t = animate ? 0 : n;
-  const speed = Math.max(0.08, n / 120);
+  const speed = (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) ? n : Math.max(0.08, n / 120);
   function frame() {
     if (id !== anim || !g) return;
     g.clearRect(0, 0, W, W); g.fillStyle = "#fffdf7"; g.fillRect(0, 0, W, W);

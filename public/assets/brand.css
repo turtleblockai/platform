@@ -1,0 +1,206 @@
+/* TurtleBlockAI brand layer (12-31-2026, draft): the Bryan universe v4 palette with a 1989 newsletter throwback.
+   Loads after site.css on every page. Phone first, no !important.
+   Palette: TurtleBlockAI deep #004946, signature #00635f, light #bde8e4, tint #e2f5f3 on cream paper #faf6ee,
+   ink hairlines (Signal rules), rationed pink pop. Type: IBM Plex Sans (heads), Plex Serif (reading), Plex Mono (code).
+   Throwback: masthead and folio lines, ruled sections, screened tint boxes, typewriter lesson-sheet code, activity cards.
+   Chrome stays quiet: square corners, hairlines, no gradients, glows, or colored side borders. Art is content.
+   Contrast on #faf6ee: ink #1d1a17 16.1:1, signature #00635f 6.6:1, deep #004946 9.5:1, pop #b02a52 5.9:1; on tint #e2f5f3 ink 15.3:1, signature 6.3:1, dim 6.3:1. */
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/plex-sans-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/plex-sans-400-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/plex-sans-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/plex-sans-700-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:italic;font-weight:700;font-display:swap;src:url(/assets/fonts/plex-sans-700-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/plex-serif-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/plex-serif-400-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/plex-serif-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Serif";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/plex-serif-700-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/plex-mono-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/plex-mono-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/plex-mono-600-normal.woff2) format("woff2")}
+
+:root{
+  --tb-deep:#004946;--tb-sig:#00635f;--tb-light:#bde8e4;--tb-tint:#e2f5f3;
+  --paper:#faf6ee;--ink:#1d1a17;--pop:#b02a52;--pop-light:#f6c9c4;
+  --accent:var(--tb-sig);--accent-deep:var(--tb-deep);--accent-tint:var(--tb-tint);
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --radius:4px;--rule:1px solid var(--ink);--rule2:3px double var(--ink);
+}
+::selection{background:var(--pop-light);color:var(--ink)}
+
+/* Shared chrome: one face on every page, tool pages included */
+.sx-head{border-bottom:var(--rule2);background:rgba(250,246,238,.97)}
+.sx-head,.sx-menu,.sx-foot{font-family:var(--sans)}
+.sx-brand{min-height:44px;font:700 1.05rem/1 var(--sans);letter-spacing:-.015em}
+.sx-quick a{display:inline-flex;align-items:center;min-height:44px;border-radius:var(--radius);font-family:var(--sans);font-size:.84rem;font-weight:600}
+.sx-menubtn{border-radius:var(--radius);border-color:var(--ink);font-family:var(--sans);font-size:.86rem}
+.sx-menu{border-bottom:var(--rule2);box-shadow:none}
+.sx-group h2{font-family:var(--mono);color:var(--tb-deep);border-bottom:var(--rule);padding-bottom:.35rem}
+.sx-group a{border-radius:var(--radius);border-color:var(--tb-light);font-family:var(--sans)}
+.sx-group a span{font-family:var(--mono)}
+@media(min-width:900px){.sx-menu{border:var(--rule);border-radius:var(--radius)}}
+
+/* Reading: Plex Serif body, Plex Sans heads with a ruled top, the way a newsletter column opens */
+body{font-family:var(--serif);font-size:1.0625rem;line-height:1.6}
+.sx-main h1,.sx-main h2,.sx-main h3{font-family:var(--sans)}
+.sx-main h1{font-weight:700;letter-spacing:-.03em}
+.sx-main h2{font-weight:700;letter-spacing:-.015em;border-top:var(--rule);padding-top:.55rem}
+.sx-main h3{font-weight:600}
+.lede{font-family:var(--serif)}
+.kicker{font-family:var(--mono);color:var(--tb-deep)}
+
+/* Screened tint boxes (callouts, notices, quotes): tint, hairline, square, no colored side border */
+.callout,.notice{border:var(--rule);border-left:var(--rule);background:var(--tb-tint);border-radius:var(--radius)}
+.pullquote{border:0;border-top:var(--rule);border-bottom:var(--rule);border-radius:0;background:transparent;font-family:var(--serif);font-style:italic}
+.loop,.codebox,.card,.pub,.charteritem,.stage,.provenance,.smallcard,.project,.ftl{border-radius:var(--radius);border-color:var(--line2)}
+
+/* Typewriter lesson-sheet code: Plex Mono on white with faint ruled lines, exactly as typed */
+code,pre,.loop,.codebox{font-family:var(--mono);font-variant-ligatures:none}
+code{background:var(--tb-tint);border-radius:2px}
+pre,.codebox{background-origin:content-box;background-color:#fff;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.6em - 1px),var(--tb-tint) calc(1.6em - 1px),var(--tb-tint) 1.6em);line-height:1.6;border:var(--rule)}
+.loop{background:#fff;border:var(--rule)}
+
+/* Buttons: quiet, square, one filled */
+.pill,.primary,.secondary{border-radius:var(--radius);font-family:var(--sans);font-weight:600}
+.secondary,.pill{border-color:var(--ink)}
+.breakthrough{border-radius:2px}
+.taxonomy span,.ctc span{border-radius:2px}
+.buildimg,.gallery img{border-radius:2px}
+.waitaminute{border-radius:var(--radius)}
+.edgepossibles em{border-radius:2px}
+
+/* Footer: Signal double rule, tint paper, every link a full tap target */
+.sx-foot{border-top:var(--rule2);background:var(--tb-tint)}
+.sx-foot-nav h2{font-family:var(--mono);color:var(--tb-deep);border-bottom:var(--rule);padding-bottom:.35rem}
+.sx-foot-nav ul{gap:0}
+.sx-foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+.sx-credit a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Masthead (home and /times/): season line, signature bar, nameplate, tagline, folio line between hairlines */
+.mast{margin:0 0 1.4rem}
+.mast-season{margin:0 0 .25rem;text-align:right;font:600 .78rem/1 var(--sans);letter-spacing:.02em}
+.mast-bar{height:6px;background:var(--tb-sig)}
+.mast-name{margin:.35rem 0 .1rem;font:italic 700 clamp(2.1rem,10vw,4.2rem)/1 var(--sans);letter-spacing:-.04em;text-align:center}
+.sx-main .mast-name{border:0;padding:0}
+.mast-tag{margin:.25rem 0 .35rem;font:600 .68rem/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;text-align:center;color:var(--tb-deep)}
+.folio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem 1rem;margin:.35rem 0 0;padding:.3rem 0;border-top:var(--rule);border-bottom:var(--rule);font:400 .82rem/1.3 var(--serif)}
+.folio span:nth-child(2){display:none}
+@media(min-width:640px){.folio span:nth-child(2){display:inline}}
+
+/* Front page (home, below the Logo line): two ruled columns from 900px, Midge art in the right column */
+.front{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.front-art{margin:0}
+.front-art img{display:block;width:100%;height:auto;aspect-ratio:3/2;border:var(--rule)}
+.front-art figcaption{margin-top:.3rem;font:400 .78rem/1.35 var(--sans);color:var(--dim)}
+@media(min-width:900px){
+  .front{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0}
+  .front>.front-copy{padding-right:1.4rem;border-right:var(--rule)}
+  .front>.front-art{padding-left:1.4rem}
+}
+
+/* Activity card (Connexion style): tinted outer margin panel around a white inset box */
+.activity{margin:1.4rem 0;padding:.6rem;background:var(--tb-light);border:var(--rule)}
+.activity-head{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;margin:0 0 .5rem;padding:0 .2rem;font:700 .74rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tb-deep)}
+.activity-body{background:#fff;border:var(--rule);padding:.9rem 1rem}
+.activity-body>:last-child{margin-bottom:0}
+
+/* Inside this issue: screened tint box with page numbers on the right */
+.inside{margin:1.2rem 0;padding:.8rem 1rem;background:var(--tb-tint);border:var(--rule)}
+.inside h2,.sx-main .inside h2{margin:0 0 .4rem;border:0;padding:0;text-align:center;font-size:1.05rem}
+.inside ol{list-style:none;margin:0;padding:0}
+.inside li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;border-top:1px dotted var(--line2)}
+.inside li:first-child{border-top:0}
+.inside li span:last-child{font-family:var(--mono);white-space:nowrap}
+
+/* Coming-soon stamp: the one pink on the page */
+.stamp{display:inline-block;margin:0 0 .6rem;padding:.25rem .55rem;border:2px solid var(--pop);color:var(--pop);font:700 .74rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-2deg)}
+
+/* Midge border art (content, not chrome) */
+.artband{margin:1.2rem 0;border-top:var(--rule);border-bottom:var(--rule)}
+.artband img{display:block;width:100%;height:auto;aspect-ratio:1600/537;object-fit:cover}
+.issue{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+.issue-art{margin:0}
+.issue-art img{display:block;width:100%;max-width:20rem;height:auto;aspect-ratio:1/1;border:var(--rule)}
+@media(min-width:700px){.issue{grid-template-columns:minmax(0,1fr) 14rem;align-items:start}}
+
+/* Home Logo line as an activity card: tinted outer panel, white inset panes, typewriter input */
+.lh .lh-h{font-family:var(--sans);letter-spacing:-.025em}
+.lh .lh-line{border:2px solid var(--ink);border-radius:var(--radius)}
+.lh .lh-line:focus-within{box-shadow:0 0 0 3px var(--tb-light)}
+.lh-in{min-height:44px}
+.lh .lh-panes{padding:.5rem;background:var(--tb-light);border:var(--rule)}
+.lh .lh-pane{border:var(--rule);border-radius:0;background:#fff}
+.lh .lh-pane.sky{border-radius:0}
+.lh .lh-cap{background:var(--tb-tint);border-bottom:var(--rule);color:var(--tb-deep);font-weight:700;letter-spacing:.1em}
+.lh .lh-go{border-radius:var(--radius);font-family:var(--sans);font-weight:700}
+.lh .lh-go span{font-family:var(--serif)}
+.lh .lh-try code{display:inline-block}
+
+/* Tap targets and phone fit (checked at 390, 768, 1024, 1440) */
+.lh-line .lh-in{min-height:44px}
+.sx-foot-nav a{min-width:44px}
+.chips .chip,button.btn.small,button.btn{min-height:44px}
+pre{overflow-x:auto;max-width:100%}
+.activity pre{margin:.6rem 0;padding:.55rem .65rem;font-size:.8rem}
+@media(max-width:480px){.activity{padding:.4rem}.activity-body{padding:.75rem .7rem}.activity pre{font-size:.72rem}}
+/* Front page breaks out of the reading column from 900px so the two ruled columns have room */
+@media(min-width:900px){
+  .sx-main>.mast,.sx-main>.front,.sx-main>.front+.foot{position:relative;width:min(62rem,calc(100vw - 3rem));left:50%;margin-left:calc(min(62rem,calc(100vw - 3rem)) / -2)}
+  .front{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .front-art{align-self:start;position:sticky;top:calc(var(--head-h) + 1rem)}
+}
+.sx-main .issue h2{margin-top:.5rem}
+@media(max-width:420px){.activity-body{padding:.6rem .5rem}.activity pre{padding:.45rem .4rem;font-size:.64rem}}
+.stage>strong,.pub>strong,.charteritem>strong,.project>strong{font-family:var(--sans)}
+button.campause,.sx-main input.search,.sx-main select.sort{min-height:44px}
+button.campause{border-radius:var(--radius)}
+/* Brand polish 12-31-2026: checkboxes, skip link, and policy links at 44 px */
+.skip{display:inline-flex;align-items:center;min-height:44px}
+.policylinks a{display:inline-flex;align-items:center;min-height:44px}
+summary{box-sizing:border-box;min-height:44px;padding-block:.55rem}
+/* Checkbox: a 44 px tap box around a 22 px drawn square; negative margins keep the 22 px footprint in the line */
+.tk-consent input[type=checkbox],label.tog input[type=checkbox]{-webkit-appearance:none;appearance:none;box-sizing:border-box;flex:none;width:44px;height:44px;margin:-11px -5px -11px -11px;padding:0;border:0;border-radius:0;cursor:pointer;background:center/22px 22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1' y='1' width='20' height='20' rx='2' fill='%23fff' stroke='%231d1a17' stroke-width='2'/%3E%3C/svg%3E")}
+.tk-consent input[type=checkbox]:checked,label.tog input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1' y='1' width='20' height='20' rx='2' fill='%2300635f' stroke='%2300635f' stroke-width='2'/%3E%3Cpath d='M5.5 11.5l3.8 3.8 7.2-8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E")}
+.tk-consent input[type=checkbox]:focus-visible,label.tog input[type=checkbox]:focus-visible{outline:3px solid var(--tb-sig);outline-offset:-8px}
+.tk-consent input[type=checkbox]{margin-top:calc(.12rem - 11px)}
+/* Talk with Turtle (/try/): the room card, turns, line, and Send go square and flat like the rest of the site */
+.sx-main .tk{border-color:var(--ink);border-radius:var(--radius);box-shadow:none}
+.sx-main .tk-turn,.sx-main .tk-form,.sx-main .tk-send{border-radius:var(--radius)}
+.sx-main .tk-form{border-color:var(--ink)}
+.sx-main .tk-send{font-family:var(--sans)}
+.sx-main .tk-spec pre,.sx-main .tk-reel{border-radius:2px}
+/* Sweep: the last dashed boxes, pills, and colored side border (Wait a minute box, Research Library) */
+.waitaminute{border-style:solid}
+.sx-main .badge,.sx-main .tag{border-radius:2px}
+.sx-main .special{border:1px solid var(--ink);background:var(--tb-tint)}
+.sx-main .empty,.sx-main .error{border-style:solid}
+.sx-main .provenance,.sx-main .stat,.sx-main .search,.sx-main .sort,.sx-main .book,.sx-main .year,.sx-main .contents,.sx-main .empty,.sx-main .error{border-radius:var(--radius)}
+/* Midnight polish 12-31-2026: column rhythm, the Times slot, contrast, focus, reduced motion */
+/* Home: masthead and front page line up with the Logo line above them (both 70rem) */
+@media(min-width:900px){
+  .sx-main>.mast,.sx-main>.front,.sx-main>.front+.foot{width:min(70rem,calc(100vw - 3rem));margin-left:calc(min(70rem,calc(100vw - 3rem)) / -2)}
+  .sx-main>.mast.mast-times,.sx-main>.artband,.sx-main>.issue,.sx-main>.activity{position:relative;width:min(60rem,calc(100vw - 3rem));left:50%;margin-left:calc(min(60rem,calc(100vw - 3rem)) / -2)}
+  .issue{grid-template-columns:minmax(0,1fr) 18rem;gap:2rem}
+  .issue-art img{max-width:none}
+}
+/* Times: tagline readable and balanced, the folio hides its middle only when it has three parts */
+.mast-tag{font-size:.74rem;text-wrap:balance}
+.folio span:nth-child(2){display:inline}
+.folio span:nth-child(2):nth-last-child(2){display:none}
+@media(min-width:640px){.folio span:nth-child(2):nth-last-child(2){display:inline}}
+.inside h3,.sx-main .inside h3{margin:0 0 .4rem;border:0;padding:0;text-align:center;font-size:1.05rem}
+.issue-when{margin:.2rem 0 0;font-family:var(--sans);font-weight:600;color:var(--tb-deep)}
+@media(max-width:699px){.issue-art img{max-width:16rem}}
+/* Contrast: line numbers and counts at 4.5:1 or better */
+body .gutter,body .log .n{color:#6b6259}
+body .chip small{opacity:1}
+/* Focus: the search and sort fields show the same ring as every other control */
+.sx-main input.search:focus-visible,.sx-main select.sort:focus-visible{outline:3px solid var(--tb-sig);outline-offset:2px}
+/* Type scale: the /builds/ title at the tool-page heading size */
+header:not(.sx-head)>h1{font:700 clamp(1.7rem,5.5vw,2.4rem)/1.05 var(--sans);letter-spacing:-.03em;margin:0 0 .35rem}
+@media(prefers-reduced-motion:reduce){.sx-menubtn::after{transition:none}}
+/* /terraria/ habitat cards: one readable column on phones instead of two 9rem slivers */
+.sx-main .gallery:has(>.project){grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.75rem}
+.sx-main .project{overflow-wrap:break-word}
+.issue-when{text-wrap:pretty}

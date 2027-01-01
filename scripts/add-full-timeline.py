@@ -20,7 +20,7 @@ H2_IDS = {
     "2024–2026 · Ingestion": "era-2024-ingestion",
     "2025–2026 · Sunshine Machine": "era-2025-sunshine",
     "2025 · Co-active emergence": "era-2025-coactive",
-    "2026 · TurtleBlock AI": "era-2026-turtleblock",
+    "2026 · TurtleBlockAI": "era-2026-turtleblock",
 }
 
 # (year label, title, line, href, kind)  kind: era (on this page) | lab (Ideas Lab card)
@@ -44,8 +44,8 @@ ROWS = [
     ("2024–2026", "Ingestion and persistent research systems", "Large collections of public documents and government records ingested, normalized, linked, and made retrievable.", "#era-2024-ingestion", "era"),
     ("2025", "Co-active emergence", "Purposeful human–machine dialogue in which neither participant is reduced to a simple instrument of the other.", "#era-2025-coactive", "era"),
     ("2025–2026", "Sunshine Machine", "Persistent computing environments built around intentionally organized corpora: ingest, tag, sort, relate, retrieve, question, revise.", "#era-2025-sunshine", "era"),
-    ("2026", "TurtleBlock AI", "The research program becomes computational infrastructure.", "#era-2026-turtleblock", "era"),
-    ("2026–present", "TurtleBlock AI Field Tests", "Conversational field tests preserve learner language, develop persistent WorldSpecs, prepare Minecraft construction, and record revisions.", LAB, "lab"),
+    ("2026", "TurtleBlockAI", "The research program becomes computational infrastructure.", "#era-2026-turtleblock", "era"),
+    ("2026–present", "TurtleBlockAI Field Tests", "Conversational field tests preserve learner language, develop persistent WorldSpecs, prepare Minecraft construction, and record revisions.", LAB, "lab"),
     ("2026–present", "Turtle Terraria", "An umbrella research environment with multiple habitats for human–machine co-active inquiry.", LAB, "lab"),
     ("undated", "Literary-Character Fantasy-League Database", "Learners curated literary characters as structured data, developed predictions, then moved into physical, embodied play.", LAB, "lab"),
     ("undated", "NRSCraftia", "A school Minecraft server for engineering, art, math, and architecture, run on trust, block protection, and “Learn through play!”", LAB, "lab"),

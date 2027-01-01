@@ -14,10 +14,10 @@ const SOCIAL_CARD_PARTS = [
   "/assets/social-card/turtleblock-social-card-05.b64",
   "/assets/social-card/turtleblock-social-card-06.b64"
 ];
-const SOCIAL_TITLE = "TurtleBlock AI";
-const SOCIAL_DESCRIPTION = "We built a place to build places. TurtleBlock AI helps learners turn ideas into worlds they can build, explore, question, and change.";
+const SOCIAL_TITLE = "TurtleBlockAI";
+const SOCIAL_DESCRIPTION = "We built a place to build places. TurtleBlockAI helps learners turn ideas into worlds they can build, explore, question, and change.";
 const SOCIAL_CARD_ABSOLUTE_URL = "https://turtleblockai.com/assets/turtleblock-social-card.jpg";
-const SOCIAL_CARD_ALT = "TurtleBlock AI — a block-shelled turtle exploring worlds rooted in Papert, Dewey, Bruner, Logo, Critical Techno Constructivism, ChatGPT, Minecraft, and whoooo knooowwwssssss.";
+const SOCIAL_CARD_ALT = "TurtleBlockAI: a block-shelled turtle exploring worlds rooted in Papert, Dewey, Bruner, Logo, Critical Techno Constructivism, ChatGPT, Minecraft, and whoooo knooowwwssssss.";
 
 function applySocialMetadata(html: string, requestUrl: URL) {
   if (html.includes('data-turtleblock-social="v1"')) return html;
@@ -80,7 +80,7 @@ function applyTerrariaLanguage(html: string) {
   let next = html.replace(/Turtle Lab/g, "Turtle Terraria");
   next = next.replace(/Public artifacts\./g, "Multiple habitats.");
   next = next.replace(
-    '<p class="lede">The public research edge of TurtleBlock AI: build notes, learner-approved projects, WorldSpec artifacts, experiments, reflections, and documented lessons from implementation.</p>',
+    '<p class="lede">The public research edge of TurtleBlockAI: build notes, learner-approved projects, WorldSpec artifacts, experiments, reflections, and documented lessons from implementation.</p>',
     '<p class="lede">Bounded habitats for observing what emerges when people and computers construct, question, reflect, and revise together — and what happens when human-made computational agents recursively do the same with one another.</p><div class="gallery"><div class="project"><strong>🧑‍💻🐢 Human + Turtle Terrarium</strong><p class="muted">A person drives inquiry. Turtle contributes interpretations, questions, alternatives, technical assistance, and construction while human purpose, correction, reflection, and judgment remain human-authored evidence.</p></div><div class="project"><strong>🐢🐢 Recursive Turtle Terrarium</strong><p class="muted">Synthetic Turtle roles construct, critique, test, and revise one another\'s representations. These traces are explicitly synthetic, never learner evidence, and have no authority to promote themselves directly into production.</p></div></div><div class="card loop">cohabitation without provenance collapse: human meaning ≠ Turtle interpretation ≠ synthetic self-play ≠ scholarly source</div>'
   );
   next = next.replace(

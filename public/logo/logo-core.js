@@ -1,4 +1,4 @@
-// Turtle Logo (draft) core: copied word for word from the TurtleBlock AI world pack 0.8.6-polish
+// Turtle Logo (draft) core: copied word for word from the TurtleBlockAI world pack 0.8.6-polish
 // (turtleblockai-world, packs/turtle_bp/scripts/main.js, between "--- logo start ---" and startLogo).
 // Same tokenizer, parser, caps, and block walk the in-game Turtle uses, so the page shows what the Turtle lays.
 // Do not edit by hand: copy it again from the pack when the pack changes.
